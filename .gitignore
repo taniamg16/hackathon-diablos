@@ -34,3 +34,10 @@ reports/**/recta_principal_pitcher_temporada.csv
 .venv/
 __pycache__/
 *.pyc
+
+# --- Archivos comprimidos y salidas por pitch (incidente del 12 oct 2026: un .csv.gz con
+#     625k pitches llegó a main y hubo que reescribir el historial)
+*.csv.gz
+*.gz
+**/*por_pitch*
+**/outputs/*.parquet

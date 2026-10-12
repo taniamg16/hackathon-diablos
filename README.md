@@ -78,5 +78,6 @@ Diablos/
 3. **Los scripts del pipeline** (`src/clean_data.py`, `build_targets.py`, `build_features.py`, `train_models.py`) **y `src/eval_utils.py`** solo se cambian por un pull request revisado por al menos otra persona. `eval_utils.py` define cómo se miden todos los modelos: si cambia, cambian todas las comparaciones.
 4. **Nunca hacer commit de archivos de datos** (`.parquet`, `.pkl`, `.rds`) ni de tablas con filas por pitch. El `.gitignore` los bloquea; no lo saltes con `git add -f`. Antes de cada commit, revisa `git status`.
 5. **El repo no se hace público nunca**, ni siquiera después de la competencia, salvo que ISAC y Diablos lo autoricen por escrito.
+6. **Cualquier archivo de más de 5 MB se revisa antes de subirlo.** Antes de cada commit corre `git diff --cached --stat` y revisa los tamaños. Un archivo grande casi siempre es un dato: los CSV, `.gz` o `.parquet` con filas por pitch **nunca** se suben, aunque estén comprimidos o en `outputs/`. Si uno llega a `main`, hay que reescribir el historial y todos tienen que volver a clonar.
 
 > **Nota:** en GitHub, la protección de la rama `main` (que impide técnicamente el push directo) en repos privados requiere un plan GitHub Pro o Team. Con el plan gratuito, la regla 2 depende del acuerdo del equipo.
