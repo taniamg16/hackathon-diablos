@@ -374,7 +374,7 @@
    "split": "final",
    "fold": 0,
    "best_iter": 548,
-   "segundos": 103.9,
+   "segundos": null,
    "n_train": 628484
   },
   {
@@ -382,7 +382,7 @@
    "split": "final",
    "fold": 0,
    "best_iter": 1167,
-   "segundos": 147.2,
+   "segundos": null,
    "n_train": 628484
   },
   {
@@ -390,7 +390,7 @@
    "split": "final",
    "fold": 0,
    "best_iter": 1259,
-   "segundos": 255.1,
+   "segundos": null,
    "n_train": 628484
   }
  ],
@@ -844,8 +844,574 @@
  },
  "punto_de_control": {
   "stuff_logloss": 1.6869994530458394,
-  "baseline_logloss": 1.64424,
-  "supera_logloss": false,
+  "criterio": "baseline sin conteo (frecuencia global)",
+  "baseline_sin_conteo": 1.71035,
+  "supera_logloss": true,
+  "baseline_por_conteo_original": 1.64424,
+  "supera_logloss_original": false,
+  "stuff_estabilidad": 0.16433058544999213,
   "supera_estabilidad": false
- }
+ },
+ "plus_por_tipo": {
+  "Changeup": {
+   "stuff_plus": 97.0,
+   "location_plus": 99.6,
+   "pitching_plus": 99.7
+  },
+  "Curveball": {
+   "stuff_plus": 101.3,
+   "location_plus": 100.7,
+   "pitching_plus": 100.5
+  },
+  "Cutter": {
+   "stuff_plus": 101.2,
+   "location_plus": 100.5,
+   "pitching_plus": 100.3
+  },
+  "Four-Seam": {
+   "stuff_plus": 99.1,
+   "location_plus": 99.6,
+   "pitching_plus": 99.7
+  },
+  "Sinker": {
+   "stuff_plus": 97.9,
+   "location_plus": 99.5,
+   "pitching_plus": 99.3
+  },
+  "Slider": {
+   "stuff_plus": 104.2,
+   "location_plus": 100.9,
+   "pitching_plus": 101.0
+  },
+  "Splitter": {
+   "stuff_plus": 97.6,
+   "location_plus": 100.7,
+   "pitching_plus": 100.0
+  }
+ },
+ "plus_por_altitud": {
+  "Extreme Altitude": {
+   "stuff_plus": 93.39,
+   "location_plus": 98.39,
+   "pitching_plus": 98.47
+  },
+  "Medium Altitude": {
+   "stuff_plus": 95.75,
+   "location_plus": 98.96,
+   "pitching_plus": 99.04
+  },
+  "No Altitude": {
+   "stuff_plus": 106.34,
+   "location_plus": 101.55,
+   "pitching_plus": 101.45
+  }
+ },
+ "top_bottom": [
+  {
+   "pitcher_anon_id": "pitcher_00875",
+   "AutoPitchType": "Cutter",
+   "n": 212,
+   "stuff_plus": 121.71,
+   "RelSpeed": 90.81999969482422,
+   "InducedVertBreak": 9.149999618530273,
+   "HB_arm": -3.430000066757202,
+   "SpinRate": 2630.510009765625,
+   "Extension": 5.710000038146973,
+   "RelHeight": 6.360000133514404,
+   "VAA_adj": -6.400000095367432,
+   "velo_diff_vs_fb": -2.819999933242798,
+   "ivb_diff_vs_fb": -5.820000171661377,
+   "grupo": "top"
+  },
+  {
+   "pitcher_anon_id": "pitcher_00332",
+   "AutoPitchType": "Four-Seam",
+   "n": 487,
+   "stuff_plus": 119.51,
+   "RelSpeed": 89.87999725341797,
+   "InducedVertBreak": 20.559999465942383,
+   "HB_arm": 9.5,
+   "SpinRate": 2347.090087890625,
+   "Extension": 6.25,
+   "RelHeight": 5.71999979019165,
+   "VAA_adj": -4.550000190734863,
+   "velo_diff_vs_fb": 0.0,
+   "ivb_diff_vs_fb": 0.0,
+   "grupo": "top"
+  },
+  {
+   "pitcher_anon_id": "pitcher_00821",
+   "AutoPitchType": "Slider",
+   "n": 330,
+   "stuff_plus": 119.48,
+   "RelSpeed": 77.93000030517578,
+   "InducedVertBreak": 4.789999961853027,
+   "HB_arm": -11.930000305175781,
+   "SpinRate": 2439.68994140625,
+   "Extension": 5.070000171661377,
+   "RelHeight": 4.590000152587891,
+   "VAA_adj": -6.619999885559082,
+   "velo_diff_vs_fb": -10.859999656677246,
+   "ivb_diff_vs_fb": 4.300000190734863,
+   "grupo": "top"
+  },
+  {
+   "pitcher_anon_id": "pitcher_00743",
+   "AutoPitchType": "Curveball",
+   "n": 315,
+   "stuff_plus": 118.72,
+   "RelSpeed": 73.02999877929688,
+   "InducedVertBreak": 3.430000066757202,
+   "HB_arm": -14.170000076293945,
+   "SpinRate": 2493.22998046875,
+   "Extension": 5.679999828338623,
+   "RelHeight": 3.5999999046325684,
+   "VAA_adj": -6.400000095367432,
+   "velo_diff_vs_fb": -13.960000038146973,
+   "ivb_diff_vs_fb": -2.180000066757202,
+   "grupo": "top"
+  },
+  {
+   "pitcher_anon_id": "pitcher_00511",
+   "AutoPitchType": "Sinker",
+   "n": 487,
+   "stuff_plus": 118.56,
+   "RelSpeed": 85.9800033569336,
+   "InducedVertBreak": -4.289999961853027,
+   "HB_arm": 14.859999656677246,
+   "SpinRate": 2112.02001953125,
+   "Extension": 5.53000020980835,
+   "RelHeight": 3.2200000286102295,
+   "VAA_adj": -4.679999828338623,
+   "velo_diff_vs_fb": 0.0,
+   "ivb_diff_vs_fb": 0.0,
+   "grupo": "top"
+  },
+  {
+   "pitcher_anon_id": "pitcher_00225",
+   "AutoPitchType": "Slider",
+   "n": 137,
+   "stuff_plus": 118.37,
+   "RelSpeed": 88.16999816894531,
+   "InducedVertBreak": 0.3100000023841858,
+   "HB_arm": -7.789999961853027,
+   "SpinRate": 3131.179931640625,
+   "Extension": 5.019999980926514,
+   "RelHeight": 5.179999828338623,
+   "VAA_adj": -6.650000095367432,
+   "velo_diff_vs_fb": -4.360000133514404,
+   "ivb_diff_vs_fb": -6.820000171661377,
+   "grupo": "top"
+  },
+  {
+   "pitcher_anon_id": "pitcher_00058",
+   "AutoPitchType": "Curveball",
+   "n": 278,
+   "stuff_plus": 118.07,
+   "RelSpeed": 82.38999938964844,
+   "InducedVertBreak": -3.9200000762939453,
+   "HB_arm": -0.28999999165534973,
+   "SpinRate": 1775.02001953125,
+   "Extension": 5.670000076293945,
+   "RelHeight": 6.139999866485596,
+   "VAA_adj": -8.6899995803833,
+   "velo_diff_vs_fb": -11.729999542236328,
+   "ivb_diff_vs_fb": -18.790000915527344,
+   "grupo": "top"
+  },
+  {
+   "pitcher_anon_id": "pitcher_00940",
+   "AutoPitchType": "Curveball",
+   "n": 334,
+   "stuff_plus": 117.96,
+   "RelSpeed": 75.02999877929688,
+   "InducedVertBreak": -14.59000015258789,
+   "HB_arm": -14.819999694824219,
+   "SpinRate": 3093.159912109375,
+   "Extension": 4.880000114440918,
+   "RelHeight": 5.739999771118164,
+   "VAA_adj": -10.039999961853027,
+   "velo_diff_vs_fb": -14.15999984741211,
+   "ivb_diff_vs_fb": -33.029998779296875,
+   "grupo": "top"
+  },
+  {
+   "pitcher_anon_id": "pitcher_01125",
+   "AutoPitchType": "Curveball",
+   "n": 190,
+   "stuff_plus": 117.69,
+   "RelSpeed": 76.0999984741211,
+   "InducedVertBreak": -0.10999999940395355,
+   "HB_arm": -11.130000114440918,
+   "SpinRate": 2575.969970703125,
+   "Extension": 5.909999847412109,
+   "RelHeight": 4.389999866485596,
+   "VAA_adj": -7.090000152587891,
+   "velo_diff_vs_fb": -11.029999732971191,
+   "ivb_diff_vs_fb": -6.340000152587891,
+   "grupo": "top"
+  },
+  {
+   "pitcher_anon_id": "pitcher_00036",
+   "AutoPitchType": "Slider",
+   "n": 221,
+   "stuff_plus": 117.38,
+   "RelSpeed": 84.41000366210938,
+   "InducedVertBreak": 4.869999885559082,
+   "HB_arm": -8.40999984741211,
+   "SpinRate": 2568.760009765625,
+   "Extension": 5.440000057220459,
+   "RelHeight": 5.440000057220459,
+   "VAA_adj": -6.880000114440918,
+   "velo_diff_vs_fb": -7.360000133514404,
+   "ivb_diff_vs_fb": -1.2999999523162842,
+   "grupo": "top"
+  },
+  {
+   "pitcher_anon_id": "pitcher_00219",
+   "AutoPitchType": "Four-Seam",
+   "n": 477,
+   "stuff_plus": 84.88,
+   "RelSpeed": 93.44000244140625,
+   "InducedVertBreak": 12.510000228881836,
+   "HB_arm": 7.159999847412109,
+   "SpinRate": 2152.0400390625,
+   "Extension": 6.710000038146973,
+   "RelHeight": 5.820000171661377,
+   "VAA_adj": -5.070000171661377,
+   "velo_diff_vs_fb": 0.0,
+   "ivb_diff_vs_fb": 0.0,
+   "grupo": "bottom"
+  },
+  {
+   "pitcher_anon_id": "pitcher_00697",
+   "AutoPitchType": "Changeup",
+   "n": 164,
+   "stuff_plus": 84.84,
+   "RelSpeed": 84.27999877929688,
+   "InducedVertBreak": 7.139999866485596,
+   "HB_arm": 11.520000457763672,
+   "SpinRate": 1941.300048828125,
+   "Extension": 6.199999809265137,
+   "RelHeight": 5.550000190734863,
+   "VAA_adj": -6.769999980926514,
+   "velo_diff_vs_fb": -3.5399999618530273,
+   "ivb_diff_vs_fb": -2.9700000286102295,
+   "grupo": "bottom"
+  },
+  {
+   "pitcher_anon_id": "pitcher_01112",
+   "AutoPitchType": "Changeup",
+   "n": 181,
+   "stuff_plus": 84.54,
+   "RelSpeed": 86.19000244140625,
+   "InducedVertBreak": 9.699999809265137,
+   "HB_arm": 10.859999656677246,
+   "SpinRate": 1738.8599853515625,
+   "Extension": 6.489999771118164,
+   "RelHeight": 5.889999866485596,
+   "VAA_adj": -6.78000020980835,
+   "velo_diff_vs_fb": -5.860000133514404,
+   "ivb_diff_vs_fb": -3.069999933242798,
+   "grupo": "bottom"
+  },
+  {
+   "pitcher_anon_id": "pitcher_00161",
+   "AutoPitchType": "Four-Seam",
+   "n": 265,
+   "stuff_plus": 84.16,
+   "RelSpeed": 95.12999725341797,
+   "InducedVertBreak": 11.039999961853027,
+   "HB_arm": 7.170000076293945,
+   "SpinRate": 2315.7099609375,
+   "Extension": 4.730000019073486,
+   "RelHeight": 6.059999942779541,
+   "VAA_adj": -5.380000114440918,
+   "velo_diff_vs_fb": 0.07000000029802322,
+   "ivb_diff_vs_fb": 0.41999998688697815,
+   "grupo": "bottom"
+  },
+  {
+   "pitcher_anon_id": "pitcher_00211",
+   "AutoPitchType": "Four-Seam",
+   "n": 319,
+   "stuff_plus": 84.12,
+   "RelSpeed": 89.55999755859375,
+   "InducedVertBreak": 13.0,
+   "HB_arm": 6.329999923706055,
+   "SpinRate": 2370.580078125,
+   "Extension": 5.639999866485596,
+   "RelHeight": 6.320000171661377,
+   "VAA_adj": -5.840000152587891,
+   "velo_diff_vs_fb": 0.0,
+   "ivb_diff_vs_fb": 0.0,
+   "grupo": "bottom"
+  },
+  {
+   "pitcher_anon_id": "pitcher_00436",
+   "AutoPitchType": "Four-Seam",
+   "n": 140,
+   "stuff_plus": 84.11,
+   "RelSpeed": 89.63999938964844,
+   "InducedVertBreak": 13.279999732971191,
+   "HB_arm": 10.649999618530273,
+   "SpinRate": 2313.889892578125,
+   "Extension": 6.150000095367432,
+   "RelHeight": 5.610000133514404,
+   "VAA_adj": -5.050000190734863,
+   "velo_diff_vs_fb": 0.3499999940395355,
+   "ivb_diff_vs_fb": 4.239999771118164,
+   "grupo": "bottom"
+  },
+  {
+   "pitcher_anon_id": "pitcher_00736",
+   "AutoPitchType": "Four-Seam",
+   "n": 247,
+   "stuff_plus": 83.69,
+   "RelSpeed": 88.04000091552734,
+   "InducedVertBreak": 14.819999694824219,
+   "HB_arm": 8.460000038146973,
+   "SpinRate": 2264.0400390625,
+   "Extension": 5.409999847412109,
+   "RelHeight": 5.989999771118164,
+   "VAA_adj": -5.429999828338623,
+   "velo_diff_vs_fb": 0.0,
+   "ivb_diff_vs_fb": 0.0,
+   "grupo": "bottom"
+  },
+  {
+   "pitcher_anon_id": "pitcher_00209",
+   "AutoPitchType": "Four-Seam",
+   "n": 234,
+   "stuff_plus": 82.98,
+   "RelSpeed": 89.1500015258789,
+   "InducedVertBreak": 12.100000381469727,
+   "HB_arm": 5.940000057220459,
+   "SpinRate": 2262.550048828125,
+   "Extension": 6.739999771118164,
+   "RelHeight": 5.510000228881836,
+   "VAA_adj": -5.019999980926514,
+   "velo_diff_vs_fb": 0.0,
+   "ivb_diff_vs_fb": 0.0,
+   "grupo": "bottom"
+  },
+  {
+   "pitcher_anon_id": "pitcher_00834",
+   "AutoPitchType": "Changeup",
+   "n": 106,
+   "stuff_plus": 81.1,
+   "RelSpeed": 84.47000122070312,
+   "InducedVertBreak": 12.65999984741211,
+   "HB_arm": 6.920000076293945,
+   "SpinRate": 1875.1099853515625,
+   "Extension": 6.329999923706055,
+   "RelHeight": 6.239999771118164,
+   "VAA_adj": -7.019999980926514,
+   "velo_diff_vs_fb": -5.989999771118164,
+   "ivb_diff_vs_fb": -4.449999809265137,
+   "grupo": "bottom"
+  },
+  {
+   "pitcher_anon_id": "pitcher_00544",
+   "AutoPitchType": "Four-Seam",
+   "n": 138,
+   "stuff_plus": 79.74,
+   "RelSpeed": 87.58999633789062,
+   "InducedVertBreak": 14.850000381469727,
+   "HB_arm": 6.460000038146973,
+   "SpinRate": 2151.89990234375,
+   "Extension": 5.639999866485596,
+   "RelHeight": 6.570000171661377,
+   "VAA_adj": -6.079999923706055,
+   "velo_diff_vs_fb": 0.0,
+   "ivb_diff_vs_fb": 0.0,
+   "grupo": "bottom"
+  }
+ ],
+ "top5_rectas": [
+  {
+   "pitcher_anon_id": "pitcher_00332",
+   "n": 487,
+   "stuff_plus": 119.51,
+   "RelSpeed": 89.87999725341797,
+   "InducedVertBreak": 20.559999465942383,
+   "HB_arm": 9.5,
+   "SpinRate": 2347.090087890625,
+   "Extension": 6.25,
+   "RelHeight": 5.71999979019165,
+   "VAA_adj": -4.550000190734863,
+   "velo_diff_vs_fb": 0.0,
+   "ivb_diff_vs_fb": 0.0
+  },
+  {
+   "pitcher_anon_id": "pitcher_01103",
+   "n": 331,
+   "stuff_plus": 116.34,
+   "RelSpeed": 97.08999633789062,
+   "InducedVertBreak": 15.59000015258789,
+   "HB_arm": 15.449999809265137,
+   "SpinRate": 2615.800048828125,
+   "Extension": 6.610000133514404,
+   "RelHeight": 5.309999942779541,
+   "VAA_adj": -4.079999923706055,
+   "velo_diff_vs_fb": 0.0,
+   "ivb_diff_vs_fb": 0.0
+  },
+  {
+   "pitcher_anon_id": "pitcher_01087",
+   "n": 344,
+   "stuff_plus": 116.31,
+   "RelSpeed": 93.55000305175781,
+   "InducedVertBreak": 20.190000534057617,
+   "HB_arm": 6.539999961853027,
+   "SpinRate": 2351.969970703125,
+   "Extension": 6.440000057220459,
+   "RelHeight": 6.320000171661377,
+   "VAA_adj": -4.960000038146973,
+   "velo_diff_vs_fb": 0.0,
+   "ivb_diff_vs_fb": 0.0
+  },
+  {
+   "pitcher_anon_id": "pitcher_00779",
+   "n": 130,
+   "stuff_plus": 116.27,
+   "RelSpeed": 93.58999633789062,
+   "InducedVertBreak": 18.290000915527344,
+   "HB_arm": 9.699999809265137,
+   "SpinRate": 2285.52001953125,
+   "Extension": 6.400000095367432,
+   "RelHeight": 6.25,
+   "VAA_adj": -5.059999942779541,
+   "velo_diff_vs_fb": 0.0,
+   "ivb_diff_vs_fb": 0.0
+  },
+  {
+   "pitcher_anon_id": "pitcher_00840",
+   "n": 475,
+   "stuff_plus": 116.06,
+   "RelSpeed": 92.66000366210938,
+   "InducedVertBreak": 15.289999961853027,
+   "HB_arm": 10.8100004196167,
+   "SpinRate": 2551.93994140625,
+   "Extension": 6.099999904632568,
+   "RelHeight": 5.46999979019165,
+   "VAA_adj": -4.53000020980835,
+   "velo_diff_vs_fb": 0.0,
+   "ivb_diff_vs_fb": 0.0
+  }
+ ],
+ "sd_stuff_plus_pitcher_tipo": 6.401280832885237,
+ "importancia": {
+  "stuff": {
+   "BatterSide": 9.08,
+   "VAA_adj": 8.3,
+   "velo_diff_vs_fb": 7.68,
+   "InducedVertBreak": 7.34,
+   "RelSpeed": 7.07,
+   "PitcherThrows": 6.58,
+   "HB_arm": 6.34,
+   "SpinRate": 5.68,
+   "RelHeight": 5.13,
+   "pitch_usage_pct": 5.1,
+   "hb_diff_vs_fb": 4.56,
+   "TotalBreak": 4.19,
+   "ivb_diff_vs_fb": 4.1,
+   "Extension": 4.01,
+   "HAA_adj": 2.96,
+   "AutoPitchType": 2.72,
+   "release_dist_vs_fb": 2.35,
+   "RelSide_arm": 2.29,
+   "arm_angle": 2.29,
+   "altitude_category": 2.22,
+   "no_fb": 0.01
+  },
+  "location": {
+   "PlateLocSide": 37.33,
+   "PlateLocHeight": 29.1,
+   "BatterSide": 8.3,
+   "Strikes": 8.01,
+   "AutoPitchType": 7.37,
+   "altitude_category": 3.49,
+   "Balls": 3.37,
+   "PitcherThrows": 3.02
+  },
+  "pitching": {
+   "PlateLocSide": 34.54,
+   "PlateLocHeight": 27.11,
+   "Strikes": 6.33,
+   "BatterSide": 6.32,
+   "PitcherThrows": 2.55,
+   "HB_arm": 2.49,
+   "InducedVertBreak": 2.42,
+   "RelSpeed": 2.27,
+   "VAA_adj": 1.76,
+   "velo_diff_vs_fb": 1.66,
+   "Balls": 1.64,
+   "TotalBreak": 1.17,
+   "Extension": 1.15,
+   "RelHeight": 1.14,
+   "hb_diff_vs_fb": 1.02,
+   "pitch_usage_pct": 0.98,
+   "RelSide_arm": 0.92,
+   "SpinRate": 0.87,
+   "HAA_adj": 0.85,
+   "ivb_diff_vs_fb": 0.77,
+   "altitude_category": 0.71,
+   "arm_angle": 0.48,
+   "AutoPitchType": 0.44,
+   "release_dist_vs_fb": 0.42,
+   "no_fb": 0.0
+  }
+ },
+ "prueba_altitud": {
+  "n": 1000,
+  "completo": {
+   "cambio_medio": -16.21,
+   "cambio_mediana": -16.41,
+   "p10": -21.29,
+   "p90": -10.73
+  },
+  "solo_movimiento": {
+   "cambio_medio": -7.8,
+   "cambio_mediana": -8.18,
+   "p10": -13.3,
+   "p90": -1.33
+  },
+  "solo_categoria": {
+   "cambio_medio": -7.85,
+   "cambio_mediana": -7.96,
+   "p10": -9.86,
+   "p90": -5.64
+  },
+  "medium_completo": {
+   "cambio_medio": -14.18
+  },
+  "misma_altitud_sin_cambio_max_abs": 0.0,
+  "ivb_medio_antes_despues": [
+   16.99,
+   13.22
+  ],
+  "hb_medio_antes_despues": [
+   9.56,
+   6.88
+  ],
+  "stuff_plus_base_medio": 107.34
+ },
+ "binarios": {
+  "is_gb": {
+   "n": 108390,
+   "tasa_base": 0.4484,
+   "log_loss": 0.6636,
+   "log_loss_tasa_base": 0.6878,
+   "auc": 0.6242
+  },
+  "hard_hit": {
+   "n": 107177,
+   "tasa_base": 0.2443,
+   "log_loss": 0.5508,
+   "log_loss_tasa_base": 0.5559,
+   "auc": 0.5668
+  }
+ },
+ "tiempo_total_min": 0.6
 }

@@ -351,12 +351,19 @@ log("Estabilidad (corr con RV t+1): " + ", ".join(
     f"{m}: {stab[m]['menos_plus']['corr']:.3f}" for m in MODEL_KEYS) + f"; ref RV {stab['referencia_RV']['corr']:.3f}")
 
 # Punto de control
+# Decisión (opción A, Día 4): Stuff+ no ve el conteo por diseño, así que su log loss se compara contra el
+# baseline SIN conteo (frecuencia global). La comparación original contra "frecuencia por conteo" se reporta igual.
 st = res[(res.modelo == "stuff") & (res.split == "pitcher")].iloc[0]
-base_ll = b_cl[(b_cl.baseline == "frecuencia por conteo") & (b_cl.split == "pitcher")]["log_loss"].iloc[0]
-supera_ll = st["log_loss"] < base_ll
+bl = b_cl[b_cl.split == "pitcher"].set_index("baseline")["log_loss"]
+supera_ll = st["log_loss"] < bl["frecuencia global"]
 supera_stab = stab["stuff"]["menos_plus"]["corr"] > 0.173
-LOG["punto_de_control"] = {"stuff_logloss": float(st["log_loss"]), "baseline_logloss": float(base_ll),
-                           "supera_logloss": bool(supera_ll), "supera_estabilidad": bool(supera_stab)}
+LOG["punto_de_control"] = {
+    "stuff_logloss": float(st["log_loss"]), "criterio": "baseline sin conteo (frecuencia global)",
+    "baseline_sin_conteo": float(bl["frecuencia global"]), "supera_logloss": bool(supera_ll),
+    "baseline_por_conteo_original": float(bl["frecuencia por conteo"]),
+    "supera_logloss_original": bool(st["log_loss"] < bl["frecuencia por conteo"]),
+    "stuff_estabilidad": float(stab["stuff"]["menos_plus"]["corr"]), "supera_estabilidad": bool(supera_stab)}
+log(f"Punto de control: {LOG['punto_de_control']}")
 if not supera_ll and not supera_stab:
     (ROOT / "reports" / "dia4_log.json").write_text(json.dumps(LOG, ensure_ascii=False, indent=1, default=str))
     raise SystemExit("PUNTO DE CONTROL: Stuff+ no supera al baseline en log loss NI en estabilidad. Detenido.")

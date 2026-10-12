@@ -5,28 +5,25 @@
 [   0.0 min]   stuff     park    fold 0: best_iter 451, 0.9 min
 [   0.0 min]   stuff     pitcher fold 0: best_iter 560, 1.2 min
 [   0.0 min]   stuff     pitcher fold 1: best_iter 494, 1.0 min
-[   0.1 min]   stuff     pitcher fold 2: best_iter 603, 2.6 min
-[   0.1 min]   stuff     pitcher fold 3: best_iter 498, 2.8 min
-[   0.1 min]   stuff     pitcher fold 4: best_iter 495, 2.7 min
-[   0.1 min]   location  season  fold 0: best_iter 915, 2.1 min
-[   0.1 min]   location  park    fold 0: best_iter 1029, 1.1 min
-[   0.1 min]   location  pitcher fold 0: best_iter 1084, 1.6 min
-[   0.1 min]   location  pitcher fold 1: best_iter 1128, 1.7 min
-[   0.1 min]   location  pitcher fold 2: best_iter 1060, 1.6 min
+[   0.0 min]   stuff     pitcher fold 2: best_iter 603, 2.6 min
+[   0.0 min]   stuff     pitcher fold 3: best_iter 498, 2.8 min
+[   0.0 min]   stuff     pitcher fold 4: best_iter 495, 2.7 min
+[   0.0 min]   location  season  fold 0: best_iter 915, 2.1 min
+[   0.0 min]   location  park    fold 0: best_iter 1029, 1.1 min
+[   0.0 min]   location  pitcher fold 0: best_iter 1084, 1.6 min
+[   0.0 min]   location  pitcher fold 1: best_iter 1128, 1.7 min
+[   0.0 min]   location  pitcher fold 2: best_iter 1060, 1.6 min
 [   0.1 min]   location  pitcher fold 3: best_iter 840, 1.4 min
 [   0.1 min]   location  pitcher fold 4: best_iter 1088, 1.6 min
-[   3.4 min]   pitching  season  fold 0: best_iter 1240, 3.3 min
-[   6.0 min]   pitching  park    fold 0: best_iter 1141, 2.6 min
-[   9.2 min]   pitching  pitcher fold 0: best_iter 1409, 3.2 min
-[  11.9 min]   pitching  pitcher fold 1: best_iter 1144, 2.6 min
-[  14.4 min]   pitching  pitcher fold 2: best_iter 1091, 2.5 min
-[  17.8 min]   pitching  pitcher fold 3: best_iter 1415, 3.3 min
-[  20.4 min]   pitching  pitcher fold 4: best_iter 1071, 2.7 min
-[  22.2 min]   stuff final: 548 iteraciones, 1.7 min
-[  24.6 min]   location final: 1167 iteraciones, 2.5 min
-[  28.9 min]   pitching final: 1259 iteraciones, 4.3 min
-[  28.9 min] Calibración: isotónica necesaria {'stuff': False, 'location': False, 'pitching': False}
-[  29.1 min] Métricas:
+[   0.1 min]   pitching  season  fold 0: best_iter 1240, 3.3 min
+[   0.1 min]   pitching  park    fold 0: best_iter 1141, 2.6 min
+[   0.1 min]   pitching  pitcher fold 0: best_iter 1409, 3.2 min
+[   0.1 min]   pitching  pitcher fold 1: best_iter 1144, 2.6 min
+[   0.1 min]   pitching  pitcher fold 2: best_iter 1091, 2.5 min
+[   0.1 min]   pitching  pitcher fold 3: best_iter 1415, 3.3 min
+[   0.1 min]   pitching  pitcher fold 4: best_iter 1071, 2.7 min
+[   0.1 min] Calibración: isotónica necesaria {'stuff': False, 'location': False, 'pitching': False}
+[   0.3 min] Métricas:
   modelo   split  log_loss  rmse_pitcher_tipo  corr_ponderada_pitcher_tipo  pct_varianza_explicable
    stuff  season   1.69585            0.02033                      0.29067                 88.70243
    stuff pitcher   1.68700            0.01875                      0.30210                 13.29020
@@ -37,5 +34,8 @@ location    park   1.21666            0.02383                      0.28111      
 pitching  season   1.18198            0.01966                      0.40671                156.86479
 pitching pitcher   1.18650            0.01751                      0.42341                 81.49015
 pitching    park   1.19728            0.02211                      0.31789                 55.70145
-[  29.1 min] Estabilidad (corr con RV t+1): stuff: 0.164, location: 0.153, pitching: 0.286; ref RV 0.173
-PUNTO DE CONTROL: Stuff+ no supera al baseline en log loss NI en estabilidad. Detenido.
+[   0.3 min] Estabilidad (corr con RV t+1): stuff: 0.164, location: 0.153, pitching: 0.286; ref RV 0.173
+[   0.3 min] Punto de control: {'stuff_logloss': 1.6869994530458394, 'criterio': 'baseline sin conteo (frecuencia global)', 'baseline_sin_conteo': 1.71035, 'supera_logloss': True, 'baseline_por_conteo_original': 1.64424, 'supera_logloss_original': False, 'stuff_estabilidad': 0.16433058544999213, 'supera_estabilidad': False}
+[   0.3 min] Prueba score_at_altitude: {'n': 1000, 'completo': {'cambio_medio': -16.21, 'cambio_mediana': -16.41, 'p10': -21.29, 'p90': -10.73}, 'solo_movimiento': {'cambio_medio': -7.8, 'cambio_mediana': -8.18, 'p10': -13.3, 'p90': -1.33}, 'solo_categoria': {'cambio_medio': -7.85, 'cambio_mediana': -7.96, 'p10': -9.86, 'p90': -5.64}, 'medium_completo': {'cambio_medio': -14.18}, 'misma_altitud_sin_cambio_max_abs': 0.0, 'ivb_medio_antes_despues': [16.99, 13.22], 'hb_medio_antes_despues': [9.56, 6.88], 'stuff_plus_base_medio': 107.34}
+[   0.6 min] Binarios: {'is_gb': {'n': 108390, 'tasa_base': 0.4484, 'log_loss': 0.6636, 'log_loss_tasa_base': 0.6878, 'auc': 0.6242}, 'hard_hit': {'n': 107177, 'tasa_base': 0.2443, 'log_loss': 0.5508, 'log_loss_tasa_base': 0.5559, 'auc': 0.5668}}
+[   0.6 min] Listo: data/processed/preds_oof.parquet, models/, reports/dia4/, reports/dia4_log.json

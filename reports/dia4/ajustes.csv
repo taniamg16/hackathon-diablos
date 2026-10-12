@@ -20,6 +20,6 @@ pitching,pitcher,1,1144,159.0,445416,55794.0,125720.0,False,4.0
 pitching,pitcher,2,1091,152.3,445976,55187.0,125721.0,False,4.0
 pitching,pitcher,3,1415,200.7,453605,47447.0,125720.0,False,4.0
 pitching,pitcher,4,1071,159.4,443353,57772.0,125720.0,False,4.0
-stuff,final,0,548,103.9,628484,,,,
-location,final,0,1167,147.2,628484,,,,
-pitching,final,0,1259,255.1,628484,,,,
+stuff,final,0,548,,628484,,,,
+location,final,0,1167,,628484,,,,
+pitching,final,0,1259,,628484,,,,
