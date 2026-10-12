@@ -1,0 +1,41 @@
+Limpio: 631,147 pitches
+Paso 5: park_split {'train': 447992, 'test': 183155}; pitchers en >1 fold: 0
+Paso 2: mediana de diferencias vs recta (pitches que no son la recta principal)
+               velo_diff_vs_fb  ivb_diff_vs_fb  hb_diff_vs_fb  release_dist_vs_fb  pitch_usage_pct
+AutoPitchType                                                                                     
+Changeup                 -7.01           -6.39           0.95                0.26            19.73
+Curveball               -12.52          -20.78         -17.38                0.26            15.64
+Cutter                   -2.29           -3.54          -7.13                0.22            14.12
+Four-Seam                 0.44            3.68          -3.22                0.22            20.44
+Sinker                   -0.33           -3.42           3.43                0.20            16.63
+Slider                   -7.75          -10.33         -12.86                0.26            27.66
+Splitter                 -7.98           -9.66          -3.60                0.24             8.51
+Paso 3: features {'Stuff+': 21, 'Location+': 8, 'Pitching+': 25}
+Paso 4: traducción (Extreme)
+AutoPitchType  pares  ivb_factor  ivb_factor_lo  ivb_factor_hi  hb_factor  hb_factor_lo  hb_factor_hi    ivb_mejor     hb_mejor  velo_cambio  spin_cambio  speeddrop_cambio
+    Four-Seam    710       0.778          0.773          0.783      0.719         0.711         0.727 proporcional proporcional         0.09         1.84             -1.36
+       Sinker    384       0.759          0.748          0.770      0.729         0.719         0.738 proporcional proporcional         0.08        -1.67             -1.33
+       Cutter     79       0.788          0.762          0.816      0.769         0.664         0.859 proporcional proporcional         0.33       -15.29             -0.87
+       Slider    535       0.712          0.682          0.746      0.668         0.647         0.690 proporcional proporcional         0.41        34.55             -0.75
+    Curveball    170       0.755          0.736          0.777      0.689         0.670         0.707 proporcional proporcional         0.08         9.71             -0.92
+     Changeup    271       0.708          0.685          0.731      0.686         0.672         0.698 proporcional proporcional        -0.36        -8.16             -1.11
+     Splitter     17       0.588          0.433          0.725      0.610         0.536         0.670 proporcional proporcional        -0.33       -27.50             -0.88
+        Todos   2166       0.768          0.763          0.773      0.709         0.703         0.716 proporcional proporcional         0.12         7.81             -1.12
+Paso 0b: baselines run value
+     baseline   split  rmse_pitch  rmse_pitcher_tipo  corr_ponderada_pitcher_tipo  piso_ruido  pct_varianza_explicable
+nulo (conteo)  season     0.19333            0.02118                     -0.10604     0.02022                  0.00000
+conteo x tipo  season     0.19333            0.02117                      0.06971     0.02022                  0.21076
+nulo (conteo) pitcher     0.19458            0.01898                     -0.13198     0.01716                  0.00000
+conteo x tipo pitcher     0.19457            0.01886                      0.12183     0.01716                  6.85455
+nulo (conteo)    park     0.20191            0.02351                     -0.03461     0.02094                  0.00000
+conteo x tipo    park     0.20188            0.02335                      0.17043     0.02094                  6.47433
+Paso 0c: baselines clasificación
+             baseline   split  log_loss  brier_multiclase
+    frecuencia global  season    1.7185            0.7818
+frecuencia por conteo  season    1.6561            0.7620
+    frecuencia global pitcher    1.7103            0.7779
+frecuencia por conteo pitcher    1.6442            0.7579
+    frecuencia global    park    1.7174            0.7767
+frecuencia por conteo    park    1.6513            0.7571
+Estabilidad: {'RV(t)->RV(t+1)': {'pares': 335, 'corr': 0.17251011765066776, 'corr_ponderada': 0.15959306084447247, 'corr_2024->2025': 0.2232037267549076, 'pares_2024->2025': 181, 'corr_2025->2026': 0.24326977861572383, 'pares_2025->2026': 154}, 'xRV_conteo_x_tipo(t)->RV(t+1)': {'pares': 335, 'corr': -0.011189285979111742, 'corr_ponderada': -0.03891643680582117, 'corr_2024->2025': -0.12644488087025527, 'pares_2024->2025': 181, 'corr_2025->2026': 0.09853912557440615, 'pares_2025->2026': 154}}
+Listo: data/processed/{stuff_features.parquet, feature_list.csv, movement_translation.csv, splits.parquet}, reports/dia3/, reports/dia3_log.json

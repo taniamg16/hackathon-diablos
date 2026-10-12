@@ -1,0 +1,18 @@
+Limpio: 631,147 pitches
+Paso 1: swing difiere en 1,134, whiff 0, called_strike 0
+Paso 2: outcome_class -> {'ball': 235920, 'foul': 108215, 'called_strike': 97229, 'in_play_out': 73843, 'whiff': 71501, 'single': 28396, 'xbh': 8462, 'hr': 4593, 'hbp': 2252, nan: 736}
+Paso 3: 165,510 PAs; válidos 98.36%, sin evento 1.63%, >1 0.012%
+Paso 4: pesos (recentrados) {'1B': 0.385, '2B': 0.672, '3B': 0.958, 'HR': 1.266, 'BB': 0.241, 'HBP': 0.29, 'OUT': -0.259}  R2=0.765
+Paso 5: V(conteo) = {'0-0': -0.0, '0-1': -0.038, '0-2': -0.092, '1-0': 0.032, '1-1': -0.012, '1-2': -0.074, '2-0': 0.079, '2-1': 0.028, '2-2': -0.041, '3-0': 0.157, '3-1': 0.108, '3-2': 0.037}
+        media rv 6e-05, corr equipo-juego 0.8476
+Paso 7: data/processed/stuff_targets.parquet (631,147 x 26)
+Paso 8: baseline
+                                                       split  rmse_pitch  rmse_pitch_media_global  grupos_pitcher_tipo_n50  rmse_pitcher_tipo  rmse_pitcher_tipo_media_global  piso_ruido_pitcher_tipo
+                        temporada (train 2024-25, test 2026)     0.19333                  0.19333                      885            0.02118                         0.02116                  0.02022
+pitcher GroupKFold 5 (predicciones fuera de fold, agregadas)     0.19458                  0.19458                     2553            0.01898                         0.01895                  0.01716
+                                                      fold 0     0.19276                  0.19275                      502            0.01716                         0.01714                  0.01642
+                                                      fold 1     0.19373                  0.19373                      508            0.01895                         0.01891                  0.01749
+                                                      fold 2     0.19602                  0.19602                      509            0.02037                         0.02034                  0.01716
+                                                      fold 3     0.19654                  0.19654                      512            0.01939                         0.01938                  0.01742
+                                                      fold 4     0.19381                  0.19381                      522            0.01885                         0.01883                  0.01726
+Listo: reports/dia2_log.json, reports/dia2/, data/processed/{stuff_targets.parquet, run_values.csv, splits.parquet}

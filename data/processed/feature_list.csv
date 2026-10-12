@@ -1,0 +1,26 @@
+﻿feature,descripcion,grupo,tipo,modelos
+RelSpeed,Velocidad al soltar (mph),fisica,numerica,Stuff+|Pitching+
+SpinRate,Giro (rpm),fisica,numerica,Stuff+|Pitching+
+InducedVertBreak,Quiebre vertical inducido (in),fisica,numerica,Stuff+|Pitching+
+HB_arm,Quiebre horizontal al lado del brazo (in),fisica,numerica,Stuff+|Pitching+
+RelHeight,Altura de soltado (ft),fisica,numerica,Stuff+|Pitching+
+RelSide_arm,Lado de soltado al lado del brazo (ft),fisica,numerica,Stuff+|Pitching+
+Extension,Extensión (ft),fisica,numerica,Stuff+|Pitching+
+TotalBreak,Movimiento total sqrt(IVB² + HB²) (in),fisica,numerica,Stuff+|Pitching+
+arm_angle,"Ángulo de brazo atan2(RelHeight, RelSide_arm) (grados)",fisica,numerica,Stuff+|Pitching+
+VAA_adj,"Ángulo vertical de llegada ajustado por PlateLocHeight (grados, a la altura media del tipo)",fisica,numerica,Stuff+|Pitching+
+HAA_adj,Ángulo horizontal de llegada (brazo) ajustado por PlateLocSide al brazo (grados),fisica,numerica,Stuff+|Pitching+
+velo_diff_vs_fb,RelSpeed − recta principal (mph; misma altitud si ≥15 rectas),arsenal,numerica,Stuff+|Pitching+
+ivb_diff_vs_fb,IVB − recta principal (in),arsenal,numerica,Stuff+|Pitching+
+hb_diff_vs_fb,HB_arm − recta principal (in),arsenal,numerica,Stuff+|Pitching+
+release_dist_vs_fb,"Distancia del punto de salida vs recta (ft, efecto túnel)",arsenal,numerica,Stuff+|Pitching+
+pitch_usage_pct,% de uso del tipo en el pitcher-temporada,arsenal,numerica,Stuff+|Pitching+
+no_fb,"1 si el pitcher-temporada no tiene Four-Seam, Sinker ni Cutter",arsenal,numerica,Stuff+|Pitching+
+AutoPitchType,Tipo de pitch,categorica,categorica,Stuff+|Location+|Pitching+
+PitcherThrows,Mano del pitcher,categorica,categorica,Stuff+|Location+|Pitching+
+BatterSide,Lado del bateador,categorica,categorica,Stuff+|Location+|Pitching+
+altitude_category,Categoría de altitud (ajuste),categorica,categorica,Stuff+|Location+|Pitching+
+PlateLocHeight,Altura al cruzar el plato (ft),ubicacion_conteo,numerica,Location+|Pitching+
+PlateLocSide,Lado al cruzar el plato (ft),ubicacion_conteo,numerica,Location+|Pitching+
+Balls,Bolas antes del pitch,ubicacion_conteo,numerica,Location+|Pitching+
+Strikes,Strikes antes del pitch,ubicacion_conteo,numerica,Location+|Pitching+

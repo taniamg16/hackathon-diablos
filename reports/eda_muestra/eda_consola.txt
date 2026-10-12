@@ -1,0 +1,65 @@
+
+== Perfil por tipo de pitch (HB normalizado al lado del brazo) ==
+                    n  velo    spin   ivb    hb  ext
+AutoPitchType                                      
+Four-Seam      34092  91.8  2330.4  15.1   8.4  6.1
+Sinker         17432  91.2  2258.4   9.5  13.7  5.9
+Cutter          4130  88.6  2402.0   9.2  -0.0  5.8
+Slider         21934  83.8  2445.8   2.8  -3.5  5.6
+Curveball       8660  78.0  2558.6  -6.9  -8.0  5.5
+Changeup       12472  83.5  1799.6   6.5  11.8  5.9
+Splitter        1159  83.5  1101.0   3.1   6.0  5.8
+
+== Mismo pitcher, mismo pitch: (altitud − nivel del mar). |IVB| y |HB| en pulgadas ==
+         altitud      tipo  pares  InducedVertBreak  InducedVertBreak_lo  InducedVertBreak_hi  HB_arm  SpinRate  RelSpeed
+ Medium Altitude Four-Seam    220             -2.72                -2.86                -2.58   -1.88     17.44      0.12
+ Medium Altitude    Sinker    104             -1.75                -2.01                -1.50   -2.80     11.59     -0.02
+ Medium Altitude    Cutter     19             -1.84                -2.32                -1.35    0.17     11.52      0.31
+ Medium Altitude    Slider    144             -0.53                -0.79                -0.28   -0.94     47.08      0.56
+ Medium Altitude Curveball     47             -1.41                -1.87                -0.94   -2.08     37.07      0.07
+ Medium Altitude  Changeup     68             -1.47                -1.92                -1.02   -2.97     15.21     -0.35
+ Medium Altitude     Todos    606             -1.76                -1.89                -1.63   -1.90     24.29      0.15
+Extreme Altitude Four-Seam    278             -3.77                -3.90                -3.64   -2.68     -2.02      0.10
+Extreme Altitude    Sinker    130             -2.26                -2.56                -1.95   -4.26     -0.39      0.12
+Extreme Altitude    Cutter     18             -2.82                -3.36                -2.29   -0.25    -49.12      0.72
+Extreme Altitude    Slider    179             -0.75                -1.01                -0.50   -1.21     37.20      0.46
+Extreme Altitude Curveball     47             -2.31                -2.84                -1.78   -3.14     10.31      0.02
+Extreme Altitude  Changeup     76             -1.89                -2.38                -1.40   -4.31      7.13     -0.26
+Extreme Altitude     Todos    730             -2.45                -2.59                -2.30   -2.74      8.51      0.16
+
+== Resultados por altitud ==
+ altitude_category  No Altitude  Medium Altitude  Extreme Altitude
+pitches              46183.000        24468.000         28879.000
+whiff_x_swing            0.252            0.242             0.228
+chase                    0.350            0.342             0.327
+csw                      0.277            0.261             0.255
+gb_pct                   0.408            0.426             0.436
+ev_prom                 82.754           84.440            84.429
+hard_hit                 0.202            0.244             0.254
+dist_fly               291.131          314.234           322.714
+hr_x_fly                 0.107            0.165             0.165
+hr_x_bip                 0.032            0.042             0.044
+carreras_x_100           2.971            3.870             4.737
+
+== Pares de features muy correlacionados (Four-Seam, |rho|≥0.85) ==
+['EffectiveVelo', 'ZoneTime', -1.0]
+['InducedVertBreak', 'pfxz', 0.98]
+['EffectiveVelo', 'ZoneSpeed', 0.94]
+['ZoneSpeed', 'ZoneTime', -0.94]
+['RelSpeed', 'ZoneSpeed', 0.93]
+['RelSpeed', 'EffectiveVelo', 0.92]
+['RelSpeed', 'ZoneTime', -0.92]
+
+== Correlación (Spearman) feature vs resultado, a nivel pitcher, Four-Seam ==
+                  whiff_x_swing  chase   csw  gb_pct  hard_hit
+RelSpeed                   0.20   0.23  0.05    0.15      0.07
+SpinRate                   0.15   0.09  0.02   -0.12     -0.06
+InducedVertBreak           0.14   0.19  0.14   -0.18     -0.17
+HB_arm                     0.07   0.17 -0.03   -0.20     -0.01
+TotalBreak                 0.18   0.23  0.13   -0.24     -0.16
+Extension                  0.10  -0.03  0.12    0.04      0.03
+RelHeight                 -0.13   0.03 -0.06    0.06      0.01
+VertApprAngle              0.32   0.21  0.08   -0.09     -0.06
+SpinAxis_arm              -0.02   0.07 -0.11   -0.11      0.06
+
+Listo: eda_resultados.json

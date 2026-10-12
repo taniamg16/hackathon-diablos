@@ -1,0 +1,15 @@
+AutoPitchType,angulo,x,pendiente,intercepto,x_media_train,y_media_train,r2,n_train
+Four-Seam,VertApprAngle,PlateLocHeight,1.06361,-8.07454,2.81652,-5.07887,0.80087,173266
+Four-Seam,HorzApprAngle_arm,PlateLocSide_arm,1.04997,-1.00432,-0.01083,-1.0157,0.54997,173266
+Sinker,VertApprAngle,PlateLocHeight,1.14091,-8.45589,2.5398,-5.55822,0.75518,85352
+Sinker,HorzApprAngle_arm,PlateLocSide_arm,1.04271,-0.93627,0.24517,-0.68063,0.52911,85352
+Cutter,VertApprAngle,PlateLocHeight,1.0947,-8.85503,2.56189,-6.05053,0.80777,20575
+Cutter,HorzApprAngle_arm,PlateLocSide_arm,1.08489,-1.82022,-0.32344,-2.17111,0.47687,20575
+Slider,VertApprAngle,PlateLocHeight,1.12107,-9.75641,2.11968,-7.38009,0.70949,108306
+Slider,HorzApprAngle_arm,PlateLocSide_arm,1.06163,-2.4117,-0.43565,-2.8742,0.46554,108306
+Curveball,VertApprAngle,PlateLocHeight,1.04496,-11.13661,1.99127,-9.05581,0.55212,42515
+Curveball,HorzApprAngle_arm,PlateLocSide_arm,1.0851,-2.64733,-0.24732,-2.9157,0.47898,42515
+Changeup,VertApprAngle,PlateLocHeight,1.19087,-9.55295,2.05679,-7.10358,0.72333,61180
+Changeup,HorzApprAngle_arm,PlateLocSide_arm,1.05578,-0.97177,0.25344,-0.7042,0.50593,61180
+Splitter,VertApprAngle,PlateLocHeight,1.2374,-9.92814,2.00704,-7.44463,0.72412,5791
+Splitter,HorzApprAngle_arm,PlateLocSide_arm,1.04503,-1.42606,0.07804,-1.3445,0.56792,5791

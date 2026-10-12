@@ -1,0 +1,851 @@
+{
+ "tiempos_s": {},
+ "filas": {
+  "total": 631147,
+  "entrenamiento_elegibles": 628484
+ },
+ "n_features": {
+  "stuff": 21,
+  "location": 8,
+  "pitching": 25
+ },
+ "hiperparametros": {
+  "elegidos": {
+   "stuff": {
+    "depth": 6,
+    "learning_rate": 0.05
+   },
+   "location": {
+    "depth": 6,
+    "learning_rate": 0.05
+   },
+   "pitching": {
+    "depth": 6,
+    "learning_rate": 0.05
+   }
+  },
+  "busqueda": [
+   {
+    "modelo": "stuff",
+    "depth": 6,
+    "learning_rate": 0.05,
+    "val_logloss": 1.68364,
+    "best_iter": 356,
+    "segundos": 14.1
+   },
+   {
+    "modelo": "stuff",
+    "depth": 6,
+    "learning_rate": 0.1,
+    "val_logloss": 1.68495,
+    "best_iter": 158,
+    "segundos": 7.1
+   },
+   {
+    "modelo": "stuff",
+    "depth": 8,
+    "learning_rate": 0.05,
+    "val_logloss": 1.68472,
+    "best_iter": 174,
+    "segundos": 21.4
+   },
+   {
+    "modelo": "stuff",
+    "depth": 8,
+    "learning_rate": 0.1,
+    "val_logloss": 1.6857,
+    "best_iter": 111,
+    "segundos": 15.1
+   },
+   {
+    "modelo": "location",
+    "depth": 6,
+    "learning_rate": 0.05,
+    "val_logloss": 1.1968,
+    "best_iter": 726,
+    "segundos": 21.6
+   },
+   {
+    "modelo": "location",
+    "depth": 6,
+    "learning_rate": 0.1,
+    "val_logloss": 1.1981,
+    "best_iter": 318,
+    "segundos": 10.5
+   },
+   {
+    "modelo": "location",
+    "depth": 8,
+    "learning_rate": 0.05,
+    "val_logloss": 1.2008,
+    "best_iter": 419,
+    "segundos": 27.0
+   },
+   {
+    "modelo": "location",
+    "depth": 8,
+    "learning_rate": 0.1,
+    "val_logloss": 1.20151,
+    "best_iter": 192,
+    "segundos": 13.6
+   },
+   {
+    "modelo": "pitching",
+    "depth": 6,
+    "learning_rate": 0.05,
+    "val_logloss": 1.18758,
+    "best_iter": 819,
+    "segundos": 32.1
+   },
+   {
+    "modelo": "pitching",
+    "depth": 6,
+    "learning_rate": 0.1,
+    "val_logloss": 1.18845,
+    "best_iter": 447,
+    "segundos": 17.8
+   },
+   {
+    "modelo": "pitching",
+    "depth": 8,
+    "learning_rate": 0.05,
+    "val_logloss": 1.18715,
+    "best_iter": 623,
+    "segundos": 68.1
+   },
+   {
+    "modelo": "pitching",
+    "depth": 8,
+    "learning_rate": 0.1,
+    "val_logloss": 1.18971,
+    "best_iter": 248,
+    "segundos": 31.5
+   }
+  ],
+  "ganador_busqueda": {
+   "stuff": {
+    "depth": 6,
+    "learning_rate": 0.05
+   },
+   "location": {
+    "depth": 6,
+    "learning_rate": 0.05
+   },
+   "pitching": {
+    "depth": 8,
+    "learning_rate": 0.05
+   }
+  },
+  "override": {
+   "pitching": {
+    "depth": 6,
+    "learning_rate": 0.05
+   }
+  }
+ },
+ "pitching_muestra_50": false,
+ "ajustes": [
+  {
+   "modelo": "stuff",
+   "split": "season",
+   "fold": 0,
+   "best_iter": 641,
+   "segundos": 77.0,
+   "n_train": 441018,
+   "n_val": 55956,
+   "n_test": 133101
+  },
+  {
+   "modelo": "stuff",
+   "split": "park",
+   "fold": 0,
+   "best_iter": 451,
+   "segundos": 52.9,
+   "n_train": 401064,
+   "n_val": 45339,
+   "n_test": 183155
+  },
+  {
+   "modelo": "stuff",
+   "split": "pitcher",
+   "fold": 0,
+   "best_iter": 560,
+   "segundos": 70.7,
+   "n_train": 447023,
+   "n_val": 53943,
+   "n_test": 125720
+  },
+  {
+   "modelo": "stuff",
+   "split": "pitcher",
+   "fold": 1,
+   "best_iter": 494,
+   "segundos": 62.6,
+   "n_train": 445416,
+   "n_val": 55794,
+   "n_test": 125720
+  },
+  {
+   "modelo": "stuff",
+   "split": "pitcher",
+   "fold": 2,
+   "best_iter": 603,
+   "segundos": 157.2,
+   "n_train": 445976,
+   "n_val": 55187,
+   "n_test": 125721
+  },
+  {
+   "modelo": "stuff",
+   "split": "pitcher",
+   "fold": 3,
+   "best_iter": 498,
+   "segundos": 169.2,
+   "n_train": 453605,
+   "n_val": 47447,
+   "n_test": 125720
+  },
+  {
+   "modelo": "stuff",
+   "split": "pitcher",
+   "fold": 4,
+   "best_iter": 495,
+   "segundos": 163.5,
+   "n_train": 443353,
+   "n_val": 57772,
+   "n_test": 125720
+  },
+  {
+   "modelo": "location",
+   "split": "season",
+   "fold": 0,
+   "best_iter": 915,
+   "segundos": 125.4,
+   "n_train": 441018,
+   "n_val": 55956,
+   "n_test": 133101
+  },
+  {
+   "modelo": "location",
+   "split": "park",
+   "fold": 0,
+   "best_iter": 1029,
+   "segundos": 68.6,
+   "n_train": 401064,
+   "n_val": 45339,
+   "n_test": 183155
+  },
+  {
+   "modelo": "location",
+   "split": "pitcher",
+   "fold": 0,
+   "best_iter": 1084,
+   "segundos": 96.7,
+   "n_train": 447023,
+   "n_val": 53943,
+   "n_test": 125720
+  },
+  {
+   "modelo": "location",
+   "split": "pitcher",
+   "fold": 1,
+   "best_iter": 1128,
+   "segundos": 104.8,
+   "n_train": 445416,
+   "n_val": 55794,
+   "n_test": 125720
+  },
+  {
+   "modelo": "location",
+   "split": "pitcher",
+   "fold": 2,
+   "best_iter": 1060,
+   "segundos": 98.9,
+   "n_train": 445976,
+   "n_val": 55187,
+   "n_test": 125721
+  },
+  {
+   "modelo": "location",
+   "split": "pitcher",
+   "fold": 3,
+   "best_iter": 840,
+   "segundos": 81.5,
+   "n_train": 453605,
+   "n_val": 47447,
+   "n_test": 125720
+  },
+  {
+   "modelo": "location",
+   "split": "pitcher",
+   "fold": 4,
+   "best_iter": 1088,
+   "segundos": 96.1,
+   "n_train": 443353,
+   "n_val": 57772,
+   "n_test": 125720
+  },
+  {
+   "modelo": "pitching",
+   "split": "season",
+   "fold": 0,
+   "best_iter": 1240,
+   "segundos": 197.5,
+   "n_train": 441018,
+   "n_val": 55956,
+   "n_test": 133101,
+   "muestra_50": false,
+   "threads": 4
+  },
+  {
+   "modelo": "pitching",
+   "split": "park",
+   "fold": 0,
+   "best_iter": 1141,
+   "segundos": 154.7,
+   "n_train": 401064,
+   "n_val": 45339,
+   "n_test": 183155,
+   "muestra_50": false,
+   "threads": 4
+  },
+  {
+   "modelo": "pitching",
+   "split": "pitcher",
+   "fold": 0,
+   "best_iter": 1409,
+   "segundos": 194.4,
+   "n_train": 447023,
+   "n_val": 53943,
+   "n_test": 125720,
+   "muestra_50": false,
+   "threads": 4
+  },
+  {
+   "modelo": "pitching",
+   "split": "pitcher",
+   "fold": 1,
+   "best_iter": 1144,
+   "segundos": 159.0,
+   "n_train": 445416,
+   "n_val": 55794,
+   "n_test": 125720,
+   "muestra_50": false,
+   "threads": 4
+  },
+  {
+   "modelo": "pitching",
+   "split": "pitcher",
+   "fold": 2,
+   "best_iter": 1091,
+   "segundos": 152.3,
+   "n_train": 445976,
+   "n_val": 55187,
+   "n_test": 125721,
+   "muestra_50": false,
+   "threads": 4
+  },
+  {
+   "modelo": "pitching",
+   "split": "pitcher",
+   "fold": 3,
+   "best_iter": 1415,
+   "segundos": 200.7,
+   "n_train": 453605,
+   "n_val": 47447,
+   "n_test": 125720,
+   "muestra_50": false,
+   "threads": 4
+  },
+  {
+   "modelo": "pitching",
+   "split": "pitcher",
+   "fold": 4,
+   "best_iter": 1071,
+   "segundos": 159.4,
+   "n_train": 443353,
+   "n_val": 57772,
+   "n_test": 125720,
+   "muestra_50": false,
+   "threads": 4
+  },
+  {
+   "modelo": "stuff",
+   "split": "final",
+   "fold": 0,
+   "best_iter": 548,
+   "segundos": 103.9,
+   "n_train": 628484
+  },
+  {
+   "modelo": "location",
+   "split": "final",
+   "fold": 0,
+   "best_iter": 1167,
+   "segundos": 147.2,
+   "n_train": 628484
+  },
+  {
+   "modelo": "pitching",
+   "split": "final",
+   "fold": 0,
+   "best_iter": 1259,
+   "segundos": 255.1,
+   "n_train": 628484
+  }
+ ],
+ "calibracion": {
+  "stuff": {
+   "ball": {
+    "ece": 0.0034,
+    "max_dev": 0.0065
+   },
+   "called_strike": {
+    "ece": 0.0022,
+    "max_dev": 0.0044
+   },
+   "foul": {
+    "ece": 0.0027,
+    "max_dev": 0.0047
+   },
+   "hbp": {
+    "ece": 0.0003,
+    "max_dev": 0.001
+   },
+   "hr": {
+    "ece": 0.0004,
+    "max_dev": 0.0017
+   },
+   "in_play_out": {
+    "ece": 0.0011,
+    "max_dev": 0.0026
+   },
+   "single": {
+    "ece": 0.0005,
+    "max_dev": 0.0009
+   },
+   "whiff": {
+    "ece": 0.0027,
+    "max_dev": 0.0064
+   },
+   "xbh": {
+    "ece": 0.0005,
+    "max_dev": 0.0011
+   }
+  },
+  "location": {
+   "ball": {
+    "ece": 0.0043,
+    "max_dev": 0.0082
+   },
+   "called_strike": {
+    "ece": 0.0042,
+    "max_dev": 0.008
+   },
+   "foul": {
+    "ece": 0.0016,
+    "max_dev": 0.0047
+   },
+   "hbp": {
+    "ece": 0.0001,
+    "max_dev": 0.0003
+   },
+   "hr": {
+    "ece": 0.0005,
+    "max_dev": 0.0015
+   },
+   "in_play_out": {
+    "ece": 0.0009,
+    "max_dev": 0.003
+   },
+   "single": {
+    "ece": 0.0005,
+    "max_dev": 0.0017
+   },
+   "whiff": {
+    "ece": 0.0023,
+    "max_dev": 0.007
+   },
+   "xbh": {
+    "ece": 0.0005,
+    "max_dev": 0.0023
+   }
+  },
+  "pitching": {
+   "ball": {
+    "ece": 0.0059,
+    "max_dev": 0.0094
+   },
+   "called_strike": {
+    "ece": 0.0052,
+    "max_dev": 0.0083
+   },
+   "foul": {
+    "ece": 0.0017,
+    "max_dev": 0.0039
+   },
+   "hbp": {
+    "ece": 0.0001,
+    "max_dev": 0.0009
+   },
+   "hr": {
+    "ece": 0.0004,
+    "max_dev": 0.0016
+   },
+   "in_play_out": {
+    "ece": 0.0019,
+    "max_dev": 0.0047
+   },
+   "single": {
+    "ece": 0.0004,
+    "max_dev": 0.001
+   },
+   "whiff": {
+    "ece": 0.0035,
+    "max_dev": 0.0095
+   },
+   "xbh": {
+    "ece": 0.0006,
+    "max_dev": 0.0021
+   }
+  }
+ },
+ "isotonica_necesaria": {
+  "stuff": false,
+  "location": false,
+  "pitching": false
+ },
+ "plus_constants": {
+  "stuff": {
+   "2024": {
+    "mean": -0.0033739404777561703,
+    "sd": 0.00829377418294716
+   },
+   "2025": {
+    "mean": -0.0034008566094918106,
+    "sd": 0.008330136206743744
+   },
+   "2026": {
+    "mean": -0.0035808821756955224,
+    "sd": 0.00839497240722794
+   },
+   "all": {
+    "mean": -0.0034277663253595245,
+    "sd": 0.008329963693606666
+   }
+  },
+  "location": {
+   "2024": {
+    "mean": 3.926688777561526e-06,
+    "sd": 0.03603784121112023
+   },
+   "2025": {
+    "mean": -1.2575872841308337e-05,
+    "sd": 0.03631091063652034
+   },
+   "2026": {
+    "mean": 0.0003533393920657267,
+    "sd": 0.03580198435551118
+   },
+   "all": {
+    "mean": 6.965143930569199e-05,
+    "sd": 0.03610060853259007
+   }
+  },
+  "pitching": {
+   "2024": {
+    "mean": 0.0005544913081666075,
+    "sd": 0.03705744957704688
+   },
+   "2025": {
+    "mean": -9.700067902994914e-05,
+    "sd": 0.0374097183244892
+   },
+   "2026": {
+    "mean": 1.9546224578189543e-05,
+    "sd": 0.03711725863562403
+   },
+   "all": {
+    "mean": 0.00017903253333167665,
+    "sd": 0.03721442731846714
+   }
+  }
+ },
+ "metricas": [
+  {
+   "modelo": "stuff",
+   "split": "season",
+   "pitches_test": 132376,
+   "log_loss": 1.69585,
+   "brier_multiclase": 0.77547,
+   "brier_ball": 0.23058,
+   "brier_called_strike": 0.13709,
+   "brier_whiff": 0.09829,
+   "brier_foul": 0.1401,
+   "brier_hbp": 0.00378,
+   "brier_in_play_out": 0.10219,
+   "brier_single": 0.04319,
+   "brier_xbh": 0.01348,
+   "brier_hr": 0.00679,
+   "rmse_pitch": 0.19315,
+   "grupos_n50": 885,
+   "rmse_pitcher_tipo": 0.02033,
+   "corr_ponderada_pitcher_tipo": 0.29067,
+   "piso_ruido": 0.02022,
+   "pct_varianza_explicable": 88.70243
+  },
+  {
+   "modelo": "stuff",
+   "split": "pitcher",
+   "pitches_test": 628043,
+   "log_loss": 1.687,
+   "brier_multiclase": 0.77161,
+   "brier_ball": 0.23297,
+   "brier_called_strike": 0.12922,
+   "brier_whiff": 0.09815,
+   "brier_foul": 0.1412,
+   "brier_hbp": 0.00355,
+   "brier_in_play_out": 0.10312,
+   "brier_single": 0.04292,
+   "brier_xbh": 0.01323,
+   "brier_hr": 0.00724,
+   "rmse_pitch": 0.19444,
+   "grupos_n50": 2553,
+   "rmse_pitcher_tipo": 0.01875,
+   "corr_ponderada_pitcher_tipo": 0.3021,
+   "piso_ruido": 0.01716,
+   "pct_varianza_explicable": 13.2902
+  },
+  {
+   "modelo": "stuff",
+   "split": "park",
+   "pitches_test": 183127,
+   "log_loss": 1.6961,
+   "brier_multiclase": 0.77094,
+   "brier_ball": 0.23469,
+   "brier_called_strike": 0.12692,
+   "brier_whiff": 0.09407,
+   "brier_foul": 0.13869,
+   "brier_hbp": 0.00363,
+   "brier_in_play_out": 0.10251,
+   "brier_single": 0.04704,
+   "brier_xbh": 0.01538,
+   "brier_hr": 0.00802,
+   "rmse_pitch": 0.20198,
+   "grupos_n50": 1040,
+   "rmse_pitcher_tipo": 0.02457,
+   "corr_ponderada_pitcher_tipo": 0.19815,
+   "piso_ruido": 0.02094,
+   "pct_varianza_explicable": -44.57435
+  },
+  {
+   "modelo": "location",
+   "split": "season",
+   "pitches_test": 132376,
+   "log_loss": 1.19779,
+   "brier_multiclase": 0.56493,
+   "brier_ball": 0.09298,
+   "brier_called_strike": 0.09806,
+   "brier_whiff": 0.093,
+   "brier_foul": 0.12424,
+   "brier_hbp": 0.00283,
+   "brier_in_play_out": 0.09231,
+   "brier_single": 0.04151,
+   "brier_xbh": 0.01329,
+   "brier_hr": 0.00672,
+   "rmse_pitch": 0.18994,
+   "grupos_n50": 885,
+   "rmse_pitcher_tipo": 0.0203,
+   "corr_ponderada_pitcher_tipo": 0.32337,
+   "piso_ruido": 0.02022,
+   "pct_varianza_explicable": 92.11846
+  },
+  {
+   "modelo": "location",
+   "split": "pitcher",
+   "pitches_test": 628043,
+   "log_loss": 1.20367,
+   "brier_multiclase": 0.56649,
+   "brier_ball": 0.09876,
+   "brier_called_strike": 0.0919,
+   "brier_whiff": 0.09292,
+   "brier_foul": 0.12533,
+   "brier_hbp": 0.0026,
+   "brier_in_play_out": 0.0934,
+   "brier_single": 0.04135,
+   "brier_xbh": 0.01306,
+   "brier_hr": 0.00716,
+   "rmse_pitch": 0.19143,
+   "grupos_n50": 2553,
+   "rmse_pitcher_tipo": 0.01815,
+   "corr_ponderada_pitcher_tipo": 0.31953,
+   "piso_ruido": 0.01716,
+   "pct_varianza_explicable": 46.83624
+  },
+  {
+   "modelo": "location",
+   "split": "park",
+   "pitches_test": 183127,
+   "log_loss": 1.21666,
+   "brier_multiclase": 0.56734,
+   "brier_ball": 0.09918,
+   "brier_called_strike": 0.09161,
+   "brier_whiff": 0.0892,
+   "brier_foul": 0.12341,
+   "brier_hbp": 0.00274,
+   "brier_in_play_out": 0.09281,
+   "brier_single": 0.04529,
+   "brier_xbh": 0.01518,
+   "brier_hr": 0.00792,
+   "rmse_pitch": 0.19951,
+   "grupos_n50": 1040,
+   "rmse_pitcher_tipo": 0.02383,
+   "corr_ponderada_pitcher_tipo": 0.28111,
+   "piso_ruido": 0.02094,
+   "pct_varianza_explicable": -13.19861
+  },
+  {
+   "modelo": "pitching",
+   "split": "season",
+   "pitches_test": 132376,
+   "log_loss": 1.18198,
+   "brier_multiclase": 0.55834,
+   "brier_ball": 0.0908,
+   "brier_called_strike": 0.09671,
+   "brier_whiff": 0.09117,
+   "brier_foul": 0.12367,
+   "brier_hbp": 0.00285,
+   "brier_in_play_out": 0.09178,
+   "brier_single": 0.04138,
+   "brier_xbh": 0.01327,
+   "brier_hr": 0.00671,
+   "rmse_pitch": 0.18976,
+   "grupos_n50": 885,
+   "rmse_pitcher_tipo": 0.01966,
+   "corr_ponderada_pitcher_tipo": 0.40671,
+   "piso_ruido": 0.02022,
+   "pct_varianza_explicable": 156.86479
+  },
+  {
+   "modelo": "pitching",
+   "split": "pitcher",
+   "pitches_test": 628043,
+   "log_loss": 1.1865,
+   "brier_multiclase": 0.55951,
+   "brier_ball": 0.09661,
+   "brier_called_strike": 0.09052,
+   "brier_whiff": 0.09086,
+   "brier_foul": 0.12468,
+   "brier_hbp": 0.00261,
+   "brier_in_play_out": 0.09283,
+   "brier_single": 0.04119,
+   "brier_xbh": 0.01305,
+   "brier_hr": 0.00716,
+   "rmse_pitch": 0.19114,
+   "grupos_n50": 2553,
+   "rmse_pitcher_tipo": 0.01751,
+   "corr_ponderada_pitcher_tipo": 0.42341,
+   "piso_ruido": 0.01716,
+   "pct_varianza_explicable": 81.49015
+  },
+  {
+   "modelo": "pitching",
+   "split": "park",
+   "pitches_test": 183127,
+   "log_loss": 1.19728,
+   "brier_multiclase": 0.55962,
+   "brier_ball": 0.09623,
+   "brier_called_strike": 0.09021,
+   "brier_whiff": 0.0874,
+   "brier_foul": 0.12262,
+   "brier_hbp": 0.00272,
+   "brier_in_play_out": 0.09237,
+   "brier_single": 0.04501,
+   "brier_xbh": 0.01515,
+   "brier_hr": 0.00792,
+   "rmse_pitch": 0.19898,
+   "grupos_n50": 1040,
+   "rmse_pitcher_tipo": 0.02211,
+   "corr_ponderada_pitcher_tipo": 0.31789,
+   "piso_ruido": 0.02094,
+   "pct_varianza_explicable": 55.70145
+  }
+ ],
+ "estabilidad": {
+  "stuff": {
+   "xrv": {
+    "pares": 335,
+    "corr": 0.16533899300447852,
+    "corr_ponderada": 0.1670999013429962,
+    "corr_2024->2025": 0.052972479617050726,
+    "pares_2024->2025": 181,
+    "corr_2025->2026": 0.25735216887689544,
+    "pares_2025->2026": 154
+   },
+   "menos_plus": {
+    "pares": 335,
+    "corr": 0.16433058544999213,
+    "corr_ponderada": 0.16610362666632905,
+    "corr_2024->2025": 0.052972479617050726,
+    "pares_2024->2025": 181,
+    "corr_2025->2026": 0.25735216887689544,
+    "pares_2025->2026": 154
+   }
+  },
+  "location": {
+   "xrv": {
+    "pares": 335,
+    "corr": 0.15413247017491255,
+    "corr_ponderada": 0.1449577260076519,
+    "corr_2024->2025": 0.10476525812144678,
+    "pares_2024->2025": 181,
+    "corr_2025->2026": 0.20209847037969014,
+    "pares_2025->2026": 154
+   },
+   "menos_plus": {
+    "pares": 335,
+    "corr": 0.15335906171548055,
+    "corr_ponderada": 0.14408757573027467,
+    "corr_2024->2025": 0.10476525812144694,
+    "pares_2024->2025": 181,
+    "corr_2025->2026": 0.20209847037968928,
+    "pares_2025->2026": 154
+   }
+  },
+  "pitching": {
+   "xrv": {
+    "pares": 335,
+    "corr": 0.30027131525953665,
+    "corr_ponderada": 0.28949085123647395,
+    "corr_2024->2025": 0.18717917813817028,
+    "pares_2024->2025": 181,
+    "corr_2025->2026": 0.37606739147753093,
+    "pares_2025->2026": 154
+   },
+   "menos_plus": {
+    "pares": 335,
+    "corr": 0.2863872453076012,
+    "corr_ponderada": 0.2746266238353824,
+    "corr_2024->2025": 0.18717917813817095,
+    "pares_2024->2025": 181,
+    "corr_2025->2026": 0.37606739147753065,
+    "pares_2025->2026": 154
+   }
+  },
+  "referencia_RV": {
+   "pares": 335,
+   "corr": 0.17251011765066776,
+   "corr_ponderada": 0.15959306084447247,
+   "corr_2024->2025": 0.2232037267549076,
+   "pares_2024->2025": 181,
+   "corr_2025->2026": 0.24326977861572383,
+   "pares_2025->2026": 154
+  }
+ },
+ "punto_de_control": {
+  "stuff_logloss": 1.6869994530458394,
+  "baseline_logloss": 1.64424,
+  "supera_logloss": false,
+  "supera_estabilidad": false
+ }
+}

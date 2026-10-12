@@ -1,0 +1,85 @@
+﻿columna,tipo,descripcion,rol,pct_faltantes,grupo_redundancia,recomendado
+year,int32,Temporada,context,0.0,,
+PitchUID,str,ID único del pitch,id,0.0,,
+game_anon_id,str,ID anónimo del juego,grouping,0.0,,
+pitcher_anon_id,str,ID anónimo del pitcher,grouping,0.403,,
+batter_anon_id,str,ID anónimo del bateador,grouping,0.234,,
+catcher_anon_id,str,ID anónimo del cátcher,grouping,0.281,,
+PitcherThrows,category,"Mano del pitcher (Right/Left, imputada)",stuff_feature,0.0,,sí (categórica)
+BatterSide,category,"Lado del bateador (Right/Left, imputado)",stuff_feature,0.0,,sí (categórica)
+altitude_category,category,Categoría de altitud del estadio (imputada por juego),context,0.0,,
+AutoPitchType,category,"Tipo de pitch (Sweeper->Slider, TwoSeam->Sinker)",stuff_feature,0.0,,sí (categórica)
+RelSpeed,float64,Velocidad al soltar (mph),stuff_feature,0.0,G1: RelSpeed/EffectiveVelo/ZoneSpeed/ZoneTime/vy0,sí
+EffectiveVelo,float64,"Velocidad efectiva (mph, convertida a número)",stuff_feature,0.0,G1: RelSpeed/EffectiveVelo/ZoneSpeed/ZoneTime/vy0,no (redundante)
+ZoneSpeed,float64,Velocidad al llegar al plato (mph),stuff_feature,0.0,G1: RelSpeed/EffectiveVelo/ZoneSpeed/ZoneTime/vy0,no (redundante)
+SpinRate,float64,Giro (rpm),stuff_feature,0.013,,sí
+SpinAxis,float64,"Eje de giro (grados, original)",stuff_feature,0.111,,no (usar SpinAxis_arm)
+RelHeight,float64,Altura de soltado (ft),stuff_feature,0.0,G5: RelHeight/z0,sí
+RelSide,float64,"Lado de soltado (ft, original)",stuff_feature,0.0,,no (usar RelSide_arm)
+Extension,float64,Extensión (ft),stuff_feature,0.122,,sí
+VertBreak,float64,Quiebre vertical con gravedad (in),stuff_feature,0.111,G3: InducedVertBreak/VertBreak/pfxz/az0,sí
+InducedVertBreak,float64,Quiebre vertical inducido (in),stuff_feature,0.111,G3: InducedVertBreak/VertBreak/pfxz/az0,sí
+HorzBreak,float64,"Quiebre horizontal (in, original)",stuff_feature,0.111,,no (usar HB_arm)
+VertRelAngle,float64,Ángulo vertical de salida (grados),stuff_feature,0.0,G7: VertRelAngle/vz0,sí
+HorzRelAngle,float64,"Ángulo horizontal de salida (grados, original)",stuff_feature,0.0,,no (usar HorzRelAngle_arm)
+VertApprAngle,float64,Ángulo vertical de llegada (grados),stuff_feature,0.0,,sí
+HorzApprAngle,float64,"Ángulo horizontal de llegada (grados, original)",stuff_feature,0.0,,no (usar HorzApprAngle_arm)
+SpeedDrop,float64,Pérdida de velocidad soltado-plato (mph),stuff_feature,0.0,G2: SpeedDrop/ay0,sí
+ZoneTime,float64,Tiempo al plato (s),stuff_feature,0.0,G1: RelSpeed/EffectiveVelo/ZoneSpeed/ZoneTime/vy0,no (redundante)
+x0,float64,"Posición inicial x (ft, depende de la mano)",stuff_feature,0.0,G6: RelSide_arm/x0,"no (depende de la mano; redundante, ver grupo)"
+z0,float64,Posición inicial z (ft),stuff_feature,0.0,G5: RelHeight/z0,no (redundante)
+vx0,float64,"Velocidad inicial x (ft/s, depende de la mano)",stuff_feature,0.0,G8: HorzApprAngle_arm/HorzRelAngle_arm/vx0,"no (depende de la mano; redundante, ver grupo)"
+vy0,float64,Velocidad inicial y (ft/s),stuff_feature,0.0,G1: RelSpeed/EffectiveVelo/ZoneSpeed/ZoneTime/vy0,no (redundante)
+vz0,float64,Velocidad inicial z (ft/s),stuff_feature,0.0,G7: VertRelAngle/vz0,no (redundante)
+ax0,float64,"Aceleración x (ft/s², depende de la mano)",stuff_feature,0.0,G4: HB_arm/pfxx_arm/ax0,"no (depende de la mano; redundante, ver grupo)"
+ay0,float64,Aceleración y (ft/s²),stuff_feature,0.0,G2: SpeedDrop/ay0,no (redundante)
+az0,float64,Aceleración z (ft/s²),stuff_feature,0.0,G3: InducedVertBreak/VertBreak/pfxz/az0,no (redundante)
+pfxx,float64,"Movimiento horizontal últimos 40 ft (in, original, signo opuesto a HorzBreak)",stuff_feature,0.0,,no (usar pfxx_arm)
+pfxz,float64,Movimiento vertical últimos 40 ft (in),stuff_feature,0.0,G3: InducedVertBreak/VertBreak/pfxz/az0,no (redundante)
+PitchCall,category,Resultado del pitch,target,0.0,,
+KorBB,category,Ponche/base por bolas al cerrar turno,target,0.0,,
+play_result,category,Resultado de la jugada,target,0.0,,
+hit_type,category,Tipo de batazo (original; también lleno fuera de InPlay - NO usar),target,71.012,,no (usar bb_type)
+ExitSpeed,float64,Velocidad de salida (mph; también llena en fouls),target,71.204,,
+Angle,float64,Ángulo de salida (grados),target,71.204,,
+Direction,float64,Dirección del batazo (grados),target,71.204,,
+Distance,float64,Distancia (ft),target,77.68,,
+is_swing,float64,Hubo swing,target,0.0,,
+is_whiff,float64,Swing y fallo,target,0.0,,
+is_contact,float64,Contacto,target,0.0,,
+is_called_strike,float64,Strike cantado,target,0.0,,
+is_swinging_strike,float64,Strike tirándole,target,0.0,,
+is_ball_in_play,float64,Bola en juego,target,0.0,,
+is_batted,float64,Batazo registrado,target,0.0,,
+is_hit,float64,Hit,target,0.0,,
+single,float64,Sencillo,target,0.0,,
+double,float64,Doble,target,0.0,,
+triple,float64,Triple,target,0.0,,
+home_run,float64,Jonrón,target,0.0,,
+base_on_balls,float64,Base por bolas,target,0.0,,
+strikeout,float64,Ponche,target,0.0,,
+is_hit_by_pitch,float64,"Golpeado (ORIGINAL, SIEMPRE 0 - NO usar; usar is_hbp)",target,0.0,,no (usar is_hbp)
+RunsScored,float64,Carreras anotadas en la jugada,target,0.0,,
+OutsOnPlay,float64,Outs en la jugada,target,0.0,,
+Inning,float64,Entrada,context,0.0,,
+Top/Bottom,category,Alta/baja,context,0.0,,
+Outs,float64,Outs antes del pitch,context,0.0,,
+Balls,float64,Bolas antes del pitch,context,0.0,,
+Strikes,float64,Strikes antes del pitch,context,0.0,,
+count,category,Cuenta antes del pitch,context,0.0,,
+PlateLocHeight,float64,Altura al cruzar el plato (ft),location_feature,0.0,,"sí, solo Location+"
+PlateLocSide,float64,Lado al cruzar el plato (ft),location_feature,0.0,,"sí, solo Location+"
+in_strike_zone,int32,En zona (definición original estrecha),location_feature,0.0,,"opcional, solo Location+"
+outside_strike_zone,float64,Fuera de zona (original),location_feature,0.0,,"opcional, solo Location+"
+swung_outside_strike_zone,float64,Swing fuera de zona (original),target,0.0,,
+is_hbp,int8,Golpeado (PitchCall == HitByPitch),target,0.0,,
+bb_type,category,Tipo de batazo solo si PitchCall == InPlay,target,82.767,,
+HB_arm,float64,Quiebre horizontal al lado del brazo (in),stuff_feature,0.111,G4: HB_arm/pfxx_arm/ax0,sí
+RelSide_arm,float64,Lado de soltado al lado del brazo (ft),stuff_feature,0.0,G6: RelSide_arm/x0,sí
+SpinAxis_arm,float64,Eje de giro al lado del brazo (grados),stuff_feature,0.111,,sí
+HorzApprAngle_arm,float64,Ángulo horizontal de llegada al lado del brazo,stuff_feature,0.0,G8: HorzApprAngle_arm/HorzRelAngle_arm/vx0,sí
+HorzRelAngle_arm,float64,Ángulo horizontal de salida al lado del brazo,stuff_feature,0.0,G8: HorzApprAngle_arm/HorzRelAngle_arm/vx0,sí
+pfxx_arm,float64,pfxx al lado del brazo (signo opuesto a HB_arm),stuff_feature,0.0,G4: HB_arm/pfxx_arm/ax0,no (redundante)
+in_zone_rb,int8,"En zona estándar (|lado|<=0.83, 1.5<=alto<=3.5)",location_feature,0.0,,"opcional, solo Location+"
+valid_physics,bool,False si falta física clave o está fuera de rango,flag,0.0,,
+valid_outcome,bool,False si PitchCall == Undefined,flag,0.0,,

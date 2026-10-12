@@ -1,0 +1,557 @@
+{
+ "flags_diferencias": {
+  "swing": {
+   "difieren": 1134,
+   "orig1_nuevo0": 1134,
+   "orig0_nuevo1": 0,
+   "detalle": {
+    "BallCalled (orig=1)": 461,
+    "BallinDirt (orig=1)": 45,
+    "HitByPitch (orig=1)": 229,
+    "StrikeCalled (orig=1)": 399
+   }
+  },
+  "whiff": {
+   "difieren": 0,
+   "orig1_nuevo0": 0,
+   "orig0_nuevo1": 0,
+   "detalle": {}
+  },
+  "called_strike": {
+   "difieren": 0,
+   "orig1_nuevo0": 0,
+   "orig0_nuevo1": 0,
+   "detalle": {}
+  }
+ },
+ "flags_undefined_excluidas": 729,
+ "inplay_play_result": {
+  "Out": 66556,
+  "Single": 28396,
+  "Double": 7763,
+  "HomeRun": 4593,
+  "FieldersChoice": 3630,
+  "Sacrifice": 1919,
+  "Error": 1738,
+  "Triple": 699,
+  "NeutralPlay": 7
+ },
+ "inplay_no_encaja": {
+  "NeutralPlay": 7
+ },
+ "korbb_incoherente": {
+  "HitByPitch + Walk": 22,
+  "StrikeCalled + Walk": 1
+ },
+ "terminal_implicito": {
+  "bola4_sin_Walk": 5,
+  "strike3_sin_Strikeout": 6
+ },
+ "outcome_class": {
+  "ball": 235920,
+  "foul": 108215,
+  "called_strike": 97229,
+  "in_play_out": 73843,
+  "whiff": 71501,
+  "single": 28396,
+  "xbh": 8462,
+  "hr": 4593,
+  "hbp": 2252,
+  "NaN": 736
+ },
+ "pitches_sin_llave_pa": 3553,
+ "validacion_pa": {
+  "PAs": 165510,
+  "exactamente_1_evento_pct": 98.36,
+  "sin_evento_pct": 1.63,
+  "mas_de_1_pct": 0.012,
+  "n_sin_evento": 2692,
+  "n_mas_de_1": 20,
+  "terminal_no_es_ultimo_pct": 0.011,
+  "no_empieza_en_0-0_pct": 1.8,
+  "pa_con_salto_de_conteo_pct": 0.89,
+  "sin_evento_con_pitch_undefined": 12,
+  "sin_evento_ultimo_pitchcall": {
+   "BallCalled": 1420,
+   "StrikeCalled": 457,
+   "StrikeSwinging": 359,
+   "FoulBallNotFieldable": 278,
+   "FoulBallFieldable": 81,
+   "BallinDirt": 77,
+   "Undefined": 11,
+   "FoulBall": 9
+  },
+  "sin_evento_es_ultimo_pa_de_media_entrada": 424
+ },
+ "completitud": {
+  "juegos": 2117,
+  "pitches_por_juego": {
+   "count": 2117.0,
+   "mean": 298.1,
+   "std": 48.1,
+   "min": 5.0,
+   "25%": 271.0,
+   "50%": 298.0,
+   "75%": 325.0,
+   "max": 546.0
+  },
+  "juegos_menos_de_150_pitches": 11,
+  "juegos_menos_de_9_entradas": 170,
+  "juegos_extra_innings": 149,
+  "medias_entradas": 36829,
+  "outs_por_media_entrada": {
+   "0.0": 77,
+   "1.0": 207,
+   "2.0": 4755,
+   "3.0": 31701,
+   "4.0": 77,
+   "5.0": 7,
+   "6.0": 3,
+   "8.0": 1,
+   "9.0": 1
+  },
+  "pct_media_entrada_3_outs": 86.08,
+  "carreras_por_juego": 11.19
+ },
+ "regresion_medias_entradas": 31693,
+ "pesos": {
+  "metodo": "regresion OLS sin intercepto, carreras por media entrada ~ eventos",
+  "r2": 0.7649,
+  "crudos": {
+   "1B": 0.5459,
+   "2B": 0.8333,
+   "3B": 1.1186,
+   "HR": 1.4269,
+   "BB": 0.4017,
+   "HBP": 0.4514,
+   "OUT": -0.0983
+  },
+  "ee": {
+   "1B": 0.0035,
+   "2B": 0.007,
+   "3B": 0.0241,
+   "HR": 0.0092,
+   "BB": 0.0049,
+   "HBP": 0.0139,
+   "OUT": 0.0016
+  },
+  "recentrado_por": 0.161,
+  "recentrados": {
+   "1B": 0.3849,
+   "2B": 0.6723,
+   "3B": 0.9576,
+   "HR": 1.2659,
+   "BB": 0.2407,
+   "HBP": 0.2904,
+   "OUT": -0.2593
+  },
+  "frecuencia_eventos_pa": {
+   "1B": 0.1733,
+   "2B": 0.0474,
+   "3B": 0.0043,
+   "HR": 0.0281,
+   "BB": 0.0956,
+   "HBP": 0.0137,
+   "OUT": 0.6375
+  }
+ },
+ "pesos_por_altitud_info": {
+  "Extreme Altitude": {
+   "medias_entradas": 8701,
+   "r2": 0.7847,
+   "1B": 0.427,
+   "2B": 0.714,
+   "3B": 0.994,
+   "HR": 1.238,
+   "BB": 0.308,
+   "HBP": 0.291,
+   "OUT": -0.273,
+   "1B_ee": 0.007,
+   "2B_ee": 0.013,
+   "3B_ee": 0.044,
+   "HR_ee": 0.018,
+   "BB_ee": 0.01,
+   "HBP_ee": 0.029,
+   "OUT_ee": 0.003
+  },
+  "Medium Altitude": {
+   "medias_entradas": 7596,
+   "r2": 0.7854,
+   "1B": 0.402,
+   "2B": 0.682,
+   "3B": 0.993,
+   "HR": 1.275,
+   "BB": 0.255,
+   "HBP": 0.355,
+   "OUT": -0.269,
+   "1B_ee": 0.007,
+   "2B_ee": 0.014,
+   "3B_ee": 0.044,
+   "HR_ee": 0.018,
+   "BB_ee": 0.01,
+   "HBP_ee": 0.028,
+   "OUT_ee": 0.003
+  },
+  "No Altitude": {
+   "medias_entradas": 15396,
+   "r2": 0.7307,
+   "1B": 0.337,
+   "2B": 0.618,
+   "3B": 0.839,
+   "HR": 1.268,
+   "BB": 0.186,
+   "HBP": 0.257,
+   "OUT": -0.244,
+   "1B_ee": 0.005,
+   "2B_ee": 0.01,
+   "3B_ee": 0.039,
+   "HR_ee": 0.013,
+   "BB_ee": 0.007,
+   "HBP_ee": 0.019,
+   "OUT_ee": 0.002
+  }
+ },
+ "pa_validos_con_evento_desconocido": 5,
+ "checks_paso5": {
+  "run_value_media": 6e-05,
+  "run_value_sd": 0.1945,
+  "run_value_nulos": 736,
+  "V_max": "3-0",
+  "V_min": "0-2",
+  "V_3-0_es_max": true,
+  "V_0-2_es_min": true,
+  "foul_2_strikes_rv_max_abs": 0.0,
+  "equipo_juego_n": 4234,
+  "corr_pearson_rv_vs_carreras": 0.8476,
+  "corr_spearman_rv_vs_carreras": 0.833,
+  "pendiente_carreras_sobre_rv": 1.202,
+  "media_rv_por_conteo": {
+   "0-0": 0.00019999999494757503,
+   "0-1": 0.0010000000474974513,
+   "0-2": 0.0007999999797903001,
+   "1-0": -0.0010000000474974513,
+   "1-1": -0.0007999999797903001,
+   "1-2": 0.0003000000142492354,
+   "2-0": 0.00039999998989515007,
+   "2-1": -0.0006000000284984708,
+   "2-2": 0.0010000000474974513,
+   "3-0": 0.000699999975040555,
+   "3-1": -0.0026000000070780516,
+   "3-2": 0.0
+  }
+ },
+ "V_conteo": [
+  {
+   "count": "0-0",
+   "V": -0.0002,
+   "PAs_que_pasan": 159941
+  },
+  {
+   "count": "0-1",
+   "V": -0.0382,
+   "PAs_que_pasan": 76419
+  },
+  {
+   "count": "0-2",
+   "V": -0.0924,
+   "PAs_que_pasan": 30633
+  },
+  {
+   "count": "1-0",
+   "V": 0.0324,
+   "PAs_que_pasan": 66398
+  },
+  {
+   "count": "1-1",
+   "V": -0.012,
+   "PAs_que_pasan": 62744
+  },
+  {
+   "count": "1-2",
+   "V": -0.0742,
+   "PAs_que_pasan": 43919
+  },
+  {
+   "count": "2-0",
+   "V": 0.0791,
+   "PAs_que_pasan": 23597
+  },
+  {
+   "count": "2-1",
+   "V": 0.0282,
+   "PAs_que_pasan": 34262
+  },
+  {
+   "count": "2-2",
+   "V": -0.0406,
+   "PAs_que_pasan": 36977
+  },
+  {
+   "count": "3-0",
+   "V": 0.1571,
+   "PAs_que_pasan": 8114
+  },
+  {
+   "count": "3-1",
+   "V": 0.1082,
+   "PAs_que_pasan": 15423
+  },
+  {
+   "count": "3-2",
+   "V": 0.0369,
+   "PAs_que_pasan": 22905
+  }
+ ],
+ "run_value_neutral": {
+  "ball": 0.0529,
+  "called_strike": -0.0941,
+  "whiff": -0.0941,
+  "foul": -0.0358,
+  "hbp": 0.297,
+  "in_play_out": -0.2526,
+  "single": 0.3916,
+  "xbh": 0.7025,
+  "hr": 1.2725
+ },
+ "run_value_clase_x_conteo": {
+  "ball": {
+   "0-0": 0.032999999821186066,
+   "0-1": 0.026000000536441803,
+   "0-2": 0.017999999225139618,
+   "1-0": 0.04699999839067459,
+   "1-1": 0.03999999910593033,
+   "1-2": 0.03400000184774399,
+   "2-0": 0.07800000160932541,
+   "2-1": 0.07999999821186066,
+   "2-2": 0.07699999958276749,
+   "3-0": 0.08399999886751175,
+   "3-1": 0.13300000131130219,
+   "3-2": 0.20399999618530273
+  },
+  "called_strike": {
+   "0-0": -0.03799999877810478,
+   "0-1": -0.05400000140070915,
+   "0-2": -0.16699999570846558,
+   "1-0": -0.04399999976158142,
+   "1-1": -0.06199999898672104,
+   "1-2": -0.1850000023841858,
+   "2-0": -0.050999999046325684,
+   "2-1": -0.0689999982714653,
+   "2-2": -0.21899999678134918,
+   "3-0": -0.04899999871850014,
+   "3-1": -0.07100000232458115,
+   "3-2": -0.29600000381469727
+  },
+  "whiff": {
+   "0-0": -0.03799999877810478,
+   "0-1": -0.05400000140070915,
+   "0-2": -0.16699999570846558,
+   "1-0": -0.04399999976158142,
+   "1-1": -0.06199999898672104,
+   "1-2": -0.1850000023841858,
+   "2-0": -0.050999999046325684,
+   "2-1": -0.0689999982714653,
+   "2-2": -0.21899999678134918,
+   "3-0": -0.04899999871850014,
+   "3-1": -0.07100000232458115,
+   "3-2": -0.29600000381469727
+  },
+  "foul": {
+   "0-0": -0.03799999877810478,
+   "0-1": -0.05400000140070915,
+   "0-2": 0.0,
+   "1-0": -0.04399999976158142,
+   "1-1": -0.06199999898672104,
+   "1-2": -0.0,
+   "2-0": -0.050999999046325684,
+   "2-1": -0.0689999982714653,
+   "2-2": -0.0,
+   "3-0": -0.04899999871850014,
+   "3-1": -0.07100000232458115,
+   "3-2": 0.0
+  },
+  "hbp": {
+   "0-0": 0.29100000858306885,
+   "0-1": 0.32899999618530273,
+   "0-2": 0.382999986410141,
+   "1-0": 0.257999986410141,
+   "1-1": 0.3019999861717224,
+   "1-2": 0.36500000953674316,
+   "2-0": 0.210999995470047,
+   "2-1": 0.2619999945163727,
+   "2-2": 0.3310000002384186,
+   "3-0": 0.13300000131130219,
+   "3-1": 0.18199999630451202,
+   "3-2": 0.2540000081062317
+  },
+  "in_play_out": {
+   "0-0": -0.2590000033378601,
+   "0-1": -0.22100000083446503,
+   "0-2": -0.16699999570846558,
+   "1-0": -0.2919999957084656,
+   "1-1": -0.24699999392032623,
+   "1-2": -0.1850000023841858,
+   "2-0": -0.33799999952316284,
+   "2-1": -0.28700000047683716,
+   "2-2": -0.21899999678134918,
+   "3-0": -0.41600000858306885,
+   "3-1": -0.367000013589859,
+   "3-2": -0.29600000381469727
+  },
+  "single": {
+   "0-0": 0.38499999046325684,
+   "0-1": 0.4230000078678131,
+   "0-2": 0.47699999809265137,
+   "1-0": 0.3529999852180481,
+   "1-1": 0.3970000147819519,
+   "1-2": 0.45899999141693115,
+   "2-0": 0.3059999942779541,
+   "2-1": 0.3569999933242798,
+   "2-2": 0.42500001192092896,
+   "3-0": 0.2280000001192093,
+   "3-1": 0.2770000100135803,
+   "3-2": 0.3479999899864197
+  },
+  "xbh": {
+   "0-0": 0.6959999799728394,
+   "0-1": 0.7310000061988831,
+   "0-2": 0.7900000214576721,
+   "1-0": 0.6600000262260437,
+   "1-1": 0.7089999914169312,
+   "1-2": 0.7699999809265137,
+   "2-0": 0.6230000257492065,
+   "2-1": 0.671999990940094,
+   "2-2": 0.7409999966621399,
+   "3-0": 0.5440000295639038,
+   "3-1": 0.5950000286102295,
+   "3-2": 0.6489999890327454
+  },
+  "hr": {
+   "0-0": 1.2660000324249268,
+   "0-1": 1.3040000200271606,
+   "0-2": 1.3580000400543213,
+   "1-0": 1.2339999675750732,
+   "1-1": 1.277999997138977,
+   "1-2": 1.340000033378601,
+   "2-0": 1.187000036239624,
+   "2-1": 1.2380000352859497,
+   "2-2": 1.305999994277954,
+   "3-0": 1.1089999675750732,
+   "3-1": 1.1579999923706055,
+   "3-2": 1.2289999723434448
+  }
+ },
+ "targets_secundarios": {
+  "is_gb_media_bip": 0.4485,
+  "is_gb_n": 108767,
+  "inplay_sin_bb_type": 6534,
+  "hard_hit_media_bip": 0.2444,
+  "hard_hit_n": 107554,
+  "inplay_sin_exitspeed": 7747,
+  "chase_in_zone_rb": 0.2857,
+  "chase_in_zone_rb_n": 336190,
+  "chase_in_strike_zone": 0.3411,
+  "chase_in_strike_zone_n": 408851,
+  "zone_swing_in_zone_rb": 0.6763
+ },
+ "splits": {
+  "season": {
+   "train": 498046,
+   "test": 133101
+  },
+  "pitcher_fold_pitches": {
+   "0": 125720,
+   "1": 125720,
+   "2": 125721,
+   "3": 125720,
+   "4": 125720,
+   "<NA>": 2546
+  },
+  "pitcher_fold_pitchers": {
+   "0": 209,
+   "1": 208,
+   "2": 209,
+   "3": 209,
+   "4": 209
+  }
+ },
+ "baseline": [
+  {
+   "split": "temporada (train 2024-25, test 2026)",
+   "pitches_test": 132376,
+   "rmse_pitch": 0.19333,
+   "rmse_pitch_media_global": 0.19333,
+   "grupos_pitcher_tipo_n50": 885,
+   "rmse_pitcher_tipo": 0.02118,
+   "rmse_pitcher_tipo_media_global": 0.02116,
+   "sd_obs_pitcher_tipo": 0.02104,
+   "piso_ruido_pitcher_tipo": 0.02022
+  },
+  {
+   "split": "pitcher GroupKFold 5 (predicciones fuera de fold, agregadas)",
+   "pitches_test": 628043,
+   "rmse_pitch": 0.19458,
+   "rmse_pitch_media_global": 0.19458,
+   "grupos_pitcher_tipo_n50": 2553,
+   "rmse_pitcher_tipo": 0.01898,
+   "rmse_pitcher_tipo_media_global": 0.01895,
+   "sd_obs_pitcher_tipo": 0.01893,
+   "piso_ruido_pitcher_tipo": 0.01716
+  },
+  {
+   "split": "  fold 0",
+   "pitches_test": 125658,
+   "rmse_pitch": 0.19276,
+   "rmse_pitch_media_global": 0.19275,
+   "grupos_pitcher_tipo_n50": 502,
+   "rmse_pitcher_tipo": 0.01716,
+   "rmse_pitcher_tipo_media_global": 0.01714,
+   "sd_obs_pitcher_tipo": 0.01711,
+   "piso_ruido_pitcher_tipo": 0.01642
+  },
+  {
+   "split": "  fold 1",
+   "pitches_test": 125498,
+   "rmse_pitch": 0.19373,
+   "rmse_pitch_media_global": 0.19373,
+   "grupos_pitcher_tipo_n50": 508,
+   "rmse_pitcher_tipo": 0.01895,
+   "rmse_pitcher_tipo_media_global": 0.01891,
+   "sd_obs_pitcher_tipo": 0.01881,
+   "piso_ruido_pitcher_tipo": 0.01749
+  },
+  {
+   "split": "  fold 2",
+   "pitches_test": 125608,
+   "rmse_pitch": 0.19602,
+   "rmse_pitch_media_global": 0.19602,
+   "grupos_pitcher_tipo_n50": 509,
+   "rmse_pitcher_tipo": 0.02037,
+   "rmse_pitcher_tipo_media_global": 0.02034,
+   "sd_obs_pitcher_tipo": 0.02036,
+   "piso_ruido_pitcher_tipo": 0.01716
+  },
+  {
+   "split": "  fold 3",
+   "pitches_test": 125674,
+   "rmse_pitch": 0.19654,
+   "rmse_pitch_media_global": 0.19654,
+   "grupos_pitcher_tipo_n50": 512,
+   "rmse_pitcher_tipo": 0.01939,
+   "rmse_pitcher_tipo_media_global": 0.01938,
+   "sd_obs_pitcher_tipo": 0.0193,
+   "piso_ruido_pitcher_tipo": 0.01742
+  },
+  {
+   "split": "  fold 4",
+   "pitches_test": 125605,
+   "rmse_pitch": 0.19381,
+   "rmse_pitch_media_global": 0.19381,
+   "grupos_pitcher_tipo_n50": 522,
+   "rmse_pitcher_tipo": 0.01885,
+   "rmse_pitcher_tipo_media_global": 0.01883,
+   "sd_obs_pitcher_tipo": 0.01884,
+   "piso_ruido_pitcher_tipo": 0.01726
+  }
+ ]
+}

@@ -1,0 +1,36 @@
+# ============================================================
+# Hackathon ISAC 2026 - Diablos Rojos (Stuff+)
+# Los datos son confidenciales: NUNCA se suben al repo.
+# ============================================================
+
+# --- Dataset original: solo se sube el diccionario de columnas
+modelo/*
+!modelo/stuff_plus_data_dictionary.csv
+modelo/*.parquet
+modelo/*.pkl
+modelo/*.rds
+
+# --- Datos procesados: los .parquet se regeneran con los scripts; los .csv agregados sí se suben
+data/processed/*.parquet
+
+# --- Cualquier archivo de datos en cualquier carpeta (p. ej. muestra_stuff.parquet en la raíz)
+*.parquet
+*.pkl
+*.rds
+
+# --- Modelos entrenados (se regeneran con src/train_models.py)
+models/
+*.cbm
+catboost_info/
+
+# --- Archivos de reports/ con filas a nivel pitch (datos, no agregados)
+reports/**/eda_resultados.json
+reports/**/pa_ejemplos_raros.csv
+reports/**/*_pitch.csv
+# Listas a nivel jugador (IDs anónimos por pitcher-temporada); se regeneran con build_features.py
+reports/**/recta_principal_pitcher_temporada.csv
+
+# --- Entorno y caché de Python
+.venv/
+__pycache__/
+*.pyc

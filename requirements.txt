@@ -1,0 +1,6 @@
+# Python 3.14 (probado con 3.14.0)
+numpy==2.5.4
+pandas==3.0.6
+pyarrow==26.0.0
+scipy==1.18.1
+catboost==1.2.10

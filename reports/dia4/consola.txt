@@ -1,0 +1,41 @@
+[   0.0 min] 631,147 pitches; elegibles para entrenar 628,484; features {'stuff': 21, 'location': 8, 'pitching': 25}
+[   0.0 min] Hiperparámetros cargados: {'stuff': {'depth': 6, 'learning_rate': 0.05}, 'location': {'depth': 6, 'learning_rate': 0.05}, 'pitching': {'depth': 8, 'learning_rate': 0.05}}
+[   0.0 min] Hiperparámetros usados (con override): {'stuff': {'depth': 6, 'learning_rate': 0.05}, 'location': {'depth': 6, 'learning_rate': 0.05}, 'pitching': {'depth': 6, 'learning_rate': 0.05}}
+[   0.0 min]   stuff     season  fold 0: best_iter 641, 1.3 min
+[   0.0 min]   stuff     park    fold 0: best_iter 451, 0.9 min
+[   0.0 min]   stuff     pitcher fold 0: best_iter 560, 1.2 min
+[   0.0 min]   stuff     pitcher fold 1: best_iter 494, 1.0 min
+[   0.1 min]   stuff     pitcher fold 2: best_iter 603, 2.6 min
+[   0.1 min]   stuff     pitcher fold 3: best_iter 498, 2.8 min
+[   0.1 min]   stuff     pitcher fold 4: best_iter 495, 2.7 min
+[   0.1 min]   location  season  fold 0: best_iter 915, 2.1 min
+[   0.1 min]   location  park    fold 0: best_iter 1029, 1.1 min
+[   0.1 min]   location  pitcher fold 0: best_iter 1084, 1.6 min
+[   0.1 min]   location  pitcher fold 1: best_iter 1128, 1.7 min
+[   0.1 min]   location  pitcher fold 2: best_iter 1060, 1.6 min
+[   0.1 min]   location  pitcher fold 3: best_iter 840, 1.4 min
+[   0.1 min]   location  pitcher fold 4: best_iter 1088, 1.6 min
+[   3.4 min]   pitching  season  fold 0: best_iter 1240, 3.3 min
+[   6.0 min]   pitching  park    fold 0: best_iter 1141, 2.6 min
+[   9.2 min]   pitching  pitcher fold 0: best_iter 1409, 3.2 min
+[  11.9 min]   pitching  pitcher fold 1: best_iter 1144, 2.6 min
+[  14.4 min]   pitching  pitcher fold 2: best_iter 1091, 2.5 min
+[  17.8 min]   pitching  pitcher fold 3: best_iter 1415, 3.3 min
+[  20.4 min]   pitching  pitcher fold 4: best_iter 1071, 2.7 min
+[  22.2 min]   stuff final: 548 iteraciones, 1.7 min
+[  24.6 min]   location final: 1167 iteraciones, 2.5 min
+[  28.9 min]   pitching final: 1259 iteraciones, 4.3 min
+[  28.9 min] Calibración: isotónica necesaria {'stuff': False, 'location': False, 'pitching': False}
+[  29.1 min] Métricas:
+  modelo   split  log_loss  rmse_pitcher_tipo  corr_ponderada_pitcher_tipo  pct_varianza_explicable
+   stuff  season   1.69585            0.02033                      0.29067                 88.70243
+   stuff pitcher   1.68700            0.01875                      0.30210                 13.29020
+   stuff    park   1.69610            0.02457                      0.19815                -44.57435
+location  season   1.19779            0.02030                      0.32337                 92.11846
+location pitcher   1.20367            0.01815                      0.31953                 46.83624
+location    park   1.21666            0.02383                      0.28111                -13.19861
+pitching  season   1.18198            0.01966                      0.40671                156.86479
+pitching pitcher   1.18650            0.01751                      0.42341                 81.49015
+pitching    park   1.19728            0.02211                      0.31789                 55.70145
+[  29.1 min] Estabilidad (corr con RV t+1): stuff: 0.164, location: 0.153, pitching: 0.286; ref RV 0.173
+PUNTO DE CONTROL: Stuff+ no supera al baseline en log loss NI en estabilidad. Detenido.

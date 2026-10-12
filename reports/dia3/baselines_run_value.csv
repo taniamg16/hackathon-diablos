@@ -1,0 +1,7 @@
+baseline,split,pitches_test,rmse_pitch,grupos_n50,rmse_pitcher_tipo,corr_ponderada_pitcher_tipo,piso_ruido,pct_varianza_explicable
+nulo (conteo),season,132376,0.19333,885,0.02118,-0.10604,0.02022,0.0
+conteo x tipo,season,132376,0.19333,885,0.02117,0.06971,0.02022,0.21076
+nulo (conteo),pitcher,628043,0.19458,2553,0.01898,-0.13198,0.01716,0.0
+conteo x tipo,pitcher,628043,0.19457,2553,0.01886,0.12183,0.01716,6.85455
+nulo (conteo),park,183127,0.20191,1040,0.02351,-0.03461,0.02094,0.0
+conteo x tipo,park,183127,0.20188,1040,0.02335,0.17043,0.02094,6.47433
