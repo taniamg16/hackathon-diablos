@@ -1,0 +1,6 @@
+# datos de ISAC y archivos pesados que se regeneran con el pipeline
+*.parquet
+*.pkl
+*.rds
+outputs/log_*.txt
+__pycache__/
