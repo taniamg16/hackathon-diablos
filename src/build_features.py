@@ -239,7 +239,10 @@ LOG["axis_deviation_por_tipo"] = axd.reset_index().to_dict("records")
 # ---------------------------------------------------------------------------
 rng = np.random.default_rng(SEED)
 B = 2000
-VARS = ["InducedVertBreak", "HB_arm", "RelSpeed", "SpinRate", "SpeedDrop"]
+VARS = ["InducedVertBreak", "HB_arm", "RelSpeed", "SpinRate", "SpeedDrop", "VAA_adj", "HAA_adj"]
+# Día 5: VAA_adj y HAA_adj también se traducen (cambio aditivo en grados, mismos pares)
+df["VAA_adj"] = f["VAA_adj"].to_numpy()
+df["HAA_adj"] = f["HAA_adj"].to_numpy()
 v = df[df["valid_physics"] & df["pitcher_anon_id"].notna()]
 g = v.groupby(["pitcher_anon_id", "AutoPitchType", "year", "altitude_category"])[VARS].agg(["mean", "size"])
 n = g[("RelSpeed", "size")]
@@ -297,12 +300,17 @@ for alt in ["Medium Altitude", "Extreme Altitude"]:
                 f"{corto}_rmse_prop_loo": round(float(np.sqrt(np.mean(ep ** 2))), 3),
                 f"{corto}_rmse_shift_loo": round(float(np.sqrt(np.mean(ec ** 2))), 3),
                 f"{corto}_mejor": "proporcional" if np.mean(ep ** 2) < np.mean(ec ** 2) else "constante"})
-        for var, corto in [("RelSpeed", "velo"), ("SpinRate", "spin"), ("SpeedDrop", "speeddrop")]:
+        for var, corto in [("RelSpeed", "velo"), ("SpinRate", "spin"), ("SpeedDrop", "speeddrop"),
+                           ("VAA_adj", "vaa"), ("HAA_adj", "haa")]:
             dlt = (mm[f"{var}_alt"] - mm[f"{var}_sea"]).to_numpy()
             db = (W * dlt).sum(1) / W.sum(1)
-            fila.update({f"{corto}_cambio": round(float(dlt.mean()), 2),
-                         f"{corto}_cambio_lo": round(float(np.percentile(db, 2.5)), 2),
-                         f"{corto}_cambio_hi": round(float(np.percentile(db, 97.5)), 2)})
+            dec = 3 if corto in ("vaa", "haa") else 2
+            lo, hi = np.percentile(db, 2.5), np.percentile(db, 97.5)
+            fila.update({f"{corto}_cambio": round(float(dlt.mean()), dec),
+                         f"{corto}_cambio_lo": round(float(lo), dec),
+                         f"{corto}_cambio_hi": round(float(hi), dec)})
+            if corto in ("vaa", "haa"):
+                fila[f"{corto}_significativo"] = bool(lo > 0 or hi < 0)  # IC 95% no incluye 0
         filas.append(fila)
 mt = pd.DataFrame(filas)
 mt.to_csv(DATA / "movement_translation.csv", index=False)

@@ -35,6 +35,7 @@ Todo se corre desde la carpeta del proyecto con el Python del `.venv`.
 | 2 | `python src/build_targets.py` | Run value por pitch, `outcome_class` y particiones (Día 2) | ~1.5 min |
 | 3 | `python src/build_features.py` | Features, traducción de movimiento por altitud y baselines (Día 3) | ~30 s |
 | 4 | `python src/train_models.py` | Entrena y evalúa Stuff+, Location+ y Pitching+ con CatBoost (Día 4) | ~1–1.5 h |
+| 5 | `python src/score_variants.py` | Variantes neutral/extreme, escala con referencia neutral y pruebas de estabilidad (Día 5) | ~3 min |
 
 \* Medido en una laptop con 16 núcleos y 16 GB de RAM. `train_models.py` usa 4 hilos y tiene un tope de 4 GB de RAM para CatBoost. Guarda cada ajuste en `models/cache/`: si se interrumpe, al volver a correrlo continúa donde se quedó. Con `--force` reentrena todo desde cero.
 
@@ -45,7 +46,7 @@ En Windows conviene usar `PYTHONUTF8=1`, por ejemplo `PYTHONUTF8=1 .venv/Scripts
 - Los resultados de CatBoost pueden variar en los últimos decimales según el número de hilos.
 - Los ajustes originales de Stuff+ y Location+ usaron 16 hilos; los de Pitching+, 4.
 
-**Estado (Día 4):** `train_models.py` se detiene en un punto de control si Stuff+ no supera al baseline en log loss ni en estabilidad. Ver `reports/dia4/consola.txt`. Falta decidir cómo seguir.
+**Estado:** Días 1–5 completos. Para rankings usa `stuff_plus_neutral` y `pitching_plus_neutral` de `data/processed/preds_oof.parquet` (ver `reports/dia5_ajustes.md`).
 
 ## Estructura
 
@@ -60,6 +61,7 @@ Diablos/
 │   ├── build_targets.py            # Día 2
 │   ├── build_features.py           # Día 3
 │   ├── train_models.py             # Día 4
+│   ├── score_variants.py           # Día 5: variantes neutral/extreme y estabilidad
 │   ├── eval_utils.py               # métricas y particiones oficiales (protocolo de evaluación)
 │   └── stuff_model.py              # API de scoring: score(), score_at_altitude()
 ├── data/processed/

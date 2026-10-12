@@ -571,7 +571,15 @@
    "spin_cambio_hi": 29.75,
    "speeddrop_cambio": -0.91,
    "speeddrop_cambio_lo": -0.95,
-   "speeddrop_cambio_hi": -0.88
+   "speeddrop_cambio_hi": -0.88,
+   "vaa_cambio": -0.141,
+   "vaa_cambio_lo": -0.152,
+   "vaa_cambio_hi": -0.13,
+   "vaa_significativo": true,
+   "haa_cambio": -0.172,
+   "haa_cambio_lo": -0.191,
+   "haa_cambio_hi": -0.153,
+   "haa_significativo": true
   },
   {
    "altitude_category": "Medium Altitude",
@@ -612,7 +620,15 @@
    "spin_cambio_hi": 19.41,
    "speeddrop_cambio": -0.91,
    "speeddrop_cambio_lo": -0.95,
-   "speeddrop_cambio_hi": -0.86
+   "speeddrop_cambio_hi": -0.86,
+   "vaa_cambio": -0.055,
+   "vaa_cambio_lo": -0.077,
+   "vaa_cambio_hi": -0.031,
+   "vaa_significativo": true,
+   "haa_cambio": -0.262,
+   "haa_cambio_lo": -0.284,
+   "haa_cambio_hi": -0.238,
+   "haa_significativo": true
   },
   {
    "altitude_category": "Medium Altitude",
@@ -653,7 +669,15 @@
    "spin_cambio_hi": 35.22,
    "speeddrop_cambio": -0.54,
    "speeddrop_cambio_lo": -0.6,
-   "speeddrop_cambio_hi": -0.47
+   "speeddrop_cambio_hi": -0.47,
+   "vaa_cambio": -0.027,
+   "vaa_cambio_lo": -0.066,
+   "vaa_cambio_hi": 0.014,
+   "vaa_significativo": false,
+   "haa_cambio": -0.008,
+   "haa_cambio_lo": -0.07,
+   "haa_cambio_hi": 0.059,
+   "haa_significativo": false
   },
   {
    "altitude_category": "Medium Altitude",
@@ -694,7 +718,15 @@
    "spin_cambio_hi": 76.54,
    "speeddrop_cambio": -0.46,
    "speeddrop_cambio_lo": -0.49,
-   "speeddrop_cambio_hi": -0.43
+   "speeddrop_cambio_hi": -0.43,
+   "vaa_cambio": 0.066,
+   "vaa_cambio_lo": 0.046,
+   "vaa_cambio_hi": 0.088,
+   "vaa_significativo": true,
+   "haa_cambio": 0.094,
+   "haa_cambio_lo": 0.066,
+   "haa_cambio_hi": 0.123,
+   "haa_significativo": true
   },
   {
    "altitude_category": "Medium Altitude",
@@ -735,7 +767,15 @@
    "spin_cambio_hi": 45.04,
    "speeddrop_cambio": -0.58,
    "speeddrop_cambio_lo": -0.63,
-   "speeddrop_cambio_hi": -0.53
+   "speeddrop_cambio_hi": -0.53,
+   "vaa_cambio": 0.203,
+   "vaa_cambio_lo": 0.16,
+   "vaa_cambio_hi": 0.244,
+   "vaa_significativo": true,
+   "haa_cambio": 0.213,
+   "haa_cambio_lo": 0.169,
+   "haa_cambio_hi": 0.255,
+   "haa_significativo": true
   },
   {
    "altitude_category": "Medium Altitude",
@@ -776,7 +816,15 @@
    "spin_cambio_hi": 25.64,
    "speeddrop_cambio": -0.77,
    "speeddrop_cambio_lo": -0.81,
-   "speeddrop_cambio_hi": -0.73
+   "speeddrop_cambio_hi": -0.73,
+   "vaa_cambio": -0.079,
+   "vaa_cambio_lo": -0.108,
+   "vaa_cambio_hi": -0.049,
+   "vaa_significativo": true,
+   "haa_cambio": -0.261,
+   "haa_cambio_lo": -0.291,
+   "haa_cambio_hi": -0.23,
+   "haa_significativo": true
   },
   {
    "altitude_category": "Medium Altitude",
@@ -817,7 +865,15 @@
    "spin_cambio_hi": 27.57,
    "speeddrop_cambio": -0.52,
    "speeddrop_cambio_lo": -0.76,
-   "speeddrop_cambio_hi": -0.3
+   "speeddrop_cambio_hi": -0.3,
+   "vaa_cambio": -0.083,
+   "vaa_cambio_lo": -0.2,
+   "vaa_cambio_hi": 0.023,
+   "vaa_significativo": false,
+   "haa_cambio": -0.198,
+   "haa_cambio_lo": -0.247,
+   "haa_cambio_hi": -0.12,
+   "haa_significativo": true
   },
   {
    "altitude_category": "Medium Altitude",
@@ -858,7 +914,15 @@
    "spin_cambio_hi": 35.38,
    "speeddrop_cambio": -0.74,
    "speeddrop_cambio_lo": -0.76,
-   "speeddrop_cambio_hi": -0.71
+   "speeddrop_cambio_hi": -0.71,
+   "vaa_cambio": -0.032,
+   "vaa_cambio_lo": -0.044,
+   "vaa_cambio_hi": -0.02,
+   "vaa_significativo": true,
+   "haa_cambio": -0.094,
+   "haa_cambio_lo": -0.112,
+   "haa_cambio_hi": -0.075,
+   "haa_significativo": true
   },
   {
    "altitude_category": "Extreme Altitude",
@@ -899,7 +963,15 @@
    "spin_cambio_hi": 8.43,
    "speeddrop_cambio": -1.36,
    "speeddrop_cambio_lo": -1.39,
-   "speeddrop_cambio_hi": -1.33
+   "speeddrop_cambio_hi": -1.33,
+   "vaa_cambio": -0.249,
+   "vaa_cambio_lo": -0.261,
+   "vaa_cambio_hi": -0.237,
+   "vaa_significativo": true,
+   "haa_cambio": -0.232,
+   "haa_cambio_lo": -0.25,
+   "haa_cambio_hi": -0.212,
+   "haa_significativo": true
   },
   {
    "altitude_category": "Extreme Altitude",
@@ -940,7 +1012,15 @@
    "spin_cambio_hi": 5.16,
    "speeddrop_cambio": -1.33,
    "speeddrop_cambio_lo": -1.36,
-   "speeddrop_cambio_hi": -1.29
+   "speeddrop_cambio_hi": -1.29,
+   "vaa_cambio": -0.127,
+   "vaa_cambio_lo": -0.149,
+   "vaa_cambio_hi": -0.102,
+   "vaa_significativo": true,
+   "haa_cambio": -0.344,
+   "haa_cambio_lo": -0.371,
+   "haa_cambio_hi": -0.319,
+   "haa_significativo": true
   },
   {
    "altitude_category": "Extreme Altitude",
@@ -981,7 +1061,15 @@
    "spin_cambio_hi": 6.46,
    "speeddrop_cambio": -0.87,
    "speeddrop_cambio_lo": -0.94,
-   "speeddrop_cambio_hi": -0.8
+   "speeddrop_cambio_hi": -0.8,
+   "vaa_cambio": -0.126,
+   "vaa_cambio_lo": -0.165,
+   "vaa_cambio_hi": -0.083,
+   "vaa_significativo": true,
+   "haa_cambio": 0.024,
+   "haa_cambio_lo": -0.038,
+   "haa_cambio_hi": 0.087,
+   "haa_significativo": false
   },
   {
    "altitude_category": "Extreme Altitude",
@@ -1022,7 +1110,15 @@
    "spin_cambio_hi": 48.42,
    "speeddrop_cambio": -0.75,
    "speeddrop_cambio_lo": -0.78,
-   "speeddrop_cambio_hi": -0.72
+   "speeddrop_cambio_hi": -0.72,
+   "vaa_cambio": 0.024,
+   "vaa_cambio_lo": 0.001,
+   "vaa_cambio_hi": 0.047,
+   "vaa_significativo": true,
+   "haa_cambio": 0.127,
+   "haa_cambio_lo": 0.098,
+   "haa_cambio_hi": 0.156,
+   "haa_significativo": true
   },
   {
    "altitude_category": "Extreme Altitude",
@@ -1063,7 +1159,15 @@
    "spin_cambio_hi": 26.52,
    "speeddrop_cambio": -0.92,
    "speeddrop_cambio_lo": -0.97,
-   "speeddrop_cambio_hi": -0.87
+   "speeddrop_cambio_hi": -0.87,
+   "vaa_cambio": 0.258,
+   "vaa_cambio_lo": 0.213,
+   "vaa_cambio_hi": 0.3,
+   "vaa_significativo": true,
+   "haa_cambio": 0.321,
+   "haa_cambio_lo": 0.275,
+   "haa_cambio_hi": 0.366,
+   "haa_significativo": true
   },
   {
    "altitude_category": "Extreme Altitude",
@@ -1104,7 +1208,15 @@
    "spin_cambio_hi": 5.08,
    "speeddrop_cambio": -1.11,
    "speeddrop_cambio_lo": -1.15,
-   "speeddrop_cambio_hi": -1.07
+   "speeddrop_cambio_hi": -1.07,
+   "vaa_cambio": -0.128,
+   "vaa_cambio_lo": -0.16,
+   "vaa_cambio_hi": -0.096,
+   "vaa_significativo": true,
+   "haa_cambio": -0.344,
+   "haa_cambio_lo": -0.38,
+   "haa_cambio_hi": -0.307,
+   "haa_significativo": true
   },
   {
    "altitude_category": "Extreme Altitude",
@@ -1145,7 +1257,15 @@
    "spin_cambio_hi": 13.12,
    "speeddrop_cambio": -0.88,
    "speeddrop_cambio_lo": -1.02,
-   "speeddrop_cambio_hi": -0.73
+   "speeddrop_cambio_hi": -0.73,
+   "vaa_cambio": -0.081,
+   "vaa_cambio_lo": -0.203,
+   "vaa_cambio_hi": 0.049,
+   "vaa_significativo": false,
+   "haa_cambio": -0.322,
+   "haa_cambio_lo": -0.383,
+   "haa_cambio_hi": -0.247,
+   "haa_significativo": true
   },
   {
    "altitude_category": "Extreme Altitude",
@@ -1186,7 +1306,15 @@
    "spin_cambio_hi": 13.94,
    "speeddrop_cambio": -1.12,
    "speeddrop_cambio_lo": -1.14,
-   "speeddrop_cambio_hi": -1.09
+   "speeddrop_cambio_hi": -1.09,
+   "vaa_cambio": -0.099,
+   "vaa_cambio_lo": -0.112,
+   "vaa_cambio_hi": -0.087,
+   "vaa_significativo": true,
+   "haa_cambio": -0.125,
+   "haa_cambio_lo": -0.145,
+   "haa_cambio_hi": -0.104,
+   "haa_significativo": true
   }
  ],
  "baselines_rv": [

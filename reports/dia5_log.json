@@ -1,0 +1,998 @@
+{
+ "batter_right_share": {
+  "global": 0.5818121610338004,
+  "por_fold": {
+   "0": 0.580534957574456,
+   "1": 0.5845001103640821,
+   "2": 0.5809258670060452,
+   "3": 0.5799861199766942,
+   "4": 0.582630880864459
+  }
+ },
+ "plus_constants": {
+  "stuff": {
+   "2024": {
+    "mean": -0.008849669247865677,
+    "sd": 0.006564192473888397
+   },
+   "2025": {
+    "mean": -0.009071184322237968,
+    "sd": 0.006463746074587107
+   },
+   "2026": {
+    "mean": -0.009242244064807892,
+    "sd": 0.006315089762210846
+   },
+   "all": {
+    "mean": -0.009021001867949963,
+    "sd": 0.0064741456881165504
+   },
+   "referencia": "xRV neutral (lado integrado, No Altitude), out-of-fold, por temporada"
+  },
+  "pitching": {
+   "2024": {
+    "mean": -0.0039049338083714247,
+    "sd": 0.03828492760658264
+   },
+   "2025": {
+    "mean": -0.004866554401814938,
+    "sd": 0.038573604077100754
+   },
+   "2026": {
+    "mean": -0.004484381061047316,
+    "sd": 0.038338031619787216
+   },
+   "all": {
+    "mean": -0.004415562376379967,
+    "sd": 0.03841574117541313
+   },
+   "referencia": "xRV neutral (lado integrado, No Altitude), out-of-fold, por temporada"
+  },
+  "location": {
+   "2024": {
+    "mean": -0.004289781209081411,
+    "sd": 0.03670790046453476
+   },
+   "2025": {
+    "mean": -0.004671080037951469,
+    "sd": 0.036946557462215424
+   },
+   "2026": {
+    "mean": -0.004092261660844088,
+    "sd": 0.0365244597196579
+   },
+   "all": {
+    "mean": -0.004403687082231045,
+    "sd": 0.03676783666014671
+   },
+   "referencia": "xRV neutral (lado integrado, No Altitude), out-of-fold, por temporada"
+  }
+ },
+ "resumen_escala": {
+  "stuff_plus": {
+   "media": 91.35,
+   "sd": 12.88
+  },
+  "stuff_plus_neutral": {
+   "media": 100.0,
+   "sd": 10.0
+  },
+  "stuff_plus_extreme": {
+   "media": 82.24,
+   "sd": 9.6
+  },
+  "pitching_plus": {
+   "media": 98.8,
+   "sd": 9.69
+  },
+  "pitching_plus_neutral": {
+   "media": 100.0,
+   "sd": 10.0
+  },
+  "pitching_plus_extreme": {
+   "media": 97.09,
+   "sd": 9.05
+  },
+  "location_plus": {
+   "media": 98.78,
+   "sd": 9.82
+  },
+  "location_plus_neutral": {
+   "media": 100.0,
+   "sd": 10.0
+  },
+  "stuff_plus_dia4": {
+   "media": 100.0,
+   "sd": 10.0
+  }
+ },
+ "plus_por_altitud_observada": {
+  "Extreme Altitude": {
+   "stuff_plus": 82.81999969482422,
+   "stuff_plus_neutral": 100.55000305175781,
+   "stuff_plus_extreme": 82.88999938964844,
+   "pitching_plus_neutral": 99.97000122070312
+  },
+  "Medium Altitude": {
+   "stuff_plus": 85.9000015258789,
+   "stuff_plus_neutral": 100.02999877929688,
+   "stuff_plus_extreme": 82.4000015258789,
+   "pitching_plus_neutral": 100.04000091552734
+  },
+  "No Altitude": {
+   "stuff_plus": 99.5199966430664,
+   "stuff_plus_neutral": 99.6500015258789,
+   "stuff_plus_extreme": 81.75,
+   "pitching_plus_neutral": 100.0
+  }
+ },
+ "prueba_vaa": {
+  "n": 1000,
+  "modelo": "stuff_final, escala nueva",
+  "caida_completa_sin_vaa": -20.84,
+  "caida_completa_con_vaa": -21.54,
+  "caida_solo_movimiento_sin_vaa": -10.03,
+  "caida_solo_movimiento_con_vaa": -10.56,
+  "vaa_adj_medio_antes_despues": [
+   -4.995,
+   -5.244
+  ],
+  "haa_adj_medio_antes_despues": [
+   -0.906,
+   -1.138
+  ]
+ },
+ "estabilidad_anio_siguiente": {
+  "RV(t) -> RV(t+1) [referencia]": {
+   "pares": 335,
+   "r": 0.176,
+   "ic95": [
+    0.074,
+    0.278
+   ],
+   "r_2024->2025": 0.223,
+   "r_2025->2026": 0.248
+  },
+  "Stuff+ neutral(t) -> RV(t+1)": {
+   "pares": 335,
+   "r": 0.084,
+   "ic95": [
+    -0.035,
+    0.204
+   ],
+   "r_2024->2025": -0.042,
+   "r_2025->2026": 0.201
+  },
+  "Pitching+ neutral(t) -> RV(t+1)": {
+   "pares": 335,
+   "r": 0.234,
+   "ic95": [
+    0.121,
+    0.348
+   ],
+   "r_2024->2025": 0.127,
+   "r_2025->2026": 0.337
+  },
+  "Stuff+ observado Día 4 (t) -> RV(t+1)": {
+   "pares": 335,
+   "r": 0.16,
+   "ic95": [
+    0.047,
+    0.272
+   ],
+   "r_2024->2025": 0.052,
+   "r_2025->2026": 0.26
+  },
+  "RV ajustado(t) -> RV ajustado(t+1) [referencia ajustada]": {
+   "pares": 335,
+   "r": 0.23,
+   "ic95": [
+    0.133,
+    0.326
+   ],
+   "r_2024->2025": 0.224,
+   "r_2025->2026": 0.244
+  },
+  "Stuff+ neutral(t) -> RV ajustado(t+1)": {
+   "pares": 335,
+   "r": 0.103,
+   "ic95": [
+    -0.017,
+    0.219
+   ],
+   "r_2024->2025": -0.023,
+   "r_2025->2026": 0.218
+  },
+  "Pitching+ neutral(t) -> RV ajustado(t+1)": {
+   "pares": 335,
+   "r": 0.255,
+   "ic95": [
+    0.149,
+    0.368
+   ],
+   "r_2024->2025": 0.154,
+   "r_2025->2026": 0.34
+  },
+  "Stuff+ observado Día 4 (t) -> RV ajustado(t+1)": {
+   "pares": 335,
+   "r": 0.073,
+   "ic95": [
+    -0.039,
+    0.179
+   ],
+   "r_2024->2025": -0.028,
+   "r_2025->2026": 0.157
+  },
+  "Autocorr. % pitches en altitud extrema t -> t+1": {
+   "pares": 335,
+   "r": 0.557,
+   "ic95": [
+    0.459,
+    0.647
+   ],
+   "r_2024->2025": 0.528,
+   "r_2025->2026": 0.587
+  },
+  "% pitches en extrema(t+1) -> RV(t+1)": {
+   "pares": 335,
+   "r": 0.206,
+   "ic95": [
+    0.089,
+    0.307
+   ],
+   "r_2024->2025": 0.186,
+   "r_2025->2026": 0.234
+  },
+  "Autocorr. Stuff+ neutral t -> t+1": {
+   "pares": 335,
+   "r": 0.794,
+   "ic95": [
+    0.747,
+    0.836
+   ],
+   "r_2024->2025": 0.804,
+   "r_2025->2026": 0.783
+  },
+  "Autocorr. Pitching+ neutral t -> t+1": {
+   "pares": 335,
+   "r": 0.633,
+   "ic95": [
+    0.545,
+    0.707
+   ],
+   "r_2024->2025": 0.634,
+   "r_2025->2026": 0.635
+  },
+  "Autocorr. RV t -> t+1": {
+   "pares": 335,
+   "r": 0.176,
+   "ic95": [
+    0.074,
+    0.278
+   ],
+   "r_2024->2025": 0.223,
+   "r_2025->2026": 0.248
+  }
+ },
+ "split_half": {
+  "Stuff+ neutral": {
+   "pitcher_temporadas": 816,
+   "r_mitades": 0.989,
+   "spearman_brown": 0.994,
+   "ic95": [
+    0.994,
+    0.995
+   ]
+  },
+  "Pitching+ neutral": {
+   "pitcher_temporadas": 816,
+   "r_mitades": 0.769,
+   "spearman_brown": 0.869,
+   "ic95": [
+    0.852,
+    0.885
+   ]
+  },
+  "RV observado": {
+   "pitcher_temporadas": 816,
+   "r_mitades": 0.197,
+   "spearman_brown": 0.329,
+   "ic95": [
+    0.262,
+    0.394
+   ]
+  }
+ },
+ "curva_muestra_chica": {
+  "pitcher_temporadas": 622,
+  "filas": [
+   {
+    "N": 50,
+    "metrica": "Stuff+ neutral",
+    "r": 0.237,
+    "ic95_lo": 0.163,
+    "ic95_hi": 0.309,
+    "sd_entre_semillas": 0.013
+   },
+   {
+    "N": 50,
+    "metrica": "Pitching+ neutral",
+    "r": 0.248,
+    "ic95_lo": 0.196,
+    "ic95_hi": 0.295,
+    "sd_entre_semillas": 0.032
+   },
+   {
+    "N": 50,
+    "metrica": "RV observado",
+    "r": 0.121,
+    "ic95_lo": 0.088,
+    "ic95_hi": 0.154,
+    "sd_entre_semillas": 0.027
+   },
+   {
+    "N": 100,
+    "metrica": "Stuff+ neutral",
+    "r": 0.232,
+    "ic95_lo": 0.159,
+    "ic95_hi": 0.304,
+    "sd_entre_semillas": 0.015
+   },
+   {
+    "N": 100,
+    "metrica": "Pitching+ neutral",
+    "r": 0.285,
+    "ic95_lo": 0.227,
+    "ic95_hi": 0.339,
+    "sd_entre_semillas": 0.032
+   },
+   {
+    "N": 100,
+    "metrica": "RV observado",
+    "r": 0.149,
+    "ic95_lo": 0.107,
+    "ic95_hi": 0.19,
+    "sd_entre_semillas": 0.03
+   },
+   {
+    "N": 200,
+    "metrica": "Stuff+ neutral",
+    "r": 0.22,
+    "ic95_lo": 0.152,
+    "ic95_hi": 0.286,
+    "sd_entre_semillas": 0.021
+   },
+   {
+    "N": 200,
+    "metrica": "Pitching+ neutral",
+    "r": 0.294,
+    "ic95_lo": 0.233,
+    "ic95_hi": 0.349,
+    "sd_entre_semillas": 0.026
+   },
+   {
+    "N": 200,
+    "metrica": "RV observado",
+    "r": 0.189,
+    "ic95_lo": 0.139,
+    "ic95_hi": 0.237,
+    "sd_entre_semillas": 0.023
+   },
+   {
+    "N": 300,
+    "metrica": "Stuff+ neutral",
+    "r": 0.189,
+    "ic95_lo": 0.129,
+    "ic95_hi": 0.245,
+    "sd_entre_semillas": 0.029
+   },
+   {
+    "N": 300,
+    "metrica": "Pitching+ neutral",
+    "r": 0.27,
+    "ic95_lo": 0.215,
+    "ic95_hi": 0.321,
+    "sd_entre_semillas": 0.027
+   },
+   {
+    "N": 300,
+    "metrica": "RV observado",
+    "r": 0.195,
+    "ic95_lo": 0.142,
+    "ic95_hi": 0.245,
+    "sd_entre_semillas": 0.031
+   }
+  ]
+ },
+ "efecto_altitud_por_tipo": [
+  {
+   "AutoPitchType": "Four-Seam",
+   "pitches": 215089,
+   "pitchers": 1020,
+   "stuff_plus_neutral": 101.11,
+   "stuff_plus_neutral_ic": [
+    100.399,
+    101.811
+   ],
+   "stuff_plus_extreme": 79.93,
+   "stuff_plus_extreme_ic": [
+    79.354,
+    80.456
+   ],
+   "stuff_plus_delta_alt": -21.18,
+   "stuff_plus_delta_alt_ic": [
+    -21.513,
+    -20.869
+   ],
+   "stuff_plus_delta_fisica": -10.76,
+   "stuff_plus_delta_fisica_ic": [
+    -11.08,
+    -10.45
+   ],
+   "stuff_plus_delta_entorno": -9.85,
+   "stuff_plus_delta_entorno_ic": [
+    -9.972,
+    -9.716
+   ],
+   "stuff_plus_interaccion": -0.58,
+   "stuff_plus_interaccion_ic": [
+    -0.679,
+    -0.478
+   ],
+   "vs_recta_mismo_pitcher": NaN
+  },
+  {
+   "AutoPitchType": "Sinker",
+   "pitches": 109453,
+   "pitchers": 939,
+   "stuff_plus_neutral": 98.25,
+   "stuff_plus_neutral_ic": [
+    97.635,
+    98.816
+   ],
+   "stuff_plus_extreme": 78.62,
+   "stuff_plus_extreme_ic": [
+    78.09,
+    79.154
+   ],
+   "stuff_plus_delta_alt": -19.62,
+   "stuff_plus_delta_alt_ic": [
+    -19.994,
+    -19.208
+   ],
+   "stuff_plus_delta_fisica": -6.92,
+   "stuff_plus_delta_fisica_ic": [
+    -7.21,
+    -6.601
+   ],
+   "stuff_plus_delta_entorno": -12.53,
+   "stuff_plus_delta_entorno_ic": [
+    -12.735,
+    -12.325
+   ],
+   "stuff_plus_interaccion": -0.17,
+   "stuff_plus_interaccion_ic": [
+    -0.262,
+    -0.071
+   ],
+   "vs_recta_mismo_pitcher": 1.41
+  },
+  {
+   "AutoPitchType": "Changeup",
+   "pitches": 77715,
+   "pitchers": 956,
+   "stuff_plus_neutral": 95.43,
+   "stuff_plus_neutral_ic": [
+    94.633,
+    96.186
+   ],
+   "stuff_plus_extreme": 77.48,
+   "stuff_plus_extreme_ic": [
+    76.742,
+    78.219
+   ],
+   "stuff_plus_delta_alt": -17.95,
+   "stuff_plus_delta_alt_ic": [
+    -18.456,
+    -17.425
+   ],
+   "stuff_plus_delta_fisica": -4.24,
+   "stuff_plus_delta_fisica_ic": [
+    -4.534,
+    -3.944
+   ],
+   "stuff_plus_delta_entorno": -13.0,
+   "stuff_plus_delta_entorno_ic": [
+    -13.314,
+    -12.69
+   ],
+   "stuff_plus_interaccion": -0.72,
+   "stuff_plus_interaccion_ic": [
+    -0.824,
+    -0.608
+   ],
+   "vs_recta_mismo_pitcher": 3.28
+  },
+  {
+   "AutoPitchType": "Splitter",
+   "pitches": 7206,
+   "pitchers": 397,
+   "stuff_plus_neutral": 94.65,
+   "stuff_plus_neutral_ic": [
+    92.163,
+    96.678
+   ],
+   "stuff_plus_extreme": 80.04,
+   "stuff_plus_extreme_ic": [
+    77.921,
+    82.194
+   ],
+   "stuff_plus_delta_alt": -14.62,
+   "stuff_plus_delta_alt_ic": [
+    -15.894,
+    -13.468
+   ],
+   "stuff_plus_delta_fisica": -1.89,
+   "stuff_plus_delta_fisica_ic": [
+    -2.187,
+    -1.549
+   ],
+   "stuff_plus_delta_entorno": -12.18,
+   "stuff_plus_delta_entorno_ic": [
+    -13.089,
+    -11.34
+   ],
+   "stuff_plus_interaccion": -0.55,
+   "stuff_plus_interaccion_ic": [
+    -0.755,
+    -0.377
+   ],
+   "vs_recta_mismo_pitcher": 5.87
+  },
+  {
+   "AutoPitchType": "Curveball",
+   "pitches": 53243,
+   "pitchers": 864,
+   "stuff_plus_neutral": 98.6,
+   "stuff_plus_neutral_ic": [
+    97.607,
+    99.718
+   ],
+   "stuff_plus_extreme": 84.9,
+   "stuff_plus_extreme_ic": [
+    83.831,
+    86.105
+   ],
+   "stuff_plus_delta_alt": -13.7,
+   "stuff_plus_delta_alt_ic": [
+    -14.29,
+    -13.106
+   ],
+   "stuff_plus_delta_fisica": -1.61,
+   "stuff_plus_delta_fisica_ic": [
+    -2.021,
+    -1.217
+   ],
+   "stuff_plus_delta_entorno": -11.1,
+   "stuff_plus_delta_entorno_ic": [
+    -11.431,
+    -10.747
+   ],
+   "stuff_plus_interaccion": -1.0,
+   "stuff_plus_interaccion_ic": [
+    -1.155,
+    -0.839
+   ],
+   "vs_recta_mismo_pitcher": 7.27
+  },
+  {
+   "AutoPitchType": "Slider",
+   "pitches": 138119,
+   "pitchers": 993,
+   "stuff_plus_neutral": 102.91,
+   "stuff_plus_neutral_ic": [
+    102.347,
+    103.487
+   ],
+   "stuff_plus_extreme": 89.47,
+   "stuff_plus_extreme_ic": [
+    88.913,
+    90.057
+   ],
+   "stuff_plus_delta_alt": -13.44,
+   "stuff_plus_delta_alt_ic": [
+    -13.668,
+    -13.213
+   ],
+   "stuff_plus_delta_fisica": -1.89,
+   "stuff_plus_delta_fisica_ic": [
+    -2.003,
+    -1.769
+   ],
+   "stuff_plus_delta_entorno": -10.84,
+   "stuff_plus_delta_entorno_ic": [
+    -11.067,
+    -10.618
+   ],
+   "stuff_plus_interaccion": -0.72,
+   "stuff_plus_interaccion_ic": [
+    -0.762,
+    -0.67
+   ],
+   "vs_recta_mismo_pitcher": 6.54
+  },
+  {
+   "AutoPitchType": "Cutter",
+   "pitches": 26112,
+   "pitchers": 687,
+   "stuff_plus_neutral": 100.69,
+   "stuff_plus_neutral_ic": [
+    99.734,
+    101.597
+   ],
+   "stuff_plus_extreme": 87.52,
+   "stuff_plus_extreme_ic": [
+    86.449,
+    88.53
+   ],
+   "stuff_plus_delta_alt": -13.17,
+   "stuff_plus_delta_alt_ic": [
+    -13.487,
+    -12.867
+   ],
+   "stuff_plus_delta_fisica": -2.22,
+   "stuff_plus_delta_fisica_ic": [
+    -2.445,
+    -2.013
+   ],
+   "stuff_plus_delta_entorno": -10.46,
+   "stuff_plus_delta_entorno_ic": [
+    -10.73,
+    -10.212
+   ],
+   "stuff_plus_interaccion": -0.49,
+   "stuff_plus_interaccion_ic": [
+    -0.575,
+    -0.399
+   ],
+   "vs_recta_mismo_pitcher": 5.75
+  }
+ ],
+ "valor_relativo_vs_recta": {
+  "Sinker": {
+   "pitchers": 923,
+   "dif_vs_recta": 1.41,
+   "ic95": [
+    1.12,
+    1.706
+   ]
+  },
+  "Changeup": {
+   "pitchers": 939,
+   "dif_vs_recta": 3.28,
+   "ic95": [
+    2.941,
+    3.643
+   ]
+  },
+  "Splitter": {
+   "pitchers": 396,
+   "dif_vs_recta": 5.87,
+   "ic95": [
+    5.171,
+    6.492
+   ]
+  },
+  "Curveball": {
+   "pitchers": 849,
+   "dif_vs_recta": 7.27,
+   "ic95": [
+    6.872,
+    7.698
+   ]
+  },
+  "Slider": {
+   "pitchers": 978,
+   "dif_vs_recta": 6.54,
+   "ic95": [
+    6.211,
+    6.885
+   ]
+  },
+  "Cutter": {
+   "pitchers": 685,
+   "dif_vs_recta": 5.75,
+   "ic95": [
+    5.389,
+    6.115
+   ]
+  }
+ },
+ "punto_de_control": {
+  "gana_curva_N_le_200": {
+   "50": true,
+   "100": true,
+   "200": true
+  },
+  "curva_ok": true,
+  "anio_siguiente_r": 0.084,
+  "anio_siguiente_ic95": [
+   -0.035,
+   0.204
+  ],
+  "anio_siguiente_ok": true,
+  "criterio_anio": "r >= 0.173 o 0.173 dentro del IC 95% (límite superior >= 0.173)",
+  "pasa": true
+ },
+ "top10_stuff_neutral": [
+  {
+   "pitcher_anon_id": "pitcher_00840",
+   "n": 680,
+   "stuff_plus_neutral": 115.41999816894531,
+   "stuff_plus_extreme": 95.58000183105469,
+   "stuff_delta_alt": -19.84000015258789,
+   "pitching_plus_neutral": 100.51000213623047,
+   "pitching_delta_alt": -3.1500000953674316,
+   "stuff_plus_observado": 107.97000122070312,
+   "pct_pitches_extrema": 31.32,
+   "temporadas": 2,
+   "tipo_principal": "Four-Seam"
+  },
+  {
+   "pitcher_anon_id": "pitcher_00332",
+   "n": 704,
+   "stuff_plus_neutral": 114.26000213623047,
+   "stuff_plus_extreme": 91.88999938964844,
+   "stuff_delta_alt": -22.3700008392334,
+   "pitching_plus_neutral": 103.19999694824219,
+   "pitching_delta_alt": -4.170000076293945,
+   "stuff_plus_observado": 110.19000244140625,
+   "pct_pitches_extrema": 4.26,
+   "temporadas": 1,
+   "tipo_principal": "Four-Seam"
+  },
+  {
+   "pitcher_anon_id": "pitcher_00743",
+   "n": 975,
+   "stuff_plus_neutral": 112.5,
+   "stuff_plus_extreme": 90.19999694824219,
+   "stuff_delta_alt": -22.299999237060547,
+   "pitching_plus_neutral": 102.70999908447266,
+   "pitching_delta_alt": -3.319999933242798,
+   "stuff_plus_observado": 105.01000213623047,
+   "pct_pitches_extrema": 35.28,
+   "temporadas": 2,
+   "tipo_principal": "Changeup"
+  },
+  {
+   "pitcher_anon_id": "pitcher_00334",
+   "n": 984,
+   "stuff_plus_neutral": 112.41999816894531,
+   "stuff_plus_extreme": 89.9000015258789,
+   "stuff_delta_alt": -22.520000457763672,
+   "pitching_plus_neutral": 100.98999786376953,
+   "pitching_delta_alt": -3.7699999809265137,
+   "stuff_plus_observado": 97.1500015258789,
+   "pct_pitches_extrema": 48.58,
+   "temporadas": 2,
+   "tipo_principal": "Four-Seam"
+  },
+  {
+   "pitcher_anon_id": "pitcher_00342",
+   "n": 1023,
+   "stuff_plus_neutral": 111.9800033569336,
+   "stuff_plus_extreme": 89.37999725341797,
+   "stuff_delta_alt": -22.600000381469727,
+   "pitching_plus_neutral": 101.05999755859375,
+   "pitching_delta_alt": -3.440000057220459,
+   "stuff_plus_observado": 96.3499984741211,
+   "pct_pitches_extrema": 24.34,
+   "temporadas": 2,
+   "tipo_principal": "Four-Seam"
+  },
+  {
+   "pitcher_anon_id": "pitcher_01103",
+   "n": 725,
+   "stuff_plus_neutral": 111.5999984741211,
+   "stuff_plus_extreme": 91.66999816894531,
+   "stuff_delta_alt": -19.920000076293945,
+   "pitching_plus_neutral": 101.81999969482422,
+   "pitching_delta_alt": -2.9200000762939453,
+   "stuff_plus_observado": 107.80999755859375,
+   "pct_pitches_extrema": 14.07,
+   "temporadas": 2,
+   "tipo_principal": "Four-Seam"
+  },
+  {
+   "pitcher_anon_id": "pitcher_00609",
+   "n": 445,
+   "stuff_plus_neutral": 111.43000030517578,
+   "stuff_plus_extreme": 90.79000091552734,
+   "stuff_delta_alt": -20.639999389648438,
+   "pitching_plus_neutral": 102.23999786376953,
+   "pitching_delta_alt": -3.549999952316284,
+   "stuff_plus_observado": 103.95999908447266,
+   "pct_pitches_extrema": 32.58,
+   "temporadas": 1,
+   "tipo_principal": "Four-Seam"
+  },
+  {
+   "pitcher_anon_id": "pitcher_00138",
+   "n": 702,
+   "stuff_plus_neutral": 111.38999938964844,
+   "stuff_plus_extreme": 91.29000091552734,
+   "stuff_delta_alt": -20.100000381469727,
+   "pitching_plus_neutral": 101.2300033569336,
+   "pitching_delta_alt": -3.1700000762939453,
+   "stuff_plus_observado": 95.4800033569336,
+   "pct_pitches_extrema": 67.09,
+   "temporadas": 1,
+   "tipo_principal": "Sinker"
+  },
+  {
+   "pitcher_anon_id": "pitcher_00174",
+   "n": 649,
+   "stuff_plus_neutral": 111.0199966430664,
+   "stuff_plus_extreme": 87.43000030517578,
+   "stuff_delta_alt": -23.59000015258789,
+   "pitching_plus_neutral": 103.51000213623047,
+   "pitching_delta_alt": -4.46999979019165,
+   "stuff_plus_observado": 105.55999755859375,
+   "pct_pitches_extrema": 10.94,
+   "temporadas": 2,
+   "tipo_principal": "Four-Seam"
+  },
+  {
+   "pitcher_anon_id": "pitcher_01031",
+   "n": 360,
+   "stuff_plus_neutral": 111.0,
+   "stuff_plus_extreme": 91.0199966430664,
+   "stuff_delta_alt": -19.969999313354492,
+   "pitching_plus_neutral": 101.38999938964844,
+   "pitching_delta_alt": -3.2899999618530273,
+   "stuff_plus_observado": 101.3499984741211,
+   "pct_pitches_extrema": 43.89,
+   "temporadas": 1,
+   "tipo_principal": "Four-Seam"
+  }
+ ],
+ "top10_pitching_neutral": [
+  {
+   "pitcher_anon_id": "pitcher_00285",
+   "n": 375,
+   "stuff_plus_neutral": 110.11000061035156,
+   "stuff_plus_extreme": 88.06999969482422,
+   "stuff_delta_alt": -22.040000915527344,
+   "pitching_plus_neutral": 104.05000305175781,
+   "pitching_delta_alt": -4.139999866485596,
+   "stuff_plus_observado": 98.52999877929688,
+   "pct_pitches_extrema": 38.4,
+   "temporadas": 2,
+   "tipo_principal": "Four-Seam"
+  },
+  {
+   "pitcher_anon_id": "pitcher_00619",
+   "n": 1464,
+   "stuff_plus_neutral": 108.29000091552734,
+   "stuff_plus_extreme": 91.02999877929688,
+   "stuff_delta_alt": -17.270000457763672,
+   "pitching_plus_neutral": 103.91000366210938,
+   "pitching_delta_alt": -3.1600000858306885,
+   "stuff_plus_observado": 95.41999816894531,
+   "pct_pitches_extrema": 58.27,
+   "temporadas": 1,
+   "tipo_principal": "Four-Seam"
+  },
+  {
+   "pitcher_anon_id": "pitcher_00174",
+   "n": 649,
+   "stuff_plus_neutral": 111.0199966430664,
+   "stuff_plus_extreme": 87.43000030517578,
+   "stuff_delta_alt": -23.59000015258789,
+   "pitching_plus_neutral": 103.51000213623047,
+   "pitching_delta_alt": -4.46999979019165,
+   "stuff_plus_observado": 105.55999755859375,
+   "pct_pitches_extrema": 10.94,
+   "temporadas": 2,
+   "tipo_principal": "Four-Seam"
+  },
+  {
+   "pitcher_anon_id": "pitcher_00465",
+   "n": 1415,
+   "stuff_plus_neutral": 109.27999877929688,
+   "stuff_plus_extreme": 89.06999969482422,
+   "stuff_delta_alt": -20.209999084472656,
+   "pitching_plus_neutral": 103.27999877929688,
+   "pitching_delta_alt": -3.859999895095825,
+   "stuff_plus_observado": 104.7699966430664,
+   "pct_pitches_extrema": 7.77,
+   "temporadas": 3,
+   "tipo_principal": "Four-Seam"
+  },
+  {
+   "pitcher_anon_id": "pitcher_00332",
+   "n": 704,
+   "stuff_plus_neutral": 114.26000213623047,
+   "stuff_plus_extreme": 91.88999938964844,
+   "stuff_delta_alt": -22.3700008392334,
+   "pitching_plus_neutral": 103.19999694824219,
+   "pitching_delta_alt": -4.170000076293945,
+   "stuff_plus_observado": 110.19000244140625,
+   "pct_pitches_extrema": 4.26,
+   "temporadas": 1,
+   "tipo_principal": "Four-Seam"
+  },
+  {
+   "pitcher_anon_id": "pitcher_00108",
+   "n": 366,
+   "stuff_plus_neutral": 105.20999908447266,
+   "stuff_plus_extreme": 89.79000091552734,
+   "stuff_delta_alt": -15.40999984741211,
+   "pitching_plus_neutral": 103.11000061035156,
+   "pitching_delta_alt": -2.9700000286102295,
+   "stuff_plus_observado": 101.73999786376953,
+   "pct_pitches_extrema": 9.56,
+   "temporadas": 2,
+   "tipo_principal": "Slider"
+  },
+  {
+   "pitcher_anon_id": "pitcher_00019",
+   "n": 2640,
+   "stuff_plus_neutral": 106.58999633789062,
+   "stuff_plus_extreme": 91.12999725341797,
+   "stuff_delta_alt": -15.470000267028809,
+   "pitching_plus_neutral": 102.83999633789062,
+   "pitching_delta_alt": -2.890000104904175,
+   "stuff_plus_observado": 94.70999908447266,
+   "pct_pitches_extrema": 68.48,
+   "temporadas": 3,
+   "tipo_principal": "Slider"
+  },
+  {
+   "pitcher_anon_id": "pitcher_00626",
+   "n": 641,
+   "stuff_plus_neutral": 108.30000305175781,
+   "stuff_plus_extreme": 94.29000091552734,
+   "stuff_delta_alt": -14.010000228881836,
+   "pitching_plus_neutral": 102.83000183105469,
+   "pitching_delta_alt": -2.559999942779541,
+   "stuff_plus_observado": 104.83999633789062,
+   "pct_pitches_extrema": 3.74,
+   "temporadas": 2,
+   "tipo_principal": "Four-Seam"
+  },
+  {
+   "pitcher_anon_id": "pitcher_00386",
+   "n": 732,
+   "stuff_plus_neutral": 106.19000244140625,
+   "stuff_plus_extreme": 94.62000274658203,
+   "stuff_delta_alt": -11.569999694824219,
+   "pitching_plus_neutral": 102.7300033569336,
+   "pitching_delta_alt": -2.5899999141693115,
+   "stuff_plus_observado": 98.47000122070312,
+   "pct_pitches_extrema": 13.25,
+   "temporadas": 2,
+   "tipo_principal": "Slider"
+  },
+  {
+   "pitcher_anon_id": "pitcher_00743",
+   "n": 975,
+   "stuff_plus_neutral": 112.5,
+   "stuff_plus_extreme": 90.19999694824219,
+   "stuff_delta_alt": -22.299999237060547,
+   "pitching_plus_neutral": 102.70999908447266,
+   "pitching_delta_alt": -3.319999933242798,
+   "stuff_plus_observado": 105.01000213623047,
+   "pct_pitches_extrema": 35.28,
+   "temporadas": 2,
+   "tipo_principal": "Changeup"
+  }
+ ],
+ "n_pitchers_ranking": 600,
+ "corr_ranking_stuff_neutral_vs_observado": 0.713,
+ "corr_pct_extrema_vs_stuff": {
+  "observado": -0.397,
+  "neutral": 0.053
+ },
+ "tiempo_min": 0.6
+}

@@ -1,0 +1,24 @@
+[  0.1 min] 631,147 pitches; con fold de pitcher 628,601
+[  0.1 min] Calificación OOF completa
+[  0.3 min] Escala: {'stuff_plus': {'media': 91.35, 'sd': 12.88}, 'stuff_plus_neutral': {'media': 100.0, 'sd': 10.0}, 'stuff_plus_extreme': {'media': 82.24, 'sd': 9.6}, 'pitching_plus': {'media': 98.8, 'sd': 9.69}, 'pitching_plus_neutral': {'media': 100.0, 'sd': 10.0}, 'pitching_plus_extreme': {'media': 97.09, 'sd': 9.05}, 'location_plus': {'media': 98.78, 'sd': 9.82}, 'location_plus_neutral': {'media': 100.0, 'sd': 10.0}, 'stuff_plus_dia4': {'media': 100.0, 'sd': 10.0}}
+[  0.3 min] Prueba VAA: {'n': 1000, 'modelo': 'stuff_final, escala nueva', 'caida_completa_sin_vaa': -20.84, 'caida_completa_con_vaa': -21.54, 'caida_solo_movimiento_sin_vaa': -10.03, 'caida_solo_movimiento_con_vaa': -10.56, 'vaa_adj_medio_antes_despues': [-4.995, -5.244], 'haa_adj_medio_antes_despues': [-0.906, -1.138]}
+[  0.4 min] 4a/4d: {'RV(t) -> RV(t+1) [referencia]': (0.176, [0.074, 0.278]), 'Stuff+ neutral(t) -> RV(t+1)': (0.084, [-0.035, 0.204]), 'Pitching+ neutral(t) -> RV(t+1)': (0.234, [0.121, 0.348]), 'Stuff+ observado Día 4 (t) -> RV(t+1)': (0.16, [0.047, 0.272]), 'RV ajustado(t) -> RV ajustado(t+1) [referencia ajustada]': (0.23, [0.133, 0.326]), 'Stuff+ neutral(t) -> RV ajustado(t+1)': (0.103, [-0.017, 0.219]), 'Pitching+ neutral(t) -> RV ajustado(t+1)': (0.255, [0.149, 0.368]), 'Stuff+ observado Día 4 (t) -> RV ajustado(t+1)': (0.073, [-0.039, 0.179]), 'Autocorr. % pitches en altitud extrema t -> t+1': (0.557, [0.459, 0.647]), '% pitches en extrema(t+1) -> RV(t+1)': (0.206, [0.089, 0.307]), 'Autocorr. Stuff+ neutral t -> t+1': (0.794, [0.747, 0.836]), 'Autocorr. Pitching+ neutral t -> t+1': (0.633, [0.545, 0.707]), 'Autocorr. RV t -> t+1': (0.176, [0.074, 0.278])}
+[  0.4 min] 4b split-half: {'Stuff+ neutral': {'pitcher_temporadas': 816, 'r_mitades': 0.989, 'spearman_brown': 0.994, 'ic95': [0.994, 0.995]}, 'Pitching+ neutral': {'pitcher_temporadas': 816, 'r_mitades': 0.769, 'spearman_brown': 0.869, 'ic95': [0.852, 0.885]}, 'RV observado': {'pitcher_temporadas': 816, 'r_mitades': 0.197, 'spearman_brown': 0.329, 'ic95': [0.262, 0.394]}}
+[  0.5 min] 4c curva:
+metrica  Pitching+ neutral  RV observado  Stuff+ neutral
+N                                                       
+50                   0.248         0.121           0.237
+100                  0.285         0.149           0.232
+200                  0.294         0.189           0.220
+300                  0.270         0.195           0.189
+[  0.6 min] Paso 5:
+AutoPitchType  stuff_plus_delta_alt  stuff_plus_delta_fisica  stuff_plus_delta_entorno  vs_recta_mismo_pitcher
+    Four-Seam                -21.18                   -10.76                     -9.85                     NaN
+       Sinker                -19.62                    -6.92                    -12.53                    1.41
+     Changeup                -17.95                    -4.24                    -13.00                    3.28
+     Splitter                -14.62                    -1.89                    -12.18                    5.87
+    Curveball                -13.70                    -1.61                    -11.10                    7.27
+       Slider                -13.44                    -1.89                    -10.84                    6.54
+       Cutter                -13.17                    -2.22                    -10.46                    5.75
+[  0.6 min] Punto de control: {'gana_curva_N_le_200': {50: True, 100: True, 200: True}, 'curva_ok': True, 'anio_siguiente_r': 0.084, 'anio_siguiente_ic95': [-0.035, 0.204], 'anio_siguiente_ok': True, 'criterio_anio': 'r >= 0.173 o 0.173 dentro del IC 95% (límite superior >= 0.173)', 'pasa': True}
+[  0.6 min] Listo: preds_oof.parquet actualizado, reports/dia5/, reports/dia5_log.json

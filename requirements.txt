@@ -4,3 +4,4 @@ pandas==3.0.6
 pyarrow==26.0.0
 scipy==1.18.1
 catboost==1.2.10
+matplotlib==3.11.2

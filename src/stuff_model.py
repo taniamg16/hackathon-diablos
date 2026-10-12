@@ -97,9 +97,12 @@ def load_model(model):
     return m
 
 
+PREDICT_THREADS = -1  # se puede limitar (p. ej. 4) para no agotar la memoria al calificar en lote
+
+
 def predict_proba(model_obj, X):
     """Probabilidades en el orden CLASSES, sin importar cómo las guarde CatBoost."""
-    P = model_obj.predict_proba(X)
+    P = model_obj.predict_proba(X, thread_count=PREDICT_THREADS)
     orden = [list(model_obj.classes_).index(c) for c in CLASSES]
     return P[:, orden]
 
@@ -119,27 +122,32 @@ def score(df, model="stuff", model_obj=None):
 
 @lru_cache
 def movement_factors():
-    """Factor de IVB y HB_arm de cada tipo y altitud relativo a No Altitude (= 1)."""
+    """Por tipo y altitud, relativo a No Altitude: (factor IVB, factor HB_arm, cambio VAA_adj, cambio HAA_adj).
+    Los cambios de ángulo son aditivos (grados); el de HAA solo se usa si su IC 95% excluye 0 (Día 5)."""
     mt = pd.read_csv(DATA / "movement_translation.csv")
     fac = {}
     for alt in ALTITUDES[1:]:
         sub = mt[mt["altitude_category"] == alt].set_index("AutoPitchType")
         for tipo, r in sub.iterrows():
             src = r if r["pares"] >= MIN_PAIRS_FACTOR else sub.loc["Todos"]
-            fac[(tipo, alt)] = (float(src["ivb_factor"]), float(src["hb_factor"]))
+            vaa = float(src.get("vaa_cambio", 0.0)) if "vaa_cambio" in src else 0.0
+            haa = float(src["haa_cambio"]) if "haa_cambio" in src and bool(src["haa_significativo"]) else 0.0
+            fac[(tipo, alt)] = (float(src["ivb_factor"]), float(src["hb_factor"]), vaa, haa)
     return fac
 
 
 def _factor(tipos, alts, k):
     fac = movement_factors()
-    return np.array([1.0 if a == "No Altitude" else fac.get((t, a), fac[("Todos", a)])[k]
+    neutro = 1.0 if k < 2 else 0.0  # factores multiplicativos (IVB, HB) vs cambios aditivos (VAA, HAA)
+    return np.array([neutro if a == "No Altitude" else fac.get((t, a), fac[("Todos", a)])[k]
                      for t, a in zip(tipos, alts)])
 
 
-def translate_movement(df, altitude):
+def translate_movement(df, altitude, translate_angles=True):
     """Lleva IVB y HB_arm de la altitud observada a `altitude` (factor_destino / factor_origen) y
     recalcula TotalBreak y las diferencias contra la recta. La recta de referencia se traduce con el
-    factor de su propio tipo (columna fb_type; Four-Seam si no existe)."""
+    factor de su propio tipo (columna fb_type; Four-Seam si no existe). Con translate_angles también
+    desplaza VAA_adj y HAA_adj (cambio_destino − cambio_origen)."""
     if altitude not in ALTITUDES:
         raise ValueError(f"altitude debe ser una de {ALTITUDES}")
     out = df.copy()
@@ -158,13 +166,70 @@ def translate_movement(df, altitude):
             out.loc[df[dcol].eq(0).to_numpy() & (tipo == fb), dcol] = 0.0  # la recta principal sigue en 0
         out[col] = nuevo
     out["TotalBreak"] = np.hypot(out["InducedVertBreak"], out["HB_arm"])
+    if translate_angles:
+        for k, col in [(2, "VAA_adj"), (3, "HAA_adj")]:
+            if col in df:
+                out[col] = df[col].to_numpy() + _factor(tipo, dest, k) - _factor(tipo, obs, k)
     return out
 
 
-def score_at_altitude(df, altitude, model="stuff", translate=True, set_category=True, model_obj=None):
+def score_at_altitude(df, altitude, model="stuff", translate=True, set_category=True, model_obj=None,
+                      translate_angles=True):
     """Califica los pitches como si se lanzaran en `altitude`. Los pitches que ya están en esa altitud
     no cambian. translate/set_category permiten separar el efecto del movimiento y el de la categoría."""
-    x = translate_movement(df, altitude) if translate else df.copy()
+    x = translate_movement(df, altitude, translate_angles) if translate else df.copy()
     if set_category:
         x["altitude_category"] = altitude
     return score(x, model, model_obj)
+
+
+# ---------------------------------------------------------------------------
+# Variantes del Día 5: lado del bateador integrado y condiciones fijas
+# ---------------------------------------------------------------------------
+@lru_cache
+def scoring_constants():
+    with open(MODELS / "scoring_constants.json", encoding="utf-8") as f:
+        return json.load(f)
+
+
+def predict_side_integrated(df, model, model_obj=None, share_right=None):
+    """Probabilidades promediando el mismo pitch contra derecho y contra zurdo, con la proporción de
+    bateadores derechos de la liga (calculada en train). Quita el efecto platoon del pitch."""
+    m = model_obj if model_obj is not None else load_model(model)
+    s = scoring_constants()["batter_right_share"] if share_right is None else share_right
+    X = prepare_X(df, model)
+    if "BatterSide" not in X:
+        return predict_proba(m, X)
+    X["BatterSide"] = "Right"
+    P = s * predict_proba(m, X)
+    X["BatterSide"] = "Left"
+    P += (1 - s) * predict_proba(m, X)
+    return P
+
+
+def score_conditions(df, model="stuff", movement_altitude="No Altitude", category_altitude="No Altitude",
+                     model_obj=None, share_right=None, plus=True):
+    """Califica con lado del bateador integrado, movimiento traducido a `movement_altitude` y
+    altitude_category = `category_altitude`. En Location+/Pitching+ el conteo y la ubicación son los reales."""
+    x = df
+    if model in ("stuff", "pitching") and movement_altitude is not None:
+        x = translate_movement(df, movement_altitude)
+    if category_altitude is not None:
+        x = x.copy() if x is df else x
+        x["altitude_category"] = category_altitude
+    P = predict_side_integrated(x, model, model_obj, share_right)
+    out = pd.DataFrame(P, columns=[f"p_{c}" for c in CLASSES], index=df.index)
+    out["xrv"] = xrv_from_probs(P, model, df)
+    if plus:
+        out[f"{model}_plus"] = plus_from_xrv(out["xrv"], model, df["year"] if "year" in df else None)
+    return out
+
+
+def score_neutral(df, model="stuff", **kw):
+    """Talento comparable: lado del bateador integrado + condiciones de No Altitude (movimiento traducido)."""
+    return score_conditions(df, model, "No Altitude", "No Altitude", **kw)
+
+
+def score_extreme(df, model="stuff", **kw):
+    """Cómo rendiría en altitud extrema (grupo del Harp Helú): lado integrado + Extreme Altitude."""
+    return score_conditions(df, model, "Extreme Altitude", "Extreme Altitude", **kw)
