@@ -1,41 +1,58 @@
 {
- "modelo": "RV_siguiente ~ z(Stuff+ neutral) + z(Pitching+ neutral) + z(RV) + interacciones con log(n)",
- "signo": "Stuff+ y Pitching+ entran como \u2212plus; RV en carreras por pitch",
+ "modelo": "RV_ajustado_siguiente ~ z(Stuff+ neutral) + z(Pitching+ neutral) + z(RV ajustado) + interacciones con log(n); pesos efectivos >= 0",
+ "signo": "Stuff+ y Pitching+ entran como \u2212plus; RV ajustado en carreras por pitch",
+ "rv_ajustado": "run_value \u2212 media de la liga por (temporada, categor\u00eda de altitud); ver medias_entorno",
+ "medias_entorno": {
+  "2024|Extreme Altitude": 0.00306,
+  "2024|Medium Altitude": 0.00387,
+  "2024|No Altitude": -0.00725,
+  "2025|Extreme Altitude": 0.00822,
+  "2025|Medium Altitude": 0.00454,
+  "2025|No Altitude": -0.00286,
+  "2026|Extreme Altitude": 0.007,
+  "2026|Medium Altitude": 0.0019,
+  "2026|No Altitude": -0.0083
+ },
  "beta": [
-  -0.0006017936793989442,
-  0.00015130305224090885,
-  0.0009889960960849777,
-  0.0023813265075276232,
-  0.0013552209110955723,
-  -0.0005910071658614231,
-  0.0011014685719437922,
-  0.0008555585266580198
+  -0.00071898035226131,
+  0.00012787533110532215,
+  0.0012355780379222725,
+  0.002361350200783426,
+  0.00039253154993012894,
+  -0.0004621800107876951,
+  0.0011274494190841129,
+  0.00015619388464257247
  ],
  "mu": {
   "m_stuff": -100.16066648973994,
   "m_pitching": -100.11915684574257,
-  "m_rv": -0.0007983796781061584,
+  "m_rv_adj": -0.0009121690794087328,
   "logn": 4.900675302917277
  },
  "sd": {
   "m_stuff": 4.8753954301857565,
   "m_pitching": 1.4254020057670223,
-  "m_rv": 0.019619510035891196
+  "m_rv_adj": 0.019298504776762003
  },
+ "nonneg": true,
+ "logn_rango": [
+  3.912023005428146,
+  7.5740450053721995
+ ],
  "orden": [
   "intercepto",
   "logn",
   "z_m_stuff",
   "z_m_pitching",
-  "z_m_rv",
+  "z_m_rv_adj",
   "z_m_stuff*logn",
   "z_m_pitching*logn",
-  "z_m_rv*logn"
+  "z_m_rv_adj*logn"
  ],
- "gana_validacion": true,
+ "gana_validacion": false,
  "plus": {
-  "mean": -0.00010160384465637544,
-  "sd": 0.004216542418305454,
+  "mean": -0.00030223320003065513,
+  "sd": 0.0039304661246275,
   "referencia": "proyecci\u00f3n de pitcher-temporadas con >= 200 pitches"
  }
 }

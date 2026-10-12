@@ -1,6 +1,6 @@
-N,pitcher_temporadas,Combinada,Combinada_ic,Stuff+ neutral,Stuff+ neutral_ic,Pitching+ neutral,Pitching+ neutral_ic,RV observado,RV observado_ic,mejor_sola,gana_combinada
-50,99,0.328,"[0.184, 0.452]",0.252,"[0.075, 0.412]",0.261,"[0.147, 0.364]",0.185,"[0.097, 0.261]",Pitching+ neutral,True
-100,99,0.352,"[0.199, 0.473]",0.25,"[0.073, 0.41]",0.303,"[0.156, 0.424]",0.2,"[0.078, 0.297]",Pitching+ neutral,True
-200,99,0.347,"[0.211, 0.451]",0.232,"[0.064, 0.382]",0.31,"[0.171, 0.428]",0.224,"[0.078, 0.343]",Pitching+ neutral,True
-300,99,0.299,"[0.18, 0.395]",0.194,"[0.062, 0.317]",0.276,"[0.16, 0.38]",0.204,"[0.063, 0.324]",Pitching+ neutral,True
-temporada,154,0.343,"[0.207, 0.481]",0.201,"[0.056, 0.339]",0.337,"[0.185, 0.48]",0.248,"[0.114, 0.383]",Pitching+ neutral,True
+N,pitcher_temporadas,Combinada,Combinada_ic,Combinada sin restricción,Combinada sin restricción_ic,Stuff+ neutral,Stuff+ neutral_ic,Pitching+ neutral,Pitching+ neutral_ic,RV ajustado,RV ajustado_ic,mejor_sola,gana_combinada,cambio_por_restriccion
+50,99,0.321,"[0.168, 0.45]",0.322,"[0.167, 0.451]",0.282,"[0.109, 0.438]",0.243,"[0.138, 0.356]",0.139,"[0.049, 0.225]",Stuff+ neutral,True,-0.001
+100,99,0.33,"[0.177, 0.458]",0.33,"[0.177, 0.457]",0.279,"[0.108, 0.443]",0.276,"[0.142, 0.398]",0.136,"[0.006, 0.243]",Stuff+ neutral,True,0.0
+200,99,0.316,"[0.184, 0.438]",0.314,"[0.184, 0.437]",0.256,"[0.098, 0.403]",0.283,"[0.153, 0.405]",0.157,"[0.005, 0.277]",Pitching+ neutral,True,0.002
+300,99,0.266,"[0.16, 0.369]",0.264,"[0.157, 0.367]",0.211,"[0.076, 0.34]",0.248,"[0.142, 0.354]",0.139,"[-0.012, 0.268]",Pitching+ neutral,True,0.002
+temporada,154,0.33,"[0.194, 0.464]",0.33,"[0.196, 0.467]",0.218,"[0.084, 0.366]",0.34,"[0.197, 0.482]",0.244,"[0.108, 0.372]",Pitching+ neutral,False,0.0

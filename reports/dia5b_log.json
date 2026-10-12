@@ -8,6 +8,17 @@
   "Slider": 102.87999725341797,
   "Splitter": 94.62999725341797
  },
+ "media_rv_por_entorno": {
+  "2024|Extreme Altitude": 0.00306,
+  "2024|Medium Altitude": 0.00387,
+  "2024|No Altitude": -0.00725,
+  "2025|Extreme Altitude": 0.00822,
+  "2025|Medium Altitude": 0.00454,
+  "2025|No Altitude": -0.00286,
+  "2026|Extreme Altitude": 0.007,
+  "2026|Medium Altitude": 0.0019,
+  "2026|No Altitude": -0.0083
+ },
  "prueba_mitades_por_juego": [
   {
    "metrica": "Stuff+ neutral",
@@ -64,6 +75,20 @@
     0.119,
     0.201
    ]
+  },
+  {
+   "metrica": "RV ajustado",
+   "pitcher_temporadas": 1028,
+   "r_crudo": 0.124,
+   "ic95_crudo": [
+    0.083,
+    0.166
+   ],
+   "r_ajustado_entorno": 0.124,
+   "ic95_ajustado": [
+    0.083,
+    0.166
+   ]
   }
  ],
  "anio_siguiente": [
@@ -110,6 +135,17 @@
    ],
    "r_2024->2025": 0.223,
    "r_2025->2026": 0.248
+  },
+  {
+   "metrica": "RV ajustado",
+   "pares": 335,
+   "r": 0.197,
+   "ic95": [
+    0.09,
+    0.29
+   ],
+   "r_2024->2025": 0.2,
+   "r_2025->2026": 0.229
   }
  ],
  "proyeccion": {
@@ -117,375 +153,484 @@
    {
     "N": "50",
     "pitcher_temporadas": 99,
-    "Combinada": 0.328,
+    "Combinada": 0.321,
     "Combinada_ic": [
-     0.184,
-     0.452
+     0.168,
+     0.45
     ],
-    "Stuff+ neutral": 0.252,
+    "Combinada sin restricción": 0.322,
+    "Combinada sin restricción_ic": [
+     0.167,
+     0.451
+    ],
+    "Stuff+ neutral": 0.282,
     "Stuff+ neutral_ic": [
-     0.075,
-     0.412
+     0.109,
+     0.438
     ],
-    "Pitching+ neutral": 0.261,
+    "Pitching+ neutral": 0.243,
     "Pitching+ neutral_ic": [
-     0.147,
-     0.364
+     0.138,
+     0.356
     ],
-    "RV observado": 0.185,
-    "RV observado_ic": [
-     0.097,
-     0.261
+    "RV ajustado": 0.139,
+    "RV ajustado_ic": [
+     0.049,
+     0.225
     ],
-    "mejor_sola": "Pitching+ neutral",
-    "gana_combinada": true
+    "mejor_sola": "Stuff+ neutral",
+    "gana_combinada": true,
+    "cambio_por_restriccion": -0.001
    },
    {
     "N": "100",
     "pitcher_temporadas": 99,
-    "Combinada": 0.352,
+    "Combinada": 0.33,
     "Combinada_ic": [
-     0.199,
-     0.473
+     0.177,
+     0.458
     ],
-    "Stuff+ neutral": 0.25,
+    "Combinada sin restricción": 0.33,
+    "Combinada sin restricción_ic": [
+     0.177,
+     0.457
+    ],
+    "Stuff+ neutral": 0.279,
     "Stuff+ neutral_ic": [
-     0.073,
-     0.41
+     0.108,
+     0.443
     ],
-    "Pitching+ neutral": 0.303,
+    "Pitching+ neutral": 0.276,
     "Pitching+ neutral_ic": [
-     0.156,
-     0.424
+     0.142,
+     0.398
     ],
-    "RV observado": 0.2,
-    "RV observado_ic": [
-     0.078,
-     0.297
+    "RV ajustado": 0.136,
+    "RV ajustado_ic": [
+     0.006,
+     0.243
     ],
-    "mejor_sola": "Pitching+ neutral",
-    "gana_combinada": true
+    "mejor_sola": "Stuff+ neutral",
+    "gana_combinada": true,
+    "cambio_por_restriccion": 0.0
    },
    {
     "N": "200",
     "pitcher_temporadas": 99,
-    "Combinada": 0.347,
+    "Combinada": 0.316,
     "Combinada_ic": [
-     0.211,
-     0.451
+     0.184,
+     0.438
     ],
-    "Stuff+ neutral": 0.232,
+    "Combinada sin restricción": 0.314,
+    "Combinada sin restricción_ic": [
+     0.184,
+     0.437
+    ],
+    "Stuff+ neutral": 0.256,
     "Stuff+ neutral_ic": [
-     0.064,
-     0.382
+     0.098,
+     0.403
     ],
-    "Pitching+ neutral": 0.31,
+    "Pitching+ neutral": 0.283,
     "Pitching+ neutral_ic": [
-     0.171,
-     0.428
+     0.153,
+     0.405
     ],
-    "RV observado": 0.224,
-    "RV observado_ic": [
-     0.078,
-     0.343
+    "RV ajustado": 0.157,
+    "RV ajustado_ic": [
+     0.005,
+     0.277
     ],
     "mejor_sola": "Pitching+ neutral",
-    "gana_combinada": true
+    "gana_combinada": true,
+    "cambio_por_restriccion": 0.002
    },
    {
     "N": "300",
     "pitcher_temporadas": 99,
-    "Combinada": 0.299,
+    "Combinada": 0.266,
     "Combinada_ic": [
-     0.18,
-     0.395
-    ],
-    "Stuff+ neutral": 0.194,
-    "Stuff+ neutral_ic": [
-     0.062,
-     0.317
-    ],
-    "Pitching+ neutral": 0.276,
-    "Pitching+ neutral_ic": [
      0.16,
-     0.38
+     0.369
     ],
-    "RV observado": 0.204,
-    "RV observado_ic": [
-     0.063,
-     0.324
+    "Combinada sin restricción": 0.264,
+    "Combinada sin restricción_ic": [
+     0.157,
+     0.367
+    ],
+    "Stuff+ neutral": 0.211,
+    "Stuff+ neutral_ic": [
+     0.076,
+     0.34
+    ],
+    "Pitching+ neutral": 0.248,
+    "Pitching+ neutral_ic": [
+     0.142,
+     0.354
+    ],
+    "RV ajustado": 0.139,
+    "RV ajustado_ic": [
+     -0.012,
+     0.268
     ],
     "mejor_sola": "Pitching+ neutral",
-    "gana_combinada": true
+    "gana_combinada": true,
+    "cambio_por_restriccion": 0.002
    },
    {
     "N": "temporada",
     "pitcher_temporadas": 154,
-    "Combinada": 0.343,
+    "Combinada": 0.33,
     "Combinada_ic": [
-     0.207,
-     0.481
+     0.194,
+     0.464
     ],
-    "Stuff+ neutral": 0.201,
+    "Combinada sin restricción": 0.33,
+    "Combinada sin restricción_ic": [
+     0.196,
+     0.467
+    ],
+    "Stuff+ neutral": 0.218,
     "Stuff+ neutral_ic": [
-     0.056,
-     0.339
+     0.084,
+     0.366
     ],
-    "Pitching+ neutral": 0.337,
+    "Pitching+ neutral": 0.34,
     "Pitching+ neutral_ic": [
-     0.185,
-     0.48
+     0.197,
+     0.482
     ],
-    "RV observado": 0.248,
-    "RV observado_ic": [
-     0.114,
-     0.383
+    "RV ajustado": 0.244,
+    "RV ajustado_ic": [
+     0.108,
+     0.372
     ],
     "mejor_sola": "Pitching+ neutral",
-    "gana_combinada": true
+    "gana_combinada": false,
+    "cambio_por_restriccion": 0.0
    }
   ],
   "pitcher": [
    {
     "N": "50",
     "pitcher_temporadas": 622,
-    "Combinada": 0.284,
+    "Combinada": 0.298,
     "Combinada_ic": [
-     0.22,
-     0.346
+     0.226,
+     0.363
     ],
-    "Stuff+ neutral": 0.237,
+    "Combinada sin restricción": 0.301,
+    "Combinada sin restricción_ic": [
+     0.228,
+     0.365
+    ],
+    "Stuff+ neutral": 0.268,
     "Stuff+ neutral_ic": [
-     0.162,
-     0.311
+     0.19,
+     0.341
     ],
-    "Pitching+ neutral": 0.251,
+    "Pitching+ neutral": 0.259,
     "Pitching+ neutral_ic": [
-     0.2,
-     0.297
+     0.21,
+     0.31
     ],
-    "RV observado": 0.142,
-    "RV observado_ic": [
-     0.107,
-     0.18
+    "RV ajustado": 0.107,
+    "RV ajustado_ic": [
+     0.069,
+     0.144
     ],
-    "mejor_sola": "Pitching+ neutral",
-    "gana_combinada": true
+    "mejor_sola": "Stuff+ neutral",
+    "gana_combinada": true,
+    "cambio_por_restriccion": -0.003
    },
    {
     "N": "100",
     "pitcher_temporadas": 622,
-    "Combinada": 0.299,
+    "Combinada": 0.309,
     "Combinada_ic": [
-     0.243,
-     0.356
+     0.241,
+     0.371
     ],
-    "Stuff+ neutral": 0.233,
+    "Combinada sin restricción": 0.309,
+    "Combinada sin restricción_ic": [
+     0.241,
+     0.371
+    ],
+    "Stuff+ neutral": 0.262,
     "Stuff+ neutral_ic": [
-     0.158,
-     0.306
+     0.187,
+     0.335
     ],
-    "Pitching+ neutral": 0.286,
+    "Pitching+ neutral": 0.295,
     "Pitching+ neutral_ic": [
-     0.229,
-     0.338
+     0.238,
+     0.352
     ],
-    "RV observado": 0.159,
-    "RV observado_ic": [
-     0.112,
-     0.207
+    "RV ajustado": 0.104,
+    "RV ajustado_ic": [
+     0.056,
+     0.151
     ],
     "mejor_sola": "Pitching+ neutral",
-    "gana_combinada": true
+    "gana_combinada": true,
+    "cambio_por_restriccion": 0.0
    },
    {
     "N": "200",
     "pitcher_temporadas": 622,
-    "Combinada": 0.311,
+    "Combinada": 0.307,
     "Combinada_ic": [
-     0.254,
-     0.365
+     0.242,
+     0.366
     ],
-    "Stuff+ neutral": 0.216,
+    "Combinada sin restricción": 0.305,
+    "Combinada sin restricción_ic": [
+     0.24,
+     0.364
+    ],
+    "Stuff+ neutral": 0.239,
     "Stuff+ neutral_ic": [
-     0.144,
-     0.284
+     0.167,
+     0.308
     ],
-    "Pitching+ neutral": 0.305,
+    "Pitching+ neutral": 0.31,
     "Pitching+ neutral_ic": [
-     0.249,
-     0.36
+     0.252,
+     0.363
     ],
-    "RV observado": 0.196,
-    "RV observado_ic": [
-     0.144,
-     0.253
+    "RV ajustado": 0.125,
+    "RV ajustado_ic": [
+     0.067,
+     0.182
     ],
     "mejor_sola": "Pitching+ neutral",
-    "gana_combinada": true
+    "gana_combinada": false,
+    "cambio_por_restriccion": 0.002
    },
    {
     "N": "300",
     "pitcher_temporadas": 622,
-    "Combinada": 0.272,
+    "Combinada": 0.262,
     "Combinada_ic": [
-     0.222,
-     0.322
+     0.208,
+     0.317
     ],
-    "Stuff+ neutral": 0.19,
+    "Combinada sin restricción": 0.26,
+    "Combinada sin restricción_ic": [
+     0.205,
+     0.314
+    ],
+    "Stuff+ neutral": 0.207,
     "Stuff+ neutral_ic": [
-     0.131,
-     0.25
+     0.149,
+     0.264
     ],
-    "Pitching+ neutral": 0.266,
+    "Pitching+ neutral": 0.267,
     "Pitching+ neutral_ic": [
-     0.215,
-     0.316
+     0.218,
+     0.319
     ],
-    "RV observado": 0.191,
-    "RV observado_ic": [
-     0.139,
-     0.254
+    "RV ajustado": 0.118,
+    "RV ajustado_ic": [
+     0.062,
+     0.175
     ],
     "mejor_sola": "Pitching+ neutral",
-    "gana_combinada": true
+    "gana_combinada": false,
+    "cambio_por_restriccion": 0.002
    },
    {
     "N": "temporada",
     "pitcher_temporadas": 335,
-    "Combinada": 0.234,
+    "Combinada": 0.235,
     "Combinada_ic": [
-     0.113,
-     0.333
+     0.11,
+     0.339
     ],
-    "Stuff+ neutral": 0.084,
-    "Stuff+ neutral_ic": [
-     -0.031,
-     0.203
-    ],
-    "Pitching+ neutral": 0.234,
-    "Pitching+ neutral_ic": [
+    "Combinada sin restricción": 0.233,
+    "Combinada sin restricción_ic": [
      0.108,
      0.338
     ],
-    "RV observado": 0.176,
-    "RV observado_ic": [
-     0.076,
-     0.268
+    "Stuff+ neutral": 0.103,
+    "Stuff+ neutral_ic": [
+     -0.008,
+     0.22
+    ],
+    "Pitching+ neutral": 0.255,
+    "Pitching+ neutral_ic": [
+     0.13,
+     0.358
+    ],
+    "RV ajustado": 0.23,
+    "RV ajustado_ic": [
+     0.137,
+     0.32
     ],
     "mejor_sola": "Pitching+ neutral",
-    "gana_combinada": true
+    "gana_combinada": false,
+    "cambio_por_restriccion": 0.002
    }
   ]
  },
- "proyeccion_gana": true,
- "pesos_efectivos": [
+ "proyeccion_gana": false,
+ "pesos_efectivos_sin_restriccion": [
   {
    "N": 50,
-   "Stuff+ neutral": 0.0016,
-   "Pitching+ neutral": 0.0013,
-   "RV observado": 0.0005,
-   "Stuff+ neutral (%)": 47.1,
-   "Pitching+ neutral (%)": 38.2,
-   "RV observado (%)": 14.7
+   "Stuff+ neutral": 0.00174,
+   "Pitching+ neutral": 0.00122,
+   "RV ajustado": 0.00024
   },
   {
    "N": 100,
-   "Stuff+ neutral": 0.0012,
-   "Pitching+ neutral": 0.0021,
-   "RV observado": 0.0011,
-   "Stuff+ neutral (%)": 27.3,
-   "Pitching+ neutral (%)": 47.7,
-   "RV observado (%)": 25.0
+   "Stuff+ neutral": 0.00137,
+   "Pitching+ neutral": 0.00203,
+   "RV ajustado": 0.00035
   },
   {
    "N": 200,
-   "Stuff+ neutral": 0.0008,
-   "Pitching+ neutral": 0.0028,
-   "RV observado": 0.0017,
-   "Stuff+ neutral (%)": 15.1,
-   "Pitching+ neutral (%)": 52.8,
-   "RV observado (%)": 32.1
+   "Stuff+ neutral": 0.001,
+   "Pitching+ neutral": 0.00284,
+   "RV ajustado": 0.00045
   },
   {
    "N": 300,
-   "Stuff+ neutral": 0.0005,
-   "Pitching+ neutral": 0.0033,
-   "RV observado": 0.002,
-   "Stuff+ neutral (%)": 8.6,
-   "Pitching+ neutral (%)": 56.9,
-   "RV observado (%)": 34.5
+   "Stuff+ neutral": 0.00079,
+   "Pitching+ neutral": 0.00332,
+   "RV ajustado": 0.00052
   },
   {
    "N": 500,
-   "Stuff+ neutral": 0.0002,
-   "Pitching+ neutral": 0.0038,
-   "RV observado": 0.0025,
-   "Stuff+ neutral (%)": 3.1,
-   "Pitching+ neutral (%)": 58.5,
-   "RV observado (%)": 38.5
+   "Stuff+ neutral": 0.00051,
+   "Pitching+ neutral": 0.00392,
+   "RV ajustado": 0.0006
   },
   {
    "N": 1000,
-   "Stuff+ neutral": -0.0002,
-   "Pitching+ neutral": 0.0046,
-   "RV observado": 0.0031,
-   "Stuff+ neutral (%)": 2.5,
-   "Pitching+ neutral (%)": 58.2,
-   "RV observado (%)": 39.2
+   "Stuff+ neutral": 0.00014,
+   "Pitching+ neutral": 0.00473,
+   "RV ajustado": 0.0007
   },
   {
    "N": 2000,
-   "Stuff+ neutral": -0.0006,
+   "Stuff+ neutral": -0.00023,
+   "Pitching+ neutral": 0.00554,
+   "RV ajustado": 0.00081
+  }
+ ],
+ "pesos_efectivos": [
+  {
+   "N": 50,
+   "Stuff+ neutral": 0.0017,
+   "Pitching+ neutral": 0.0012,
+   "RV ajustado": 0.0002,
+   "Stuff+ neutral (%)": 54.8,
+   "Pitching+ neutral (%)": 38.7,
+   "RV ajustado (%)": 6.5
+  },
+  {
+   "N": 100,
+   "Stuff+ neutral": 0.0014,
+   "Pitching+ neutral": 0.002,
+   "RV ajustado": 0.0003,
+   "Stuff+ neutral (%)": 37.8,
+   "Pitching+ neutral (%)": 54.1,
+   "RV ajustado (%)": 8.1
+  },
+  {
+   "N": 200,
+   "Stuff+ neutral": 0.0011,
+   "Pitching+ neutral": 0.0028,
+   "RV ajustado": 0.0005,
+   "Stuff+ neutral (%)": 25.0,
+   "Pitching+ neutral (%)": 63.6,
+   "RV ajustado (%)": 11.4
+  },
+  {
+   "N": 300,
+   "Stuff+ neutral": 0.0009,
+   "Pitching+ neutral": 0.0033,
+   "RV ajustado": 0.0005,
+   "Stuff+ neutral (%)": 19.1,
+   "Pitching+ neutral (%)": 70.2,
+   "RV ajustado (%)": 10.6
+  },
+  {
+   "N": 500,
+   "Stuff+ neutral": 0.0006,
+   "Pitching+ neutral": 0.0038,
+   "RV ajustado": 0.0006,
+   "Stuff+ neutral (%)": 12.0,
+   "Pitching+ neutral (%)": 76.0,
+   "RV ajustado (%)": 12.0
+  },
+  {
+   "N": 1000,
+   "Stuff+ neutral": 0.0003,
+   "Pitching+ neutral": 0.0046,
+   "RV ajustado": 0.0007,
+   "Stuff+ neutral (%)": 5.4,
+   "Pitching+ neutral (%)": 82.1,
+   "RV ajustado (%)": 12.5
+  },
+  {
+   "N": 1946,
+   "Stuff+ neutral": 0.0,
    "Pitching+ neutral": 0.0054,
-   "RV observado": 0.0037,
-   "Stuff+ neutral (%)": 6.2,
-   "Pitching+ neutral (%)": 55.7,
-   "RV observado (%)": 38.1
+   "RV ajustado": 0.0008,
+   "Stuff+ neutral (%)": 0.0,
+   "Pitching+ neutral (%)": 87.1,
+   "RV ajustado (%)": 12.9
   }
  ],
  "coeficientes_finales": {
   "beta": [
-   -0.0006017936793989442,
-   0.00015130305224090885,
-   0.0009889960960849777,
-   0.0023813265075276232,
-   0.0013552209110955723,
-   -0.0005910071658614231,
-   0.0011014685719437922,
-   0.0008555585266580198
+   -0.00071898035226131,
+   0.00012787533110532215,
+   0.0012355780379222725,
+   0.002361350200783426,
+   0.00039253154993012894,
+   -0.0004621800107876951,
+   0.0011274494190841129,
+   0.00015619388464257247
   ],
   "mu": {
    "m_stuff": -100.16066648973994,
    "m_pitching": -100.11915684574257,
-   "m_rv": -0.0007983796781061584,
+   "m_rv_adj": -0.0009121690794087328,
    "logn": 4.900675302917277
   },
   "sd": {
    "m_stuff": 4.8753954301857565,
    "m_pitching": 1.4254020057670223,
-   "m_rv": 0.019619510035891196
+   "m_rv_adj": 0.019298504776762003
   },
+  "nonneg": true,
+  "logn_rango": [
+   3.912023005428146,
+   7.5740450053721995
+  ],
   "orden": [
    "intercepto",
    "logn",
    "z_m_stuff",
    "z_m_pitching",
-   "z_m_rv",
+   "z_m_rv_adj",
    "z_m_stuff*logn",
    "z_m_pitching*logn",
-   "z_m_rv*logn"
+   "z_m_rv_adj*logn"
   ]
  },
  "proyeccion_plus_resumen": {
   "count": 1039.0,
   "mean": 100.0,
   "std": 10.0,
-  "min": 74.1,
-  "25%": 92.97,
-  "50%": 99.61,
-  "75%": 106.76,
-  "max": 139.54
+  "min": 74.59,
+  "25%": 92.91,
+  "50%": 99.66,
+  "75%": 106.77,
+  "max": 137.42
  },
  "top10_proyeccion_2026": [
   {
@@ -496,9 +641,10 @@
    "stuff_type_adj": 113.01200103759766,
    "pitching_plus_neutral": 104.80799865722656,
    "rv_por_pitch": -0.02800000086426735,
+   "rv_adj_por_pitch": -0.023,
    "pct_extrema": 0.095,
-   "proyeccion_rv": -0.016,
-   "proyeccion_plus": 137.638
+   "proyeccion_rv": -0.015,
+   "proyeccion_plus": 136.455
   },
   {
    "pitcher_anon_id": "pitcher_00469",
@@ -508,33 +654,10 @@
    "stuff_type_adj": 104.8290023803711,
    "pitching_plus_neutral": 104.43299865722656,
    "rv_por_pitch": -0.035999998450279236,
+   "rv_adj_por_pitch": -0.031,
    "pct_extrema": 0.148,
-   "proyeccion_rv": -0.014,
-   "proyeccion_plus": 133.604
-  },
-  {
-   "pitcher_anon_id": "pitcher_00456",
-   "year": 2026,
-   "n": 220,
-   "stuff_plus_neutral": 107.28299713134766,
-   "stuff_type_adj": 106.83399963378906,
-   "pitching_plus_neutral": 103.93099975585938,
-   "rv_por_pitch": -0.014000000432133675,
-   "pct_extrema": 0.155,
-   "proyeccion_rv": -0.011,
-   "proyeccion_plus": 124.906
-  },
-  {
-   "pitcher_anon_id": "pitcher_00743",
-   "year": 2026,
-   "n": 347,
-   "stuff_plus_neutral": 113.63300323486328,
-   "stuff_type_adj": 116.68199920654297,
-   "pitching_plus_neutral": 102.77200317382812,
-   "rv_por_pitch": -0.02199999988079071,
-   "pct_extrema": 0.294,
-   "proyeccion_rv": -0.01,
-   "proyeccion_plus": 124.31
+   "proyeccion_rv": -0.012,
+   "proyeccion_plus": 129.778
   },
   {
    "pitcher_anon_id": "pitcher_00626",
@@ -544,9 +667,36 @@
    "stuff_type_adj": 108.52300262451172,
    "pitching_plus_neutral": 103.57099914550781,
    "rv_por_pitch": -0.007000000216066837,
+   "rv_adj_por_pitch": -0.001,
    "pct_extrema": 0.068,
+   "proyeccion_rv": -0.011,
+   "proyeccion_plus": 126.008
+  },
+  {
+   "pitcher_anon_id": "pitcher_00456",
+   "year": 2026,
+   "n": 220,
+   "stuff_plus_neutral": 107.28299713134766,
+   "stuff_type_adj": 106.83399963378906,
+   "pitching_plus_neutral": 103.93099975585938,
+   "rv_por_pitch": -0.014000000432133675,
+   "rv_adj_por_pitch": -0.01,
+   "pct_extrema": 0.155,
    "proyeccion_rv": -0.01,
-   "proyeccion_plus": 124.156
+   "proyeccion_plus": 125.045
+  },
+  {
+   "pitcher_anon_id": "pitcher_00743",
+   "year": 2026,
+   "n": 347,
+   "stuff_plus_neutral": 113.63300323486328,
+   "stuff_type_adj": 116.68199920654297,
+   "pitching_plus_neutral": 102.77200317382812,
+   "rv_por_pitch": -0.02199999988079071,
+   "rv_adj_por_pitch": -0.018,
+   "pct_extrema": 0.294,
+   "proyeccion_rv": -0.01,
+   "proyeccion_plus": 123.828
   },
   {
    "pitcher_anon_id": "pitcher_00875",
@@ -556,21 +706,10 @@
    "stuff_type_adj": 111.58499908447266,
    "pitching_plus_neutral": 102.88300323486328,
    "rv_por_pitch": -0.013000000268220901,
+   "rv_adj_por_pitch": -0.006,
    "pct_extrema": 0.063,
-   "proyeccion_rv": -0.01,
-   "proyeccion_plus": 122.451
-  },
-  {
-   "pitcher_anon_id": "pitcher_00036",
-   "year": 2026,
-   "n": 528,
-   "stuff_plus_neutral": 105.80799865722656,
-   "stuff_type_adj": 105.89099884033203,
-   "pitching_plus_neutral": 102.59500122070312,
-   "rv_por_pitch": -0.017000000923871994,
-   "pct_extrema": 0.0,
    "proyeccion_rv": -0.009,
-   "proyeccion_plus": 122.268
+   "proyeccion_plus": 123.167
   },
   {
    "pitcher_anon_id": "pitcher_00019",
@@ -580,34 +719,50 @@
    "stuff_type_adj": 103.71399688720703,
    "pitching_plus_neutral": 102.91100311279297,
    "rv_por_pitch": -0.0,
+   "rv_adj_por_pitch": -0.003,
    "pct_extrema": 0.755,
-   "proyeccion_rv": -0.008,
-   "proyeccion_plus": 119.691
+   "proyeccion_rv": -0.009,
+   "proyeccion_plus": 122.47
   },
   {
-   "pitcher_anon_id": "pitcher_00422",
+   "pitcher_anon_id": "pitcher_00036",
    "year": 2026,
-   "n": 388,
-   "stuff_plus_neutral": 101.97799682617188,
-   "stuff_type_adj": 101.72799682617188,
-   "pitching_plus_neutral": 102.19999694824219,
-   "rv_por_pitch": -0.020999999716877937,
-   "pct_extrema": 0.155,
+   "n": 528,
+   "stuff_plus_neutral": 105.80799865722656,
+   "stuff_type_adj": 105.89099884033203,
+   "pitching_plus_neutral": 102.59500122070312,
+   "rv_por_pitch": -0.017000000923871994,
+   "rv_adj_por_pitch": -0.009,
+   "pct_extrema": 0.0,
    "proyeccion_rv": -0.008,
-   "proyeccion_plus": 119.06
+   "proyeccion_plus": 120.299
   },
   {
-   "pitcher_anon_id": "pitcher_00449",
+   "pitcher_anon_id": "pitcher_00866",
    "year": 2026,
-   "n": 263,
-   "stuff_plus_neutral": 107.63800048828125,
-   "stuff_type_adj": 107.48200225830078,
-   "pitching_plus_neutral": 102.37799835205078,
-   "rv_por_pitch": -0.01600000075995922,
-   "pct_extrema": 0.198,
+   "n": 392,
+   "stuff_plus_neutral": 105.75,
+   "stuff_type_adj": 106.44599914550781,
+   "pitching_plus_neutral": 102.88099670410156,
+   "rv_por_pitch": 0.008999999612569809,
+   "rv_adj_por_pitch": 0.006,
+   "pct_extrema": 0.656,
    "proyeccion_rv": -0.008,
-   "proyeccion_plus": 118.284
+   "proyeccion_plus": 119.975
+  },
+  {
+   "pitcher_anon_id": "pitcher_00075",
+   "year": 2026,
+   "n": 223,
+   "stuff_plus_neutral": 107.33399963378906,
+   "stuff_type_adj": 105.9800033569336,
+   "pitching_plus_neutral": 102.81700134277344,
+   "rv_por_pitch": 0.00800000037997961,
+   "rv_adj_por_pitch": 0.007,
+   "pct_extrema": 0.305,
+   "proyeccion_rv": -0.007,
+   "proyeccion_plus": 118.283
   }
  ],
- "tiempo_min": 0.8
+ "tiempo_min": 1.0
 }

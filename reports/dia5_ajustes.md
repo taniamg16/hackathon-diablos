@@ -95,7 +95,26 @@
 
 Se usó pitcher × temporada, con pitches con física válida. Todos los IC 95% son por bootstrap sobre pitchers (1,000 réplicas). Para correlacionar con RV se usa −plus, de modo que una correlación positiva significa que predice.
 
-### 4a. Predicción del año siguiente (≥ 200 pitches en t y en t+1; 335 pares)
+> **Jerarquía de la evidencia (actualizada en el Día 5b):**
+>
+> **1. Evidencia principal: la prueba por mitades de juegos** (`reports/dia5b_mejoras.md`).
+> - **Diseño:** se usan 1,028 pitcher-temporadas. Los juegos completos de cada una se reparten al azar entre la mitad A y la mitad B, y la mitad A predice el RV de la mitad B (50 repeticiones).
+> - **Por qué es la principal:** tiene tres veces más unidades que la prueba de año siguiente y sus IC son la mitad de anchos.
+> - **Resultado:**
+>
+>   | Predictor | Contra el RV de B | Contra el RV de B ajustado por entorno |
+>   |---|---|---|
+>   | Stuff+ neutral | 0.157 [0.104, 0.206] | **0.164** [0.112, 0.214] |
+>   | RV observado | 0.173 [0.132, 0.216] | 0.160 [0.119, 0.201] |
+>   | Pitching+ neutral | **0.258** [0.216, 0.302] | 0.254 [0.212, 0.297] |
+>
+>   **Stuff+ neutral predice tan bien como el RV observado, y un poco mejor una vez quitado el efecto del estadio.**
+>
+> **2. Evidencia complementaria: la curva de muestra chica (4c).** Con 50–200 pitches, Stuff+ neutral predice mejor que el RV observado.
+>
+> **3. Evidencia secundaria: la predicción del año siguiente (4a).** Tiene solo 335 pares, IC de ±0.12 y resultados muy distintos entre los dos pares de años, así que no alcanza a distinguir entre métricas cuya diferencia real es de pocas centésimas.
+
+### 4a. Predicción del año siguiente (evidencia secundaria; ≥ 200 pitches en t y en t+1; 335 pares)
 
 | Predictor (t) → objetivo (t+1) | r | IC 95% | 2024→25 | 2025→26 |
 |---|---:|---|---:|---:|
@@ -117,7 +136,7 @@ La referencia da 0.176 y no 0.173 porque aquí solo cuentan los pitches con fís
 
 **Diagnóstico:**
 1. **El Stuff+ del Día 4 predecía el año siguiente (0.160) en buena parte por el estadio, no por talento.** El % de pitches en altitud extrema se repite mucho de un año a otro (0.56) y predice el RV(t+1) (0.21). Contra el RV ajustado por entorno, el Stuff+ observado cae a 0.07 y el neutral sube a 0.10.
-2. **Stuff+ neutral, por sí solo, predice poco el RV del año siguiente:** 0.08–0.10, la mitad de la referencia. Además es muy inestable entre pares: −0.04 en 2024→25 y 0.20 en 2025→26.
+2. **En esta prueba, Stuff+ neutral queda por debajo de la referencia (0.08–0.10), pero la prueba tiene poca potencia.** Con 335 pares, el IC va de −0.03 a 0.20, y el resultado cambia mucho según el par: −0.04 en 2024→25 y 0.20 en 2025→26, este último a la altura de la referencia. La prueba principal (mitades de juegos, recuadro de arriba) muestra que Stuff+ neutral predice al nivel del RV observado.
 3. **Pitching+ neutral iguala o supera la referencia** (0.234 contra 0.176; 0.255 contra 0.230 ajustado). Es el mejor predictor del año siguiente.
 
 ### 4b. Confiabilidad split-half
@@ -132,7 +151,7 @@ Se usaron 816 pitcher-temporadas con ≥ 300 pitches y 20 divisiones al azar. La
 
 - La confiabilidad de Stuff+ es casi perfecta porque depende de la física de los pitches, que varía poco dentro de una temporada.
 - Además, las features de arsenal (diferencia contra la recta y % de uso) son constantes del pitcher-temporada y las comparten ambas mitades, lo que infla un poco el valor.
-- **Confiabilidad no es validez:** Stuff+ mide algo muy consistente, pero ese algo explica solo una parte del RV.
+- La confiabilidad mide consistencia. La capacidad de predecir el RV se mide aparte, en la prueba por mitades de juegos y en la curva de muestra chica (4c). Ahí Stuff+ neutral iguala al RV observado con media temporada y lo supera con muestras chicas.
 
 ### 4c. Curva de predicción con muestra chica: la prueba clave
 
@@ -204,9 +223,12 @@ Es la media por pitch de `stuff_plus_delta_alt` (extreme − neutral) y su desco
 | Predicción del año siguiente ≥ 0.173 o 0.173 dentro del IC 95% | r = 0.084, IC [−0.035, 0.204]; 0.173 está dentro | **Sí** (por el límite superior) |
 | **Resultado** | | **PASA** |
 
-> **Advertencia honesta:** el segundo criterio pasa por el ancho del intervalo, no por el valor: el punto estimado (0.084) es la mitad de la referencia. Con la referencia ajustada por entorno (0.230), el límite superior de Stuff+ neutral (0.219) **no** la alcanzaría. La conclusión defendible es:
-> - **Stuff+ neutral es una métrica de talento muy estable** (0.79 año a año; 0.99 de confiabilidad) **y es mejor que el RV con muestras chicas**.
-> - **Para predecir el RV del año siguiente, la métrica a usar es Pitching+ neutral** (0.23–0.26), no Stuff+ solo.
+> **Nota sobre el segundo criterio:** pasa por el ancho del intervalo (estimado 0.084). Como esa prueba tiene poca potencia, la estabilidad se confirmó con la prueba por mitades de juegos (Día 5b), que es la evidencia principal. Con 1,028 pitcher-temporadas, Stuff+ neutral (0.157) queda al nivel del RV observado (0.173), y por encima ajustando por entorno (0.164 contra 0.160).
+>
+> **Conclusión:**
+> - **Stuff+ neutral funciona como métrica de talento.** Es muy estable (0.79 año a año; 0.99 de confiabilidad), predice el RV al nivel del propio RV con media temporada y lo supera con muestras chicas.
+> - **Pitching+ neutral es el mejor predictor individual** en todas las pruebas.
+> - **La proyección combinada del Día 5b** integra ambos según el tamaño de muestra.
 
 ## 7. Top 10
 

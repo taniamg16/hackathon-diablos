@@ -236,17 +236,19 @@ def projection_coefs():
         return json.load(f)
 
 
-def project(stuff, pitching, rv, n):
+def project(stuff, pitching, rv_adj, n):
     """Proyección combinada del Día 5b: RV por pitch esperado del pitcher (positivo = malo para el pitcher)
-    y su escala plus, a partir de Stuff+ neutral, Pitching+ neutral, RV observado (carreras por pitch) y el
-    número de pitches n con que se calcularon. El peso de cada métrica depende de log(n): con pocos pitches
-    pesa más Stuff+; con muchos, Pitching+ y el RV observado. Acepta escalares o arreglos."""
+    y su escala plus, a partir de Stuff+ neutral, Pitching+ neutral, RV AJUSTADO POR ENTORNO (run value menos
+    la media de la liga en su temporada y categoría de altitud; ver "medias_entorno" en projection_coefs.json)
+    y el número de pitches n con que se calcularon. Los pesos efectivos son >= 0 y dependen de log(n): con
+    pocos pitches pesa más Stuff+; con muchos, Pitching+. Acepta escalares o arreglos."""
     k = projection_coefs()
     mu, sd, b = k["mu"], k["sd"], np.array(k["beta"])
     z = [(-np.asarray(stuff, float) - mu["m_stuff"]) / sd["m_stuff"],
          (-np.asarray(pitching, float) - mu["m_pitching"]) / sd["m_pitching"],
-         (np.asarray(rv, float) - mu["m_rv"]) / sd["m_rv"]]
-    L = np.log(np.asarray(n, float)) - mu["logn"]
+         (np.asarray(rv_adj, float) - mu["m_rv_adj"]) / sd["m_rv_adj"]]
+    lo, hi = k.get("logn_rango", [-np.inf, np.inf])  # n se acota al rango observado: los pesos no extrapolan
+    L = np.clip(np.log(np.asarray(n, float)), lo, hi) - mu["logn"]
     proy = b[0] + b[1] * L + sum(b[2 + i] * z[i] + b[5 + i] * z[i] * L for i in range(3))
     plus = 100 - 10 * (proy - k["plus"]["mean"]) / k["plus"]["sd"]
     return proy, plus

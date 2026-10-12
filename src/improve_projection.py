@@ -20,6 +20,7 @@ from pathlib import Path
 
 import numpy as np
 import pandas as pd
+from scipy.optimize import lsq_linear
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from eval_utils import MIN_N_STAB, N_FOLDS  # noqa: E402
@@ -72,8 +73,13 @@ d["m_stuff"] = -d["stuff_plus_neutral"]
 d["m_pitching"] = -d["pitching_plus_neutral"]
 d["m_type_adj"] = -d["stuff_type_adj"]
 d["m_rv"] = d["run_value"]
+# RV ajustado por entorno: run value − promedio de la liga en su (temporada, categoría de altitud). Es la versión
+# que usa la proyección, para que el estadio de casa no vuelva a sesgar el ranking neutral (Día 5b, ajuste 1).
+media_entorno = d.groupby(["year", "altitude_category"], observed=True)["run_value"].mean()
+d["m_rv_adj"] = d["run_value"] - d.set_index(["year", "altitude_category"]).index.map(media_entorno).to_numpy()
+LOG["media_rv_por_entorno"] = {f"{y}|{a}": round(float(v), 5) for (y, a), v in media_entorno.items()}
 MET = {"Stuff+ neutral": "m_stuff", "Stuff+ type_adj": "m_type_adj", "Pitching+ neutral": "m_pitching",
-       "RV observado": "m_rv"}
+       "RV observado": "m_rv", "RV ajustado": "m_rv_adj"}
 
 
 def cluster_boot(pitchers, B=B_BOOT, seed=SEED):
@@ -174,8 +180,8 @@ log("2b. Año siguiente:\n" + anio.to_string(index=False))
 # ---------------------------------------------------------------------------
 # 3. Proyección combinada con pesos que dependen de log(n)
 # ---------------------------------------------------------------------------
-FEATS = ["m_stuff", "m_pitching", "m_rv"]
-NOMBRE = {"m_stuff": "Stuff+ neutral", "m_pitching": "Pitching+ neutral", "m_rv": "RV observado"}
+FEATS = ["m_stuff", "m_pitching", "m_rv_adj"]
+NOMBRE = {"m_stuff": "Stuff+ neutral", "m_pitching": "Pitching+ neutral", "m_rv_adj": "RV ajustado"}
 filas = []
 # (a) Dentro de la temporada: N pitches al azar -> RV del resto (pitcher-temporadas con >= 400 pitches)
 idx_ps = d.groupby("ps").indices
@@ -190,12 +196,12 @@ for j, (k, ix) in enumerate(sorted(idx_ps.items())):
         for n in NS:
             a, b = perm[:n], perm[n:]
             filas.append({"ps": k, "draw": s, "N": n, "n_A": n, "tipo": "dentro",
-                          **{c: vals[c][a].mean() for c in FEATS}, "y": vals["m_rv"][b].mean()})
+                          **{c: vals[c][a].mean() for c in FEATS}, "y": vals["m_rv_adj"][b].mean()})
 # (b) Temporada completa: toda la temporada t -> RV(t+1)
 for _, r_ in pares.iterrows():
     filas.append({"ps": f"{r_['pitcher_anon_id']}|{r_['year_t'] if 'year_t' in r_ else ''}", "draw": 0,
                   "N": "temporada", "n_A": r_["n_t"], "tipo": "anio_siguiente",
-                  **{c: r_[f"{c}_t"] for c in FEATS}, "y": r_["m_rv_t1"], "par": r_["par"],
+                  **{c: r_[f"{c}_t"] for c in FEATS}, "y": r_["m_rv_adj_t1"], "par": r_["par"],
                   "pitcher": r_["pitcher_anon_id"]})
 P = pd.DataFrame(filas)
 P["pitcher"] = P["pitcher"].fillna(P["ps"].str.split("|").str[0])
@@ -217,11 +223,28 @@ def design(df, mu, sd):
     return np.column_stack(cols_)
 
 
-def fit(df):
+def fit(df, nonneg=True):
+    """OLS. Con nonneg, el peso efectivo de cada métrica (a + c·L, lineal en L = log n centrado) se restringe a
+    >= 0 en todo el rango de n [50, n máx. del train]: como es lineal, basta con que lo sea en ambos extremos.
+    Se reparametriza por el peso en cada extremo (u, v >= 0) y se resuelve con mínimos cuadrados acotados."""
     mu = {c: float(df[c].mean()) for c in FEATS + ["logn"]}
     sd = {c: float(df[c].std()) for c in FEATS}
-    beta = np.linalg.lstsq(design(df, mu, sd), df["y"].to_numpy(float), rcond=None)[0]
-    return {"mu": mu, "sd": sd, "beta": beta.tolist()}
+    X = design(df, mu, sd)
+    y = df["y"].to_numpy(float)
+    if not nonneg:
+        return {"mu": mu, "sd": sd, "beta": np.linalg.lstsq(X, y, rcond=None)[0].tolist(), "nonneg": False}
+    lmin, lmax = np.log(min(NS)) - mu["logn"], float(df["logn"].max()) - mu["logn"]
+    D = lmax - lmin
+    L = X[:, 1]
+    Z = X[:, 2:5]
+    Xr = np.column_stack([X[:, 0], L] + [Z[:, i] * (lmax - L) / D for i in range(3)]
+                         + [Z[:, i] * (L - lmin) / D for i in range(3)])
+    lb = [-np.inf, -np.inf] + [0.0] * 6
+    th = lsq_linear(Xr, y, bounds=(lb, [np.inf] * 8)).x
+    u, v = np.maximum(th[2:5], 0), np.maximum(th[5:8], 0)  # quita la tolerancia numérica (~1e-5)
+    a, c = (u * lmax - v * lmin) / D, (v - u) / D
+    return {"mu": mu, "sd": sd, "beta": [float(th[0]), float(th[1]), *map(float, a), *map(float, c)],
+            "nonneg": True, "logn_rango": [float(lmin + mu["logn"]), float(lmax + mu["logn"])]}
 
 
 def predict(model, df):
@@ -237,11 +260,13 @@ def pesos(model, n):
 
 preds = {}
 m_season = fit(P[P["split_temp"] == "train"])
-preds["temporada"] = P[P["split_temp"] == "test"].assign(pred=lambda x: predict(m_season, x))
+m_season_libre = fit(P[P["split_temp"] == "train"], nonneg=False)
+preds["temporada"] = P[P["split_temp"] == "test"].assign(pred=lambda x: predict(m_season, x),
+                                                         pred_libre=lambda x: predict(m_season_libre, x))
 partes = []
 for k in range(N_FOLDS):
     tr, te = P[P["fold"].notna() & (P["fold"] != k)], P[P["fold"] == k]
-    partes.append(te.assign(pred=predict(fit(tr), te)))
+    partes.append(te.assign(pred=predict(fit(tr), te), pred_libre=predict(fit(tr, nonneg=False), te)))
 preds["pitcher"] = pd.concat(partes)
 
 
@@ -253,7 +278,8 @@ def eval_split(df):
             continue
         Wb = cluster_boot(sub["pitcher"].to_numpy(), B=500, seed=SEED + 3)
         fila = {"N": str(n), "pitcher_temporadas": int(sub["ps"].nunique())}
-        for nombre, c in [("Combinada", "pred")] + [(NOMBRE[c], c) for c in FEATS]:
+        for nombre, c in [("Combinada", "pred"), ("Combinada sin restricción", "pred_libre")] + \
+                [(NOMBRE[c], c) for c in FEATS]:
             rs, bs = [], []
             for s, g_ in sub.groupby("draw"):
                 o = (sub["draw"] == s).to_numpy()
@@ -263,6 +289,7 @@ def eval_split(df):
             fila[nombre + "_ic"] = ic(np.mean(bs, axis=0))
         fila["mejor_sola"] = max([NOMBRE[c] for c in FEATS], key=lambda k: fila[k])
         fila["gana_combinada"] = bool(fila["Combinada"] >= fila[fila["mejor_sola"]])
+        fila["cambio_por_restriccion"] = round(fila["Combinada"] - fila["Combinada sin restricción"], 3)
         out.append(fila)
     return pd.DataFrame(out)
 
@@ -271,22 +298,28 @@ comp = {}
 for sp_, df_ in preds.items():
     comp[sp_] = eval_split(df_)
     comp[sp_].to_csv(OUT_REP / f"proyeccion_vs_metricas_{sp_}.csv", index=False)
-    log(f"3. Validación {sp_}:\n" + comp[sp_][["N", "pitcher_temporadas", "Combinada", "Stuff+ neutral",
-                                              "Pitching+ neutral", "RV observado", "gana_combinada"]].to_string(index=False))
+    log(f"3. Validación {sp_}:\n" + comp[sp_][["N", "pitcher_temporadas", "Combinada", "Combinada sin restricción",
+                                              "Stuff+ neutral", "Pitching+ neutral", "RV ajustado",
+                                              "gana_combinada"]].to_string(index=False))
 LOG["proyeccion"] = {k: v.to_dict("records") for k, v in comp.items()}
 gana = all(comp[s]["gana_combinada"].all() for s in comp)
 LOG["proyeccion_gana"] = bool(gana)
 
 # Modelo final con todos los datos, pesos efectivos por N
 m_final = fit(P)
-NS_PESOS = [50, 100, 200, 300, 500, 1000, 2000]
+m_final_libre = fit(P, nonneg=False)
+LOG["pesos_efectivos_sin_restriccion"] = [{"N": n, **{k: round(v, 5) for k, v in pesos(m_final_libre, n).items()}}
+                                          for n in [50, 100, 200, 300, 500, 1000, 2000]]
+N_MAX = int(np.floor(np.exp(m_final["logn_rango"][1])))  # mayor n observado: no se extrapola más allá
+NS_PESOS = [50, 100, 200, 300, 500, 1000, N_MAX]
 tabla_pesos = pd.DataFrame([{"N": n, **pesos(m_final, n)} for n in NS_PESOS]).round(4)
-for c in ["Stuff+ neutral", "Pitching+ neutral", "RV observado"]:
+for c in ["Stuff+ neutral", "Pitching+ neutral", "RV ajustado"]:
     tabla_pesos[f"{c} (%)"] = (tabla_pesos[c].abs() / tabla_pesos[["Stuff+ neutral", "Pitching+ neutral",
-                                                                   "RV observado"]].abs().sum(axis=1) * 100).round(1)
+                                                                   "RV ajustado"]].abs().sum(axis=1) * 100).round(1)
 tabla_pesos.to_csv(OUT_REP / "pesos_efectivos.csv", index=False)
 LOG["pesos_efectivos"] = tabla_pesos.to_dict("records")
 LOG["coeficientes_finales"] = {"beta": m_final["beta"], "mu": m_final["mu"], "sd": m_final["sd"],
+                               "nonneg": True, "logn_rango": m_final["logn_rango"],
                                "orden": ["intercepto", "logn"] + [f"z_{c}" for c in FEATS]
                                + [f"z_{c}*logn" for c in FEATS]}
 log("Pesos efectivos:\n" + tabla_pesos.to_string(index=False))
@@ -296,10 +329,10 @@ import matplotlib  # noqa: E402
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt  # noqa: E402
 
-COL = {"Stuff+ neutral": "#2a78d6", "Pitching+ neutral": "#eb6834", "RV observado": "#1baf7a"}
-MARK = {"Stuff+ neutral": "o", "Pitching+ neutral": "s", "RV observado": "^"}
+COL = {"Stuff+ neutral": "#2a78d6", "Pitching+ neutral": "#eb6834", "RV ajustado": "#1baf7a"}
+MARK = {"Stuff+ neutral": "o", "Pitching+ neutral": "s", "RV ajustado": "^"}
 INK, INK2, MUTED, GRID, AXIS, SURF = "#0b0b0b", "#52514e", "#898781", "#e1e0d9", "#c3c2b7", "#fcfcfb"
-ngrid = np.exp(np.linspace(np.log(50), np.log(2000), 60))
+ngrid = np.exp(np.linspace(np.log(50), np.log(N_MAX), 60))
 fig, ax = plt.subplots(figsize=(8, 5), dpi=150)
 fig.patch.set_facecolor(SURF)
 ax.set_facecolor(SURF)
@@ -316,18 +349,19 @@ for m in sorted(fin, key=fin.get):
     y = fin[m] if prev is None else max(fin[m], prev + 0.06 * (max(fin.values()) - min(fin.values()) + 1e-9))
     pos[m], prev = y, y
 for m, y in pos.items():
-    ax.annotate(f"{m}  {fin[m]:.2f}", xy=(2000, fin[m]), xytext=(2150, y), textcoords="data", va="center",
+    ax.annotate(f"{m}  {abs(fin[m]) if abs(fin[m]) < 0.005 else fin[m]:.2f}", xy=(N_MAX, fin[m]),
+                xytext=(N_MAX * 1.07, y), textcoords="data", va="center",
                 fontsize=9, color=INK)
 ax.set_xscale("log")
 ax.set_xticks(NS_PESOS)
 ax.set_xticklabels([str(n) for n in NS_PESOS])
-ax.set_xlim(40, 5200)
+ax.set_xlim(40, N_MAX * 2.6)
 ax.axhline(0, color=AXIS, linewidth=1)
 ax.set_xlabel("Pitches con los que se calcula cada métrica (N, escala log)", color=INK2)
 ax.set_ylabel("Peso efectivo (milésimas de carrera por pitch por 1 DE)", color=INK2)
 fig.suptitle("¿Cuánto pesa cada métrica en la proyección según el tamaño de muestra?", x=0.015, ha="left",
              color=INK, fontsize=12, y=0.975)
-fig.text(0.015, 0.915, "Lineal con interacciones con log(N) · N ≤ 300: resto de la temporada · "
+fig.text(0.015, 0.915, "Pesos ≥ 0 · RV ajustado por entorno · N ≤ 300: resto de la temporada; "
          "temporada completa: año siguiente", ha="left", fontsize=8, color=MUTED)
 ax.grid(axis="y", color=GRID, linewidth=0.8)
 for s_ in ["top", "right"]:
@@ -346,13 +380,19 @@ plt.close(fig)
 ps_out = d.groupby(["pitcher_anon_id", "year"]).agg(
     n=("run_value", "size"), stuff_plus_neutral=("stuff_plus_neutral", "mean"),
     stuff_type_adj=("stuff_type_adj", "mean"), pitching_plus_neutral=("pitching_plus_neutral", "mean"),
-    rv_por_pitch=("run_value", "mean"), pct_extrema=("ext", "mean")).reset_index()
-coefs = {"modelo": "RV_siguiente ~ z(Stuff+ neutral) + z(Pitching+ neutral) + z(RV) + interacciones con log(n)",
-         "signo": "Stuff+ y Pitching+ entran como −plus; RV en carreras por pitch", **LOG["coeficientes_finales"],
-         "gana_validacion": bool(gana)}
-if gana:
+    rv_por_pitch=("run_value", "mean"), rv_adj_por_pitch=("m_rv_adj", "mean"),
+    pct_extrema=("ext", "mean")).reset_index()
+coefs = {"modelo": "RV_ajustado_siguiente ~ z(Stuff+ neutral) + z(Pitching+ neutral) + z(RV ajustado) "
+                   "+ interacciones con log(n); pesos efectivos >= 0",
+         "signo": "Stuff+ y Pitching+ entran como −plus; RV ajustado en carreras por pitch",
+         "rv_ajustado": "run_value − media de la liga por (temporada, categoría de altitud); ver medias_entorno",
+         "medias_entorno": LOG["media_rv_por_entorno"], **LOG["coeficientes_finales"], "gana_validacion": bool(gana)}
+# La proyección se calcula siempre; gana_validacion indica si superó a la mejor métrica sola en todos los N.
+if True:
     tmp = pd.DataFrame({"m_stuff": -ps_out["stuff_plus_neutral"], "m_pitching": -ps_out["pitching_plus_neutral"],
-                        "m_rv": ps_out["rv_por_pitch"], "logn": np.log(ps_out["n"].astype(float))})
+                        "m_rv_adj": ps_out["rv_adj_por_pitch"],
+                        # igual que project(): n acotado al rango observado [50, n máx.]
+                        "logn": np.clip(np.log(ps_out["n"].astype(float)), *m_final["logn_rango"])})
     ps_out["proyeccion_rv"] = predict(m_final, tmp)
     ref = ps_out.loc[ps_out["n"] >= MIN_PS, "proyeccion_rv"]
     coefs["plus"] = {"mean": float(ref.mean()), "sd": float(ref.std()),
