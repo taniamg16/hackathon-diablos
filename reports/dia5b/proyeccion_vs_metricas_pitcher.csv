@@ -1,0 +1,6 @@
+N,pitcher_temporadas,Combinada,Combinada_ic,Stuff+ neutral,Stuff+ neutral_ic,Pitching+ neutral,Pitching+ neutral_ic,RV observado,RV observado_ic,mejor_sola,gana_combinada
+50,622,0.284,"[0.22, 0.346]",0.237,"[0.162, 0.311]",0.251,"[0.2, 0.297]",0.142,"[0.107, 0.18]",Pitching+ neutral,True
+100,622,0.299,"[0.243, 0.356]",0.233,"[0.158, 0.306]",0.286,"[0.229, 0.338]",0.159,"[0.112, 0.207]",Pitching+ neutral,True
+200,622,0.311,"[0.254, 0.365]",0.216,"[0.144, 0.284]",0.305,"[0.249, 0.36]",0.196,"[0.144, 0.253]",Pitching+ neutral,True
+300,622,0.272,"[0.222, 0.322]",0.19,"[0.131, 0.25]",0.266,"[0.215, 0.316]",0.191,"[0.139, 0.254]",Pitching+ neutral,True
+temporada,335,0.234,"[0.113, 0.333]",0.084,"[-0.031, 0.203]",0.234,"[0.108, 0.338]",0.176,"[0.076, 0.268]",Pitching+ neutral,True

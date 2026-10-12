@@ -230,6 +230,28 @@ def score_neutral(df, model="stuff", **kw):
     return score_conditions(df, model, "No Altitude", "No Altitude", **kw)
 
 
+@lru_cache
+def projection_coefs():
+    with open(DATA / "projection_coefs.json", encoding="utf-8") as f:
+        return json.load(f)
+
+
+def project(stuff, pitching, rv, n):
+    """Proyección combinada del Día 5b: RV por pitch esperado del pitcher (positivo = malo para el pitcher)
+    y su escala plus, a partir de Stuff+ neutral, Pitching+ neutral, RV observado (carreras por pitch) y el
+    número de pitches n con que se calcularon. El peso de cada métrica depende de log(n): con pocos pitches
+    pesa más Stuff+; con muchos, Pitching+ y el RV observado. Acepta escalares o arreglos."""
+    k = projection_coefs()
+    mu, sd, b = k["mu"], k["sd"], np.array(k["beta"])
+    z = [(-np.asarray(stuff, float) - mu["m_stuff"]) / sd["m_stuff"],
+         (-np.asarray(pitching, float) - mu["m_pitching"]) / sd["m_pitching"],
+         (np.asarray(rv, float) - mu["m_rv"]) / sd["m_rv"]]
+    L = np.log(np.asarray(n, float)) - mu["logn"]
+    proy = b[0] + b[1] * L + sum(b[2 + i] * z[i] + b[5 + i] * z[i] * L for i in range(3))
+    plus = 100 - 10 * (proy - k["plus"]["mean"]) / k["plus"]["sd"]
+    return proy, plus
+
+
 def score_extreme(df, model="stuff", **kw):
     """Cómo rendiría en altitud extrema (grupo del Harp Helú): lado integrado + Extreme Altitude."""
     return score_conditions(df, model, "Extreme Altitude", "Extreme Altitude", **kw)

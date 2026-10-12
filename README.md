@@ -36,6 +36,7 @@ Todo se corre desde la carpeta del proyecto con el Python del `.venv`.
 | 3 | `python src/build_features.py` | Features, traducción de movimiento por altitud y baselines (Día 3) | ~30 s |
 | 4 | `python src/train_models.py` | Entrena y evalúa Stuff+, Location+ y Pitching+ con CatBoost (Día 4) | ~1–1.5 h |
 | 5 | `python src/score_variants.py` | Variantes neutral/extreme, escala con referencia neutral y pruebas de estabilidad (Día 5) | ~3 min |
+| 6 | `python src/improve_projection.py` | Prueba por mitades de juegos, Stuff+ por tipo y proyección combinada (Día 5b) | ~1 min |
 
 \* Medido en una laptop con 16 núcleos y 16 GB de RAM. `train_models.py` usa 4 hilos y tiene un tope de 4 GB de RAM para CatBoost. Guarda cada ajuste en `models/cache/`: si se interrumpe, al volver a correrlo continúa donde se quedó. Con `--force` reentrena todo desde cero.
 
@@ -62,6 +63,7 @@ Diablos/
 │   ├── build_features.py           # Día 3
 │   ├── train_models.py             # Día 4
 │   ├── score_variants.py           # Día 5: variantes neutral/extreme y estabilidad
+│   ├── improve_projection.py       # Día 5b: proyección combinada (project())
 │   ├── eval_utils.py               # métricas y particiones oficiales (protocolo de evaluación)
 │   └── stuff_model.py              # API de scoring: score(), score_at_altitude()
 ├── data/processed/

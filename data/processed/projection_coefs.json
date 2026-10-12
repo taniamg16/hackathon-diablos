@@ -1,0 +1,41 @@
+{
+ "modelo": "RV_siguiente ~ z(Stuff+ neutral) + z(Pitching+ neutral) + z(RV) + interacciones con log(n)",
+ "signo": "Stuff+ y Pitching+ entran como \u2212plus; RV en carreras por pitch",
+ "beta": [
+  -0.0006017936793989442,
+  0.00015130305224090885,
+  0.0009889960960849777,
+  0.0023813265075276232,
+  0.0013552209110955723,
+  -0.0005910071658614231,
+  0.0011014685719437922,
+  0.0008555585266580198
+ ],
+ "mu": {
+  "m_stuff": -100.16066648973994,
+  "m_pitching": -100.11915684574257,
+  "m_rv": -0.0007983796781061584,
+  "logn": 4.900675302917277
+ },
+ "sd": {
+  "m_stuff": 4.8753954301857565,
+  "m_pitching": 1.4254020057670223,
+  "m_rv": 0.019619510035891196
+ },
+ "orden": [
+  "intercepto",
+  "logn",
+  "z_m_stuff",
+  "z_m_pitching",
+  "z_m_rv",
+  "z_m_stuff*logn",
+  "z_m_pitching*logn",
+  "z_m_rv*logn"
+ ],
+ "gana_validacion": true,
+ "plus": {
+  "mean": -0.00010160384465637544,
+  "sd": 0.004216542418305454,
+  "referencia": "proyecci\u00f3n de pitcher-temporadas con >= 200 pitches"
+ }
+}

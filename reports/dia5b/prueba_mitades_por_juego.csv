@@ -1,0 +1,5 @@
+metrica,pitcher_temporadas,r_crudo,ic95_crudo,r_ajustado_entorno,ic95_ajustado
+Stuff+ neutral,1028,0.157,"[0.104, 0.206]",0.164,"[0.112, 0.214]"
+Stuff+ type_adj,1028,0.152,"[0.097, 0.204]",0.159,"[0.105, 0.212]"
+Pitching+ neutral,1028,0.258,"[0.216, 0.302]",0.254,"[0.212, 0.297]"
+RV observado,1028,0.173,"[0.132, 0.216]",0.16,"[0.119, 0.201]"
