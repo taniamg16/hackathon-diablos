@@ -58,7 +58,7 @@ for col, nombre in [("stuff_xrv", "Stuff+"), ("location_xrv", "Location+"), ("pi
 est = pd.DataFrame(est)
 est.to_csv(OUT / "evaluacion_estabilidad.csv", index=False)
 
-with open(OUT / "evaluacion_protocolo.md", "w") as f:
+with open(OUT / "evaluacion_protocolo.md", "w", encoding="utf-8") as f:
     f.write("# Evaluacion con el protocolo del equipo (src/eval_utils.py)\n\n")
     f.write("Metrica principal: RMSE del promedio por pitcher x tipo (grupos con 50+ pitches en el test) contra el "
             "baseline nulo del reto (xRV promedio por conteo). `pct_varianza_explicable` = 0% es el nulo, 100% es el "

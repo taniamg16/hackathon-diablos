@@ -14,10 +14,14 @@ import matplotlib.pyplot as plt
 
 from config import (OUT, FIGS, MODELS, SEED, STUFF_FEATS, LOC_FEATS, PITCHING_FEATS, CATEGORICAS,
                     LGB_REG, LGB_CLF, MAX_ROUNDS, EARLY_STOP)
+from utils import guardar_modelo
 
 t0 = time.time()
 df = pd.read_parquet(OUT / "pitches_features.parquet")
+id_original = df["pitcher_anon_id"].copy()   # para el mapa pitcher -> fold que usa 04_scores.py
 df["pitcher_anon_id"] = df["pitcher_anon_id"].astype("category").cat.codes   # grupos para los folds
+FOLDS = MODELS / "folds"
+FOLDS.mkdir(exist_ok=True)
 
 CAPAS = {"stuff": STUFF_FEATS, "location": LOC_FEATS, "pitching": PITCHING_FEATS}
 # target -> (columna, filas donde aplica, regresion o clasificacion)
@@ -72,19 +76,25 @@ def nulo_por_conteo(d_tr, d_te):
     return d_te["conteo"].map(d_tr.groupby("conteo")["rv"].mean()).fillna(0).values
 
 
-resultados, oof_cols = [], {}
+resultados, oof_cols, mapa_folds = [], {}, []
 
 # ---- 1. Holdout por pitcher (OOF con 5 folds) -------------------------------
+# Los modelos de cada fold se guardan en models/folds/ junto con el fold en que quedo apartado
+# cada pitcher: 04_scores.py califica a cada pitcher con el modelo que nunca lo vio, para que
+# los rankings y tablas publicados sean fuera de muestra (no el modelo final sobre sus propios datos).
 for capa, feats in CAPAS.items():
     for tgt in PLAN[capa]:
         col, mask, tipo = TARGETS[tgt]
         d = df[mask]
         oof, iters = np.full(len(d), np.nan), []
-        for tr, te in GroupKFold(5).split(d, groups=d["pitcher_anon_id"]):
+        for k, (tr, te) in enumerate(GroupKFold(5).split(d, groups=d["pitcher_anon_id"])):
             d_tr, d_va = partir_validacion(d.iloc[tr])
             m = entrenar(d_tr, d_va, feats, col, tipo)
             oof[te] = m.predict(d.iloc[te][feats])
             iters.append(m.best_iteration)
+            guardar_modelo(m, FOLDS / f"{capa}_{tgt}_f{k}.txt")
+            mapa_folds.append(pd.DataFrame({"capa": capa, "target": tgt, "fold": k,
+                                            "pitcher_anon_id": id_original.loc[d.index[te]].unique()}))
         nulo = nulo_por_conteo(d, d) if tipo == "reg" else None   # media por conteo es ~0 por construccion
         r = metricas(d[col].values, oof, tipo, nulo)
         r.update(capa=capa, target=tgt, esquema="pitcher_holdout", n=len(d), arboles=int(np.mean(iters)))
@@ -97,6 +107,7 @@ oof_df = df[["PitchUID", "year", "pitcher_anon_id", "alt", "AutoPitchType", "con
 for k, s in oof_cols.items():
     oof_df[k] = s
 oof_df.to_parquet(OUT / "oof_predicciones.parquet", index=False)
+pd.concat(mapa_folds, ignore_index=True).to_parquet(FOLDS / "pitcher_fold.parquet", index=False)
 
 # predicciones de xRV en los holdouts de temporada y parque, para evaluarlas con el
 # protocolo comun del equipo (src/eval_utils.py) en 06_evaluacion.py
@@ -195,7 +206,7 @@ for capa, feats in CAPAS.items():
         col, mask, tipo = TARGETS[tgt]
         d = df[mask]
         m = entrenar(d, None, feats, col, tipo, rounds=int(arboles[(capa, tgt)] * 1.1))
-        m.save_model(str(MODELS / f"{capa}_{tgt}.txt"))
+        guardar_modelo(m, MODELS / f"{capa}_{tgt}.txt")
         if tgt == "xrv":
             # media y sd de xRV por temporada y por parque: 100 = promedio de la liga en ese parque
             # y esa temporada, como pide el reto ("ajustado por temporada y estadio"). Asi Stuff+

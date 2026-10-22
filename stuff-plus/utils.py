@@ -74,8 +74,12 @@ def arsenal_por_pitcher(df):
         n=("PitchUID", "size"), velo=("RelSpeed", "mean"), ivb=("InducedVertBreak", "mean"),
         hb=("hb_arm", "mean"), rh=("RelHeight", "mean"), rs=("rel_side_arm", "mean")).reset_index()
     g["usage"] = g["n"] / g.groupby(["pitcher_anon_id", "year"])["n"].transform("sum")
-    fb = (g[g["AutoPitchType"].isin(FASTBALLS)].sort_values("n", ascending=False)
-          .drop_duplicates(["pitcher_anon_id", "year"]))
+    # empates (13 pitcher-temporadas lanzan dos rectas el mismo numero de veces): se rompen con un
+    # orden fijo (Four-Seam, Sinker, Cutter). Sin esto la recta primaria dependia de la version de
+    # pandas/numpy y el pipeline no daba lo mismo en otra computadora.
+    fb = g[g["AutoPitchType"].isin(FASTBALLS)].assign(orden=lambda t: t["AutoPitchType"].map(FASTBALLS.index))
+    fb = (fb.sort_values(["n", "orden"], ascending=[False, True], kind="stable")
+          .drop_duplicates(["pitcher_anon_id", "year"]).drop(columns="orden"))
     fb = fb.rename(columns={"AutoPitchType": "fb_tipo"}).set_index(["pitcher_anon_id", "year"])
     fb = fb[["fb_tipo", "velo", "ivb", "hb", "rh", "rs"]].rename(
         columns={"velo": "fb_velo", "ivb": "fb_ivb", "hb": "fb_hb", "rh": "fb_rh", "rs": "fb_rs"})
@@ -108,6 +112,17 @@ def escala_stuff(xrv, mu, sigma):
     # 100 = promedio, 10 puntos por desviacion estandar. El signo se invierte
     # porque xrv esta en carreras del bateador (menos es mejor para el pitcher).
     return 100 - 10 * (np.asarray(xrv) - mu) / sigma
+
+
+def guardar_modelo(booster, ruta):
+    # LightGBM en Windows no puede escribir ni leer archivos en rutas con acentos o ñ
+    # (p. ej. "Otoño"), asi que pasamos el modelo como texto y Python escribe el archivo.
+    ruta.write_text(booster.model_to_string(), encoding="utf-8")
+
+
+def cargar_modelo(ruta):
+    import lightgbm as lgb
+    return lgb.Booster(model_str=ruta.read_text(encoding="utf-8"))
 
 
 def cargar_factores():
