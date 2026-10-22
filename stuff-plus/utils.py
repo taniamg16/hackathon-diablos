@@ -82,6 +82,28 @@ def arsenal_por_pitcher(df):
     return g, fb
 
 
+def recta_por_parque(df, min_n=15):
+    # Referencia de la recta primaria medida en el mismo bucket de altitud que el pitch, para que
+    # los diferenciales (sobre todo IVB y HB) no comparen un pitch de CDMX contra una recta medida
+    # a nivel del mar. La recta primaria (tipo) se decide con toda la temporada; si en ese bucket
+    # hay menos de `min_n` rectas, se usa el promedio de la temporada. Igual que src/build_features.py.
+    _, fb = arsenal_por_pitcher(df)
+    rect = df.join(fb[["fb_tipo"]], on=["pitcher_anon_id", "year"])
+    rect = rect[rect["AutoPitchType"].eq(rect["fb_tipo"])]
+    cols = dict(fb_velo=("RelSpeed", "mean"), fb_ivb=("InducedVertBreak", "mean"), fb_hb=("hb_arm", "mean"),
+                fb_rh=("RelHeight", "mean"), fb_rs=("rel_side_arm", "mean"))
+    por_alt = rect.groupby(["pitcher_anon_id", "year", "alt"]).agg(n_fb=("PitchUID", "size"), **cols)
+    por_alt = por_alt[por_alt["n_fb"] >= min_n].drop(columns="n_fb")
+    llave = df[["pitcher_anon_id", "year", "alt"]]
+    out = llave.join(fb, on=["pitcher_anon_id", "year"])           # temporada completa (respaldo)
+    alt_ref = llave.join(por_alt, on=["pitcher_anon_id", "year", "alt"])
+    usa_alt = alt_ref["fb_velo"].notna()
+    for c in cols:
+        out.loc[usa_alt, c] = alt_ref.loc[usa_alt, c]
+    out["fb_ref_parque"] = usa_alt.astype(int)
+    return out.drop(columns=["pitcher_anon_id", "year", "alt"])
+
+
 def escala_stuff(xrv, mu, sigma):
     # 100 = promedio, 10 puntos por desviacion estandar. El signo se invierte
     # porque xrv esta en carreras del bateador (menos es mejor para el pitcher).

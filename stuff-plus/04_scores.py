@@ -1,6 +1,6 @@
 # Aplica los modelos finales: Stuff+, Location+ y Pitching+ por pitch, agregados
 # por pitcher y arsenal, efecto altitud por tipo y forma, estabilidad año a año
-# y el perfil fisico ideal para Harp Helu. Todo sale a outputs/.
+# y los mapas de movimiento (el perfil ideal esta en 07_perfil_ideal.py). Todo sale a outputs/.
 import json
 import numpy as np
 import pandas as pd
@@ -20,19 +20,21 @@ CAPAS = {"stuff": STUFF_FEATS, "location": LOC_FEATS, "pitching": PITCHING_FEATS
 boosters = {p.stem: lgb.Booster(model_file=str(p)) for p in MODELS.glob("*_*.txt") if p.stem != "contacto_xlw"}
 
 
-def puntos(capa, xrv, year):
-    # misma escala por temporada para todas las variantes, asi los deltas son comparables
-    mu = np.array([ESC[capa][str(y)]["mu"] for y in year])
-    sg = np.array([ESC[capa][str(y)]["sigma"] for y in year])
+def puntos(capa, xrv, year, alt):
+    # 100 = promedio de la liga en ese parque y esa temporada. `alt` puede ser una serie
+    # (el parque donde se lanzo) o un numero (el parque al que se proyecta el pitch).
+    alt = np.broadcast_to(np.asarray(alt), np.shape(year))
+    mu = np.array([ESC[capa][f"{y}|{a}"]["mu"] for y, a in zip(year, alt)])
+    sg = np.array([ESC[capa][f"{y}|{a}"]["sigma"] for y, a in zip(year, alt)])
     return escala_stuff(xrv, mu, sg)
 
 
 # ---- 1. Scores por pitch ----------------------------------------------------
 for capa, feats in CAPAS.items():
     df[f"xrv_{capa}"] = boosters[f"{capa}_xrv"].predict(df[feats])
-df["stuff_plus"] = puntos("stuff", df["xrv_stuff"], df["year"])
-df["location_plus"] = puntos("location", df["xrv_location"], df["year"])
-df["pitching_plus"] = puntos("pitching", df["xrv_pitching"], df["year"])
+df["stuff_plus"] = puntos("stuff", df["xrv_stuff"], df["year"], df["alt"])
+df["location_plus"] = puntos("location", df["xrv_location"], df["year"], df["alt"])
+df["pitching_plus"] = puntos("pitching", df["xrv_pitching"], df["year"], df["alt"])
 for tgt in ["whiff", "groundball", "hard_hit"]:
     df[f"p_{tgt}"] = boosters[f"stuff_{tgt}"].predict(df[STUFF_FEATS])
 for tgt in ["called_strike", "chase", "pa_out"]:
@@ -40,18 +42,40 @@ for tgt in ["called_strike", "chase", "pa_out"]:
 
 # El mismo pitch simulado en Harp Helu y a nivel del mar. Tres variantes para
 # separar el efecto del entorno (misma forma) del efecto de la forma (menos break).
+# Dos maneras de leer el cambio:
+#   - rv100_*: en carreras del bateador por 100 pitches (positivo = el pitch empeora). Es el
+#     efecto absoluto de la altitud: cuanto mas cuesta ese pitch en CDMX.
+#   - delta_hh_vs_mar: en puntos Stuff+, cada version contra el promedio de su propio parque.
+#     Es el efecto relativo: si el pitch pierde mas (negativo) o menos (positivo) que el pitch
+#     promedio de la liga al subir a CDMX. Esto es lo que decide que perfiles conviene buscar.
+#   Las proyecciones se escalan contra la liga completa proyectada a ese mismo parque: 100 en
+#   stuff_plus_hh = el pitch promedio de la liga si todos se lanzaran en Harp Helu. Asi el delta
+#   relativo promedia exactamente 0 y la escala proyectada se guarda para el perfil y el dashboard.
 mar = mover_a_altitud(df, 0, factores)
 hh = mover_a_altitud(df, 2, factores)
 mar_en_hh = mar.copy(); mar_en_hh["alt"] = 2
-for nombre, d in [("mar", mar), ("hh", hh), ("mar_en_hh", mar_en_hh)]:
-    df[f"stuff_plus_{nombre}"] = puntos("stuff", boosters["stuff_xrv"].predict(d[STUFF_FEATS]), df["year"])
+ESC_PROY = {}
+for nombre, d, alt_ref in [("mar", mar, 0), ("hh", hh, 2), ("mar_en_hh", mar_en_hh, 2)]:
+    x = pd.Series(boosters["stuff_xrv"].predict(d[STUFF_FEATS]), index=df.index)
+    df[f"xrv_stuff_{nombre}"] = x
+    if nombre != "mar_en_hh":
+        e = {str(y): {"mu": float(x[df.year == y].mean()), "sigma": float(x[df.year == y].std())} for y in sorted(df.year.unique())}
+        e["todas"] = {"mu": float(x.mean()), "sigma": float(x.std())}
+        ESC_PROY[str(alt_ref)] = e
+        mu = df["year"].astype(str).map({y: v["mu"] for y, v in e.items()})
+        sg = df["year"].astype(str).map({y: v["sigma"] for y, v in e.items()})
+        df[f"stuff_plus_{nombre}"] = escala_stuff(x, mu, sg)
     for tgt in ["whiff", "groundball", "hard_hit"]:
         df[f"p_{tgt}_{nombre}"] = boosters[f"stuff_{tgt}"].predict(d[STUFF_FEATS])
 df["delta_hh_vs_mar"] = df["stuff_plus_hh"] - df["stuff_plus_mar"]
+df["rv100_altitud"] = 100 * (df["xrv_stuff_hh"] - df["xrv_stuff_mar"])
+# movimiento del mismo pitch en cada parque (para el mapa de la tarjeta del dashboard)
+df["ivb_mar"], df["hb_mar"] = mar["InducedVertBreak"], mar["hb_arm"]
+df["ivb_hh"], df["hb_hh"] = hh["InducedVertBreak"], hh["hb_arm"]
 
 ids = ["PitchUID", "year", "pitcher_anon_id", "batter_anon_id", "alt", "AutoPitchType", "conteo"]
 scores = ["stuff_plus", "location_plus", "pitching_plus", "stuff_plus_mar", "stuff_plus_hh", "delta_hh_vs_mar",
-          "p_whiff", "p_called_strike", "p_chase", "p_groundball", "p_hard_hit", "p_pa_out", "rv"]
+          "rv100_altitud", "p_whiff", "p_called_strike", "p_chase", "p_groundball", "p_hard_hit", "p_pa_out", "rv"]
 df[ids + scores].to_parquet(OUT / "stuff_plus_por_pitch.parquet", index=False)
 df[ids + scores].round(3).to_csv(OUT / "stuff_plus_por_pitch.csv.gz", index=False)
 print("scores por pitch guardados")
@@ -70,6 +94,7 @@ pit = df.groupby(["pitcher_anon_id", "year"]).agg(
     stuff_plus=("stuff_plus", "mean"), location_plus=("location_plus", "mean"), pitching_plus=("pitching_plus", "mean"),
     stuff_plus_mar=("stuff_plus_mar", "mean"), stuff_plus_hh=("stuff_plus_hh", "mean"),
     whiff_hh=("p_whiff_hh", "mean"), groundball_hh=("p_groundball_hh", "mean"), hard_hit_hh=("p_hard_hit_hh", "mean"),
+    rv100_altitud=("rv100_altitud", "mean"),
     rv100=("rv", lambda s: 100 * s.mean()), velo_fb=("fb_velo", "first")).join(arsenal).reset_index()
 pit["delta_hh_vs_mar"] = pit["stuff_plus_hh"] - pit["stuff_plus_mar"]
 por_tipo = df.pivot_table(index=["pitcher_anon_id", "year"], columns="AutoPitchType", values="stuff_plus_hh", aggfunc="mean")
@@ -85,7 +110,9 @@ pt = df.groupby(["pitcher_anon_id", "year", "AutoPitchType"]).agg(
     pitches=("PitchUID", "size"), velo=("RelSpeed", "mean"), ivb=("InducedVertBreak", "mean"), hb=("hb_arm", "mean"),
     spin=("SpinRate", "mean"), stuff_plus=("stuff_plus", "mean"), stuff_plus_mar=("stuff_plus_mar", "mean"),
     stuff_plus_hh=("stuff_plus_hh", "mean"), whiff_hh=("p_whiff_hh", "mean"), groundball_hh=("p_groundball_hh", "mean"),
-    hard_hit_hh=("p_hard_hit_hh", "mean")).reset_index()
+    hard_hit_hh=("p_hard_hit_hh", "mean"), rv100_altitud=("rv100_altitud", "mean"),
+    ivb_mar=("ivb_mar", "mean"), hb_mar=("hb_mar", "mean"), ivb_hh=("ivb_hh", "mean"), hb_hh=("hb_hh", "mean")).reset_index()
+pt["usage"] = pt["pitches"] / pt.groupby(["pitcher_anon_id", "year"])["pitches"].transform("sum")
 pt = pt[pt.pitches >= 30]
 pt["delta_hh_vs_mar"] = pt["stuff_plus_hh"] - pt["stuff_plus_mar"]
 pt.round(3).to_csv(OUT / "stuff_plus_pitcher_tipo.csv", index=False)
@@ -96,7 +123,8 @@ print(pit.head(10)[["pitcher_anon_id", "year", "arsenal", "pitches", "stuff_plus
 ars = pit.groupby("arsenal").agg(pitchers=("pitcher_anon_id", "size"), pitches=("pitches", "sum"),
                                  stuff_plus_hh=("stuff_plus_hh", "mean"), stuff_plus_mar=("stuff_plus_mar", "mean"),
                                  pitching_plus=("pitching_plus", "mean"), whiff_hh=("whiff_hh", "mean"),
-                                 groundball_hh=("groundball_hh", "mean"), hard_hit_hh=("hard_hit_hh", "mean"))
+                                 groundball_hh=("groundball_hh", "mean"), hard_hit_hh=("hard_hit_hh", "mean"),
+                                 rv100_altitud=("rv100_altitud", "mean"))
 ars["delta_hh_vs_mar"] = ars["stuff_plus_hh"] - ars["stuff_plus_mar"]
 # lo que de verdad se lanzo en altitud extrema, como contraste con lo proyectado
 obs = df[df.alt == 2].join(arsenal, on=["pitcher_anon_id", "year"]).groupby("arsenal")["stuff_plus"].mean()
@@ -107,22 +135,28 @@ print("\nArsenales (8+ pitcher-temporadas):\n", ars.round(2).head(12).to_string(
 
 # ---- 4. Efecto altitud por tipo y por forma ---------------------------------
 def tabla_delta(grupo):
+    # rv100_*: carreras del bateador por 100 pitches; positivo = el pitch empeora en CDMX.
     g = df.groupby(grupo).agg(
-        pitches=("PitchUID", "size"), stuff_plus_mar=("stuff_plus_mar", "mean"),
-        efecto_entorno=("stuff_plus_mar_en_hh", "mean"), stuff_plus_hh=("stuff_plus_hh", "mean"),
+        pitches=("PitchUID", "size"),
+        xrv_mar=("xrv_stuff_mar", "mean"), xrv_mar_en_hh=("xrv_stuff_mar_en_hh", "mean"), xrv_hh=("xrv_stuff_hh", "mean"),
+        stuff_plus_mar=("stuff_plus_mar", "mean"), stuff_plus_hh=("stuff_plus_hh", "mean"),
         whiff_mar=("p_whiff_mar", "mean"), whiff_hh=("p_whiff_hh", "mean"),
         gb_mar=("p_groundball_mar", "mean"), gb_hh=("p_groundball_hh", "mean"),
         hard_mar=("p_hard_hit_mar", "mean"), hard_hh=("p_hard_hit_hh", "mean"))
-    g["efecto_entorno"] = g["efecto_entorno"] - g["stuff_plus_mar"]      # misma forma, aire de CDMX
-    g["efecto_forma"] = g["stuff_plus_hh"] - g["stuff_plus_mar"] - g["efecto_entorno"]   # menos break
-    g["delta_total"] = g["stuff_plus_hh"] - g["stuff_plus_mar"]
-    return g
+    g["rv100_entorno"] = 100 * (g["xrv_mar_en_hh"] - g["xrv_mar"])   # misma forma, aire de CDMX
+    g["rv100_forma"] = 100 * (g["xrv_hh"] - g["xrv_mar_en_hh"])      # menos break
+    g["rv100_total"] = g["rv100_entorno"] + g["rv100_forma"]
+    g["rv100_vs_liga"] = g["rv100_total"] - df["rv100_altitud"].mean()   # cuanto pierde de mas o de menos
+    g["delta_rel_puntos"] = g["stuff_plus_hh"] - g["stuff_plus_mar"]      # mismo dato, en puntos Stuff+
+    return g.drop(columns=["xrv_mar", "xrv_mar_en_hh", "xrv_hh"])
 
+COLS_DELTA = ["pitches", "stuff_plus_mar", "stuff_plus_hh", "delta_rel_puntos", "rv100_entorno", "rv100_forma",
+              "rv100_total", "rv100_vs_liga", "whiff_mar", "whiff_hh", "gb_mar", "gb_hh", "hard_mar", "hard_hh"]
 tabla_tipo = tabla_delta("AutoPitchType").loc[PITCH_TYPES]
-tabla_tipo["delta_vs_liga"] = tabla_tipo["delta_total"] - df["delta_hh_vs_mar"].mean()   # quien pierde mas o menos que el promedio
 tabla_tipo.round(3).to_csv(OUT / "delta_altitud_tipo.csv")
-print("\nStuff+ del mismo pitch: nivel del mar vs Harp Helu, por tipo:")
-print(tabla_tipo[["pitches", "stuff_plus_mar", "efecto_entorno", "efecto_forma", "delta_total", "delta_vs_liga", "whiff_mar", "whiff_hh", "hard_mar", "hard_hh"]].round(2).to_string())
+print(f"\nEfecto altitud promedio de la liga: {df['rv100_altitud'].mean():+.3f} carreras / 100 pitches")
+print("Mismo pitch: nivel del mar vs Harp Helu, por tipo:")
+print(tabla_tipo[COLS_DELTA].round(2).to_string())
 
 # formas: terciles de velo, IVB y HB dentro de cada tipo, con el movimiento llevado a nivel del mar
 df["ivb_t"] = mar.groupby("AutoPitchType")["InducedVertBreak"].transform(lambda s: pd.qcut(s, 3, labels=["IVB bajo", "IVB medio", "IVB alto"]))
@@ -133,8 +167,8 @@ forma.round(3).to_csv(OUT / "delta_altitud_forma.csv")
 
 # ---- 5. Estabilidad: Stuff+ (fuera de muestra) vs resultados, año a año ------
 oof = pd.read_parquet(OUT / "oof_predicciones.parquet")
-oof["sp_oof"] = puntos("stuff", oof["stuff_xrv"], oof["year"])
-oof["pp_oof"] = puntos("pitching", oof["pitching_xrv"], oof["year"])
+oof["sp_oof"] = puntos("stuff", oof["stuff_xrv"], oof["year"], oof["alt"])
+oof["pp_oof"] = puntos("pitching", oof["pitching_xrv"], oof["year"], oof["alt"])
 a = oof.groupby(["pitcher_anon_id", "year"]).agg(n=("rv", "size"), stuff=("sp_oof", "mean"), pitching=("pp_oof", "mean"), rv100=("rv", lambda s: 100 * s.mean()))
 a = a[a.n >= 300].reset_index()
 filas = []
@@ -149,7 +183,7 @@ est = pd.DataFrame(filas)
 est.round(3).to_csv(OUT / "estabilidad_anual.csv", index=False)
 print("\nEstabilidad año a año (pitchers con 300+ pitches):\n", est.round(3).to_string(index=False))
 
-# ---- 6. Perfil ideal en Harp Helu -------------------------------------------
+# ---- 6. SHAP, referencias por tipo y mapas de movimiento ---------------------
 # a) contribuciones SHAP del modelo de stuff, en altitud extrema vs nivel del mar
 m_stuff = boosters["stuff_xrv"]
 imp = {}
@@ -175,7 +209,8 @@ pct = df.groupby(["AutoPitchType", "alt"])["stuff_plus"].describe(percentiles=[.
 rango = df[df.throws_L == 0].groupby("AutoPitchType")[["RelSpeed", "InducedVertBreak", "hb_arm"]].quantile([.05, .95]).unstack()
 rango.columns = [f"{a}_{'p05' if b == .05 else 'p95'}" for a, b in rango.columns]
 med.round(3).to_csv(OUT / "medianas_tipo.csv")
-json.dump({"medianas": med.round(4).to_dict(orient="index"), "rango": rango.round(2).to_dict(orient="index"),
+json.dump({"escala_proyectada": ESC_PROY,
+           "medianas": med.round(4).to_dict(orient="index"), "rango": rango.round(2).to_dict(orient="index"),
            "percentiles": {f"{t}|{a}": r.round(2).to_dict() for (t, a), r in pct.iterrows()}},
           open(MODELS / "referencia_tipos.json", "w"), indent=1)
 
@@ -195,29 +230,22 @@ def simular(tipo, velo, ivb, hb, alt):
     fila["ivb_diff_fb"] = fila.InducedVertBreak - fila.fb_ivb
     fila["hb_diff_fb"] = fila.hb_arm - fila.fb_hb
     xrv = m_stuff.predict(fila[STUFF_FEATS])
-    return escala_stuff(xrv, ESC["stuff"]["todas"]["mu"], ESC["stuff"]["todas"]["sigma"])
+    e = ESC_PROY[str(alt)]["todas"]   # contra la liga proyectada a ese parque
+    return escala_stuff(xrv, e["mu"], e["sigma"])
 
 
-# c) rejilla velo x IVB x HB dentro del rango real de cada tipo, evaluada en Harp Helu
-ideal = []
+# c) mapas de movimiento: Stuff+ en la rejilla IVB x HB (rango real p5-p95 del tipo) a la
+# velocidad mediana. El perfil ideal ya no sale de aqui (sus optimos caian en el borde de la
+# rejilla): ahora lo calcula 07_perfil_ideal.py solo con lanzamientos reales.
 for tipo in PITCH_TYPES:
     d = df[(df.AutoPitchType == tipo) & (df.throws_L == 0)]
-    q = d[["RelSpeed", "InducedVertBreak", "hb_arm"]].quantile([.05, .95])
-    vs = np.linspace(q.RelSpeed[.05], q.RelSpeed[.95], 9)
+    q = d[["InducedVertBreak", "hb_arm"]].quantile([.05, .95])
     ivbs = np.linspace(q.InducedVertBreak[.05], q.InducedVertBreak[.95], 13)
     hbs = np.linspace(q.hb_arm[.05], q.hb_arm[.95], 13)
-    V, I, H = np.meshgrid(vs, ivbs, hbs, indexing="ij")
-    sp_hh = simular(tipo, V.ravel(), I.ravel(), H.ravel(), 2)
-    sp_mar = simular(tipo, V.ravel(), I.ravel(), H.ravel(), 0)
-    k = np.argmax(sp_hh)
-    ideal.append({"tipo": tipo, "velo": V.ravel()[k], "ivb": I.ravel()[k], "hb": H.ravel()[k],
-                  "stuff_plus_hh": sp_hh[k], "stuff_plus_mar_misma_forma": sp_mar[k],
-                  "mediana_velo": med.loc[tipo, "RelSpeed"], "mediana_ivb": med.loc[tipo, "InducedVertBreak"],
-                  "mediana_hb": med.loc[tipo, "hb_arm"], "stuff_plus_hh_mediana": simular(tipo, [med.loc[tipo, "RelSpeed"]], [med.loc[tipo, "InducedVertBreak"]], [med.loc[tipo, "hb_arm"]], 2)[0]})
-    # mapa de movimiento a la velocidad mediana del tipo
-    v0 = np.repeat(med.loc[tipo, "RelSpeed"], I[0].size)
-    mapa_hh = simular(tipo, v0, I[0].ravel(), H[0].ravel(), 2).reshape(I[0].shape)
-    mapa_mar = simular(tipo, v0, I[0].ravel(), H[0].ravel(), 0).reshape(I[0].shape)
+    I, H = np.meshgrid(ivbs, hbs, indexing="ij")
+    v0 = np.repeat(med.loc[tipo, "RelSpeed"], I.size)
+    mapa_hh = simular(tipo, v0, I.ravel(), H.ravel(), 2).reshape(I.shape)
+    mapa_mar = simular(tipo, v0, I.ravel(), H.ravel(), 0).reshape(I.shape)
     fig, axes = plt.subplots(1, 2, figsize=(9.5, 4), sharey=True)
     vmin, vmax = min(mapa_hh.min(), mapa_mar.min()), max(mapa_hh.max(), mapa_mar.max())
     for ax, mapa, titulo in zip(axes, [mapa_mar, mapa_hh], ["Nivel del mar", "Harp Helu"]):
@@ -227,10 +255,6 @@ for tipo in PITCH_TYPES:
     axes[0].set_ylabel("IVB (in)")
     fig.colorbar(im, ax=axes, label="Stuff+", shrink=0.9)
     fig.savefig(FIGS / f"mapa_movimiento_{PITCH_ABREV[tipo]}.png", bbox_inches="tight"); plt.close(fig)
-ideal = pd.DataFrame(ideal)
-ideal.round(2).to_csv(OUT / "perfil_ideal_harp_helu.csv", index=False)
-print("\nForma que maximiza Stuff+ en Harp Helu (RHP, resto de features en la mediana del tipo):")
-print(ideal.round(1).to_string(index=False))
 
 # d) dependencia parcial: Stuff+ vs IVB, HB y velo en los dos parques, FF / SL / CH
 fig, axes = plt.subplots(3, 3, figsize=(11, 9))
@@ -255,8 +279,13 @@ with open(OUT / "resumen.md", "w") as f:
     f.write("# Resumen de resultados\n\n")
     f.write(f"Pitches: {len(df):,}. Pitcher-temporadas con 100+ pitches: {len(pit)}.\n\n")
     f.write("## Stuff+ promedio observado por parque\n\n" + df.groupby("alt")[["stuff_plus", "location_plus", "pitching_plus"]].mean().round(2).rename(index=ALT_NOMBRE).to_markdown() + "\n\n")
-    f.write("## Mismo pitch, nivel del mar vs Harp Helu (por tipo)\n\n" + tabla_tipo[["pitches", "stuff_plus_mar", "efecto_entorno", "efecto_forma", "delta_total", "delta_vs_liga", "whiff_mar", "whiff_hh", "gb_mar", "gb_hh", "hard_mar", "hard_hh"]].round(2).to_markdown() + "\n\n")
+    f.write("Escala: 100 = promedio de la liga en ese parque y esa temporada. Por construccion, el promedio "
+            "observado por parque es ~100; el efecto de la altitud se reporta en carreras por 100 pitches.\n\n")
+    f.write(f"## Mismo pitch, nivel del mar vs Harp Helu (por tipo)\n\nEfecto promedio de la liga: "
+            f"{df['rv100_altitud'].mean():+.3f} carreras del bateador por 100 pitches. `rv100_*` positivo = el pitch "
+            "empeora en CDMX; `rv100_vs_liga` y `delta_rel_puntos` dicen si pierde mas (rv100 > 0, puntos < 0) o "
+            "menos que el pitch promedio.\n\n" + tabla_tipo[COLS_DELTA].round(2).to_markdown() + "\n\n")
     f.write("## Arsenales proyectados en Harp Helu\n\n" + ars.round(2).head(15).to_markdown() + "\n\n")
-    f.write("## Perfil ideal\n\n" + ideal.round(1).to_markdown(index=False) + "\n\n")
+    f.write("## Perfil ideal\n\nVer outputs/perfil_ideal.md (07_perfil_ideal.py).\n\n")
     f.write("## Estabilidad año a año\n\n" + est.round(3).to_markdown(index=False) + "\n")
 print("\nlisto. outputs/resumen.md tiene las tablas principales")

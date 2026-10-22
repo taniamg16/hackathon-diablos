@@ -26,7 +26,8 @@ TARGETS = {
     "whiff": ("whiff", df["swing"].eq(1).values, "clf"),
     "called_strike": ("called_strike", df["swing"].eq(0).values, "clf"),
     "chase": ("chase", df["in_zone"].eq(0).values, "clf"),
-    "groundball": ("groundball", df["bip"].eq(1).values, "clf"),
+    # solo bolas en juego con tipo de batazo conocido y sin toques (6.5k bip no traen hit_type)
+    "groundball": ("groundball", (df["bip"].eq(1) & df["hit_type"].notna() & df["hit_type"].ne("Bunt")).values, "clf"),
     "hard_hit": ("hard_hit", (df["bip"].eq(1) & df["ExitSpeed"].notna()).values, "clf"),
     "pa_out": ("pa_out", df["pa_out"].notna().values, "clf"),
 }
@@ -92,10 +93,14 @@ for capa, feats in CAPAS.items():
         print(f"[{time.time()-t0:5.0f}s] {capa:9s} {tgt:14s} pitcher holdout  " +
               " ".join(f"{k}={v:.4f}" for k, v in r.items() if isinstance(v, float)))
 
-oof_df = df[["PitchUID", "year", "pitcher_anon_id", "alt", "AutoPitchType", "conteo", "rv"]].copy()
+oof_df = df[["PitchUID", "year", "pitcher_anon_id", "alt", "AutoPitchType", "conteo", "rv", "rv_real"]].copy()
 for k, s in oof_cols.items():
     oof_df[k] = s
 oof_df.to_parquet(OUT / "oof_predicciones.parquet", index=False)
+
+# predicciones de xRV en los holdouts de temporada y parque, para evaluarlas con el
+# protocolo comun del equipo (src/eval_utils.py) en 06_evaluacion.py
+pred_holdout = []
 
 # ---- 2. Holdout por temporada: 2024-25 entrena, 2026 prueba -----------------
 for capa, feats in CAPAS.items():
@@ -106,7 +111,11 @@ for capa, feats in CAPAS.items():
         d_te = d[d["year"] == 2026]
         m = entrenar(d_tr, d_va, feats, col, tipo)
         nulo = nulo_por_conteo(pd.concat([d_tr, d_va]), d_te) if tipo == "reg" else None
-        r = metricas(d_te[col].values, m.predict(d_te[feats]), tipo, nulo)
+        pred = m.predict(d_te[feats])
+        if tgt == "xrv":
+            pred_holdout.append(pd.DataFrame({"PitchUID": d_te["PitchUID"].values, "capa": capa,
+                                              "esquema": "season", "xrv": pred, "nulo": nulo}))
+        r = metricas(d_te[col].values, pred, tipo, nulo)
         r.update(capa=capa, target=tgt, esquema="season_holdout_2026", n=len(d_te), arboles=m.best_iteration)
         resultados.append(r)
         print(f"[{time.time()-t0:5.0f}s] {capa:9s} {tgt:14s} season 2026      " +
@@ -126,6 +135,9 @@ for capa in ["stuff", "pitching"]:
             m = entrenar(d_tr, d_va, feats, col, tipo)
             pred = m.predict(d_te[feats])
             nulo = nulo_por_conteo(pd.concat([d_tr, d_va]), d_te) if tipo == "reg" else None
+            if tgt == "xrv":
+                pred_holdout.append(pd.DataFrame({"PitchUID": d_te["PitchUID"].values, "capa": capa,
+                                                  "esquema": nombre, "xrv": pred, "nulo": nulo}))
             r = metricas(d_te[col].values, pred, tipo, nulo)
             if tipo == "clf":
                 r["sesgo_pp"] = 100 * (d_te[col].mean() - pred.mean())
@@ -134,6 +146,7 @@ for capa in ["stuff", "pitching"]:
             print(f"[{time.time()-t0:5.0f}s] {capa:9s} {tgt:14s} {nombre:20s} " +
                   " ".join(f"{k}={v:.4f}" for k, v in r.items() if isinstance(v, float)))
 
+pd.concat(pred_holdout, ignore_index=True).to_parquet(OUT / "pred_holdouts.parquet", index=False)
 res = pd.DataFrame(resultados)
 res = res[["capa", "target", "esquema", "n", "arboles"] + [c for c in res.columns if c not in ("capa", "target", "esquema", "n", "arboles")]]
 res.to_csv(OUT / "metricas_validacion.csv", index=False)
@@ -184,11 +197,18 @@ for capa, feats in CAPAS.items():
         m = entrenar(d, None, feats, col, tipo, rounds=int(arboles[(capa, tgt)] * 1.1))
         m.save_model(str(MODELS / f"{capa}_{tgt}.txt"))
         if tgt == "xrv":
-            # media y sd de xRV por temporada: con esto 100 es el promedio de la liga ese año
+            # media y sd de xRV por temporada y por parque: 100 = promedio de la liga en ese parque
+            # y esa temporada, como pide el reto ("ajustado por temporada y estadio"). Asi Stuff+
+            # compara pitchers sin premiar ni castigar donde lanzaron; el efecto de la altitud se
+            # reporta aparte, en carreras por 100 pitches (04_scores.py).
             p = pd.Series(m.predict(d[feats]), index=d.index)
-            escala[capa] = {str(y): {"mu": float(p[d.year == y].mean()), "sigma": float(p[d.year == y].std())}
-                            for y in sorted(d.year.unique())}
-            escala[capa]["todas"] = {"mu": float(p.mean()), "sigma": float(p.std())}
+            ms = lambda s: {"mu": float(s.mean()), "sigma": float(s.std())}
+            escala[capa] = {str(y): ms(p[d.year == y]) for y in sorted(d.year.unique())}
+            escala[capa]["todas"] = ms(p)
+            for a in sorted(d.alt.unique()):
+                escala[capa][f"todas|{a}"] = ms(p[d.alt == a])
+                for y in sorted(d.year.unique()):
+                    escala[capa][f"{y}|{a}"] = ms(p[(d.year == y) & (d.alt == a)])
 with open(MODELS / "escala.json", "w") as f:
     json.dump({"escala": escala, "features": CAPAS, "categoricas": CATEGORICAS}, f, indent=2)
 

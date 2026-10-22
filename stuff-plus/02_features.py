@@ -6,7 +6,7 @@ import lightgbm as lgb
 from sklearn.model_selection import cross_val_predict
 
 from config import OUT, MODELS, LW, OUTS, ALT_CODE, PITCH_CODE, SEED
-from utils import cargar_datos, quitar_outliers, espejo_zurdos, zona_statcast, arsenal_por_pitcher, features_stuff
+from utils import cargar_datos, quitar_outliers, espejo_zurdos, zona_statcast, recta_por_parque, features_stuff
 
 df = cargar_datos()
 df = quitar_outliers(df)
@@ -65,12 +65,16 @@ b_desp = np.where(bola, df["Balls"] + 1, df["Balls"])
 s_desp = np.where(strike | (foul & (df["Strikes"] < 2)), df["Strikes"] + 1, df["Strikes"])
 re_desp = pd.Series(b_desp.astype(str)).str.cat(pd.Series(s_desp.astype(str)), sep="-").map(re).values
 df["rv"] = np.where(df["terminal"], df["valor_terminal"], re_desp) - df["conteo"].map(re)
+# mismo calculo con el resultado real de la bola en juego (sin el modelo de contacto):
+# sirve para evaluar contra lo que de verdad paso, no solo contra el target suavizado
+df["rv_real"] = np.where(df["terminal"], df["play_result"].map(LW), re_desp) - df["conteo"].map(re)
 df = df[df["rv"].notna()]   # un puñado de conteos imposibles (bola con 3 bolas sin walk, etc.)
 print(f"\nrv: media {df.rv.mean():.4f}, sd {df.rv.std():.4f}")
 
 # ---- 4. Arsenal: cada pitch relativo a la recta primaria del pitcher --------
-_, fb = arsenal_por_pitcher(df)
-df = df.join(fb, on=["pitcher_anon_id", "year"])
+fb = recta_por_parque(df)
+df = pd.concat([df, fb], axis=1)
+print(f"recta de referencia medida en el mismo parque: {100 * df['fb_ref_parque'].mean():.1f}% de los pitches")
 uso = df.groupby(["pitcher_anon_id", "year", "AutoPitchType"])["PitchUID"].transform("size")
 df["usage"] = uso / df.groupby(["pitcher_anon_id", "year"])["PitchUID"].transform("size")
 # pitchers sin ninguna recta (rarisimo) se van, no hay contra que comparar
@@ -80,10 +84,13 @@ df = features_stuff(df)
 # ---- 5. Ubicacion y targets -------------------------------------------------
 df["in_zone"] = df["in_strike_zone"].astype(int)
 df["zona"] = zona_statcast(df["loc_side_b"], df["PlateLocHeight"])
-df["swing"] = df["is_swing"].astype(int)
+# swing desde PitchCall: is_swing del dataset marca ~1,100 bolas/strikes cantados y pelotazos
+# como swing (viene de la deteccion de contacto; ver reports/dia2_targets.md, seccion 1)
+pc = df["PitchCall"].astype(str)
+df["swing"] = pc.isin(["StrikeSwinging", "FoulBall", "FoulBallFieldable", "FoulBallNotFieldable", "InPlay"]).astype(int)
 df["whiff"] = df["is_whiff"].astype(int)                       # condicionar a swing
 df["called_strike"] = df["is_called_strike"].astype(int)       # condicionar a no swing
-df["chase"] = df["swung_outside_strike_zone"].fillna(0).astype(int)   # condicionar a fuera de zona
+df["chase"] = (df["swing"].eq(1) & df["in_zone"].eq(0)).astype(int)   # condicionar a fuera de zona
 df["bip"] = df["PitchCall"].eq("InPlay").astype(int)
 df["groundball"] = df["hit_type"].eq("GroundBall").astype(int)         # condicionar a bip
 df["hard_hit"] = (df["ExitSpeed"] >= 95).astype(int)                   # condicionar a bip con EV
@@ -97,7 +104,7 @@ cols = ["PitchUID", "year", "game_anon_id", "pitcher_anon_id", "batter_anon_id",
         "velo_diff_fb", "ivb_diff_fb", "hb_diff_fb", "rel_dist_fb", "usage", "throws_L",
         "PlateLocHeight", "PlateLocSide", "loc_side_b", "in_zone", "zona", "batter_L", "same_side",
         "prev_code", "velo_diff_prev", "PitchCall", "play_result", "hit_type", "ExitSpeed", "Angle",
-        "rv", "valor_terminal", "swing", "whiff", "called_strike", "chase", "bip", "groundball",
+        "rv", "rv_real", "valor_terminal", "swing", "whiff", "called_strike", "chase", "bip", "groundball",
         "hard_hit", "weak_hit", "pa_out", "home_run"]
 df[cols].to_parquet(OUT / "pitches_features.parquet", index=False)
 print(f"\nguardado {len(df):,} pitches x {len(cols)} columnas en outputs/pitches_features.parquet")

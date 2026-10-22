@@ -4,3 +4,7 @@
 *.rds
 outputs/log_*.txt
 __pycache__/
+# filas por pitch: nunca se suben, aunque esten comprimidas (regla 6 del README)
+outputs/stuff_plus_por_pitch.csv.gz
+outputs/*_por_pitch*
+models/

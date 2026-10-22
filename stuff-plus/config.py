@@ -12,16 +12,21 @@ for p in (OUT, FIGS, MODELS):
 
 SEED = 42
 
-# Pesos lineales en carreras sobre el promedio (The Book, Tango et al. 2007).
-# Simplificamos: cualquier out vale lo mismo y el error cuenta como sencillo.
+# Pesos lineales en carreras sobre el promedio, estimados con datos de la LMB (Dia 2,
+# src/build_targets.py, reports/dia2/linear_weights.csv): OLS sin intercepto de las carreras
+# por media entrada sobre los eventos (31,693 medias entradas, R2 = 0.765), re-centrados para
+# que el PA promedio valga 0. Como en esa regresion, el error cuenta como out (no es culpa del
+# pitcher). Antes usabamos los de MLB (The Book): Out -0.299, BB 0.323, 1B 0.475, HR 1.397.
 LW = {
-    "Out": -0.299, "Strikeout": -0.299, "FieldersChoice": -0.299, "Sacrifice": -0.299,
-    "Walk": 0.323, "HitByPitch": 0.352,
-    "Single": 0.475, "Error": 0.475, "Double": 0.776, "Triple": 1.070, "HomeRun": 1.397,
+    "Out": -0.259, "Strikeout": -0.259, "FieldersChoice": -0.259, "Sacrifice": -0.259,
+    "Error": -0.259, "Walk": 0.241, "HitByPitch": 0.290,
+    "Single": 0.385, "Double": 0.672, "Triple": 0.958, "HomeRun": 1.266,
 }
 OUTS = {"Out", "Strikeout", "FieldersChoice", "Sacrifice"}
 
-# El dataset no trae estadio, solo el bucket de altitud. Extreme = CDMX/Puebla (>2000 m).
+# El dataset no trae estadio, solo el bucket de altitud. Segun el conteo de juegos del Dia 1
+# (reports/dia1_limpieza.md, seccion 4b), Extreme agrupa ~5 estadios de gran altitud, no solo
+# el Harp Helu; lo usamos como el entorno de Harp Helu sabiendo que es una aproximacion.
 ALT_CODE = {"No Altitude": 0, "Medium Altitude": 1, "Extreme Altitude": 2}
 ALT_NOMBRE = {0: "Nivel del mar", 1: "Altitud media", 2: "Harp Helú (altitud extrema)"}
 ALT_METROS = {0: 150, 1: 1700, 2: 2240}   # altitud aproximada representativa de cada bucket

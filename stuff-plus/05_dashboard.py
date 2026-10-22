@@ -6,9 +6,11 @@ import pandas as pd
 import lightgbm as lgb
 import plotly.graph_objects as go
 import streamlit as st
+import streamlit.components.v1 as components
 
 from config import OUT, MODELS, STUFF_FEATS, PITCH_TYPES, PITCH_ABREV, ALT_NOMBRE
 from utils import escala_stuff, cargar_factores, factor_mov
+from tarjeta import html_tarjeta, lectura_scout, NOMBRE_PITCH
 
 st.set_page_config(page_title="Stuff+ LMB | Diablos Rojos", layout="wide")
 
@@ -16,8 +18,9 @@ st.set_page_config(page_title="Stuff+ LMB | Diablos Rojos", layout="wide")
 @st.cache_resource
 def cargar():
     m = {t: lgb.Booster(model_file=str(MODELS / f"stuff_{t}.txt")) for t in ["xrv", "whiff", "groundball", "hard_hit"]}
-    esc = json.load(open(MODELS / "escala.json"))["escala"]["stuff"]["todas"]
     ref = json.load(open(MODELS / "referencia_tipos.json"))
+    # escala por parque: 100 = pitch promedio de la liga proyectado a ese parque (ver 04_scores.py)
+    esc = {int(a): e["todas"] for a, e in ref["escala_proyectada"].items()}
     return m, esc, ref, cargar_factores()
 
 
@@ -46,7 +49,8 @@ def armar_fila(p, alt):
     fila["velo_diff_fb"] = p["velo"] - p["fb_velo"]
     fila["ivb_diff_fb"] = p["ivb"] - p["fb_ivb"]
     fila["hb_diff_fb"] = hb - fb_hb
-    fila["rel_dist_fb"] = 0.0 if p["es_fb"] else 0.25   # distancia tipica de release a la recta
+    # distancia de release a la recta: la capturada si viene, si no 0 (recta) o 0.25 ft (tipica)
+    fila["rel_dist_fb"] = p.get("rel_dist", 0.0 if p["es_fb"] else 0.25)
     return pd.DataFrame([fila])[STUFF_FEATS]
 
 
@@ -62,7 +66,9 @@ def mover(p, alt_de, alt_a):
 
 def evaluar(p, alt):
     X = armar_fila(p, alt)
-    return {"stuff_plus": float(escala_stuff(modelos["xrv"].predict(X), esc["mu"], esc["sigma"])[0]),
+    xrv = float(modelos["xrv"].predict(X)[0])
+    e = esc[alt]
+    return {"stuff_plus": float(escala_stuff(xrv, e["mu"], e["sigma"])), "xrv": xrv,
             "whiff": float(modelos["whiff"].predict(X)[0]), "gb": float(modelos["groundball"].predict(X)[0]),
             "hard": float(modelos["hard_hit"].predict(X)[0])}
 
@@ -108,9 +114,10 @@ pitch = dict(tipo=tipo, mano=mano, velo=velo, ivb=ivb, hb=hb_t, spin=spin, axis=
 
 # ---- cuerpo -----------------------------------------------------------------
 st.title("Simulador Stuff+ para Harp Helu")
-st.caption("Modelo entrenado con tres temporadas de la LMB. 100 = pitch promedio de la liga, 10 puntos por desviacion estandar.")
+st.caption("Modelo entrenado con tres temporadas de la LMB. 100 = pitch promedio de la liga en ese parque, "
+           "10 puntos por desviacion estandar. El costo de la altitud se muestra aparte, en carreras por 100 pitches.")
 
-tab1, tab2, tab3 = st.tabs(["Este pitch", "Perfilar un pitcher", "Mapa de la liga"])
+tab1, tab2, tab3 = st.tabs(["Simulador de pitch", "Tarjeta del pitcher", "Mapa de la liga"])
 
 with tab1:
     en_mar, en_hh = mover(pitch, medido, 0), mover(pitch, medido, 2)
@@ -119,7 +126,7 @@ with tab1:
     for col, r, p, alt, nombre in [(c1, r_mar, en_mar, 0, "Nivel del mar"), (c2, r_hh, en_hh, 2, "Harp Helu")]:
         with col:
             st.subheader(nombre)
-            st.metric("Stuff+", f"{r['stuff_plus']:.0f}", help="100 = pitch promedio de la liga, 10 puntos por desviacion estandar")
+            st.metric("Stuff+", f"{r['stuff_plus']:.0f}", help="100 = pitch promedio de la liga en este parque, 10 puntos por desviacion estandar")
             st.caption(f"Percentil {percentil(tipo, alt, r['stuff_plus']):.0f} entre {PITCH_ABREV[tipo]} en {nombre.lower()}")
             st.write(f"Movimiento esperado: IVB {p['ivb']:.1f} in, HB {p['hb']:.1f} in")
             st.write(f"P(whiff | swing): {r['whiff']:.1%}")
@@ -127,8 +134,13 @@ with tab1:
             st.write(f"P(contacto duro 95+ | contacto): {r['hard']:.1%}")
     with c3:
         d = r_hh["stuff_plus"] - r_mar["stuff_plus"]
+        costo = 100 * (r_hh["xrv"] - r_mar["xrv"])
         st.subheader("Lectura")
-        st.metric("Cambio al subir a CDMX", f"{d:+.1f} pts Stuff+")
+        st.metric("Costo de subir a CDMX", f"{costo:+.2f} carreras / 100 pitches",
+                  help="Carreras extra que permite este pitch en Harp Helu contra nivel del mar. Positivo = empeora.",
+                  delta_color="off")
+        st.metric("Frente al pitch promedio", f"{d:+.1f} pts Stuff+",
+                  help="Negativo: pierde mas que el pitch promedio de la liga al subir a CDMX. Positivo: aguanta mejor.")
         st.write(f"El pitch pierde {100 * (1 - en_hh['ivb'] / en_mar['ivb']) if en_mar['ivb'] else 0:.0f}% de IVB y "
                  f"{100 * (1 - en_hh['hb'] / en_mar['hb']) if en_mar['hb'] else 0:.0f}% de HB por la menor densidad del aire.")
         st.write(f"Contacto duro: {r_mar['hard']:.1%} -> {r_hh['hard']:.1%}. Whiff por swing: {r_mar['whiff']:.1%} -> {r_hh['whiff']:.1%}.")
@@ -150,7 +162,8 @@ with tab1:
                 q["fb_ivb"], q["fb_hb"] = q["ivb"], q["hb"]
             filas.append(armar_fila(q, alt))
         X = pd.concat(filas, ignore_index=True)
-        Z = escala_stuff(modelos["xrv"].predict(X), esc["mu"], esc["sigma"]).reshape(I.shape)
+        e = esc[alt]
+        Z = escala_stuff(modelos["xrv"].predict(X), e["mu"], e["sigma"]).reshape(I.shape)
         fig = go.Figure(go.Heatmap(x=hbs, y=ivbs, z=Z, colorscale="RdYlBu", zmin=70, zmax=130, colorbar_title="Stuff+"))
         hb_arm = p["hb"] if mano == "Right" else -p["hb"]
         fig.add_trace(go.Scatter(x=[hb_arm], y=[p["ivb"]], mode="markers", marker=dict(size=14, color="black", symbol="x"), name="este pitch"))
@@ -160,48 +173,122 @@ with tab1:
 
 with tab2:
     pt, pit = tablas()
-    st.write("Arsenal de un pitcher de la liga, con su Stuff+ proyectado en Harp Helu y a nivel del mar. "
-             "Para un prospecto externo, sube un csv con sus promedios por tipo de pitch.")
-    opciones = pit.sort_values("stuff_plus_hh", ascending=False)
-    sel = st.selectbox("Pitcher-temporada", opciones.index,
-                       format_func=lambda i: f"{opciones.loc[i, 'pitcher_anon_id']} {opciones.loc[i, 'year']} | {opciones.loc[i, 'arsenal']} | Stuff+ HH {opciones.loc[i, 'stuff_plus_hh']:.0f}")
-    fila = opciones.loc[sel]
-    k1, k2, k3, k4 = st.columns(4)
-    k1.metric("Stuff+ observado", f"{fila.stuff_plus:.0f}")
-    k2.metric("Stuff+ en Harp Helu", f"{fila.stuff_plus_hh:.0f}", f"{fila.delta_hh_vs_mar:+.1f} vs nivel del mar")
-    k3.metric("Location+", f"{fila.location_plus:.1f}", f"percentil {fila.pct_location_plus:.0f}", delta_color="off")
-    k4.metric("Pitching+", f"{fila.pitching_plus:.1f}", f"percentil {fila.pct_pitching_plus:.0f}", delta_color="off")
-    arsenal = pt[(pt.pitcher_anon_id == fila.pitcher_anon_id) & (pt.year == fila.year)].sort_values("pitches", ascending=False)
-    st.dataframe(arsenal[["AutoPitchType", "pitches", "velo", "ivb", "hb", "spin", "stuff_plus_mar", "stuff_plus_hh", "delta_hh_vs_mar", "whiff_hh", "groundball_hh", "hard_hit_hh"]]
-                 .round(2).set_index("AutoPitchType"))
-    fig = go.Figure()
-    fig.add_bar(x=arsenal.AutoPitchType, y=arsenal.stuff_plus_mar, name="Nivel del mar", marker_color="#2b5d8a")
-    fig.add_bar(x=arsenal.AutoPitchType, y=arsenal.stuff_plus_hh, name="Harp Helu", marker_color="#c2553d")
-    fig.add_hline(y=100, line_dash="dash", line_color="gray", annotation_text="promedio liga")
-    fig.update_layout(barmode="group", yaxis_title="Stuff+", yaxis_range=[70, 140], height=350, margin=dict(l=10, r=10, t=20, b=10))
-    st.plotly_chart(fig)
+    costo_liga = float((pit.rv100_altitud * pit.pitches).sum() / pit.pitches.sum())
+    modo = st.radio("¿De quién es la tarjeta?", ["Pitcher de la liga", "Prospecto o agente libre"], horizontal=True)
+    mano_txt = {"Right": "Derecho", "Left": "Zurdo"}
 
-    st.markdown("**Prospecto externo**: csv con columnas `AutoPitchType, PitcherThrows, RelSpeed, InducedVertBreak, HorzBreak, SpinRate, SpinAxis, RelHeight, RelSide, Extension, usage` y opcionalmente `alt` (0 mar, 1 media, 2 extrema; default 0).")
-    archivo = st.file_uploader("Subir csv", type="csv")
-    if archivo is not None:
-        ext_df = pd.read_csv(archivo)
-        if "alt" not in ext_df:
-            ext_df["alt"] = 0
-        rectas = ext_df[ext_df.AutoPitchType.isin(["Four-Seam", "Sinker", "Cutter"])]
-        fb = rectas.sort_values("usage", ascending=False).iloc[0] if len(rectas) else ext_df.iloc[0]
-        filas = []
-        for _, r in ext_df.iterrows():
-            p = dict(tipo=r.AutoPitchType, mano=r.PitcherThrows, velo=r.RelSpeed, ivb=r.InducedVertBreak, hb=r.HorzBreak,
-                     spin=r.SpinRate, axis=r.SpinAxis, rel_height=r.RelHeight, rel_side=r.RelSide, ext=r.Extension,
-                     usage=r.usage, fb_tipo=fb.AutoPitchType, fb_velo=fb.RelSpeed, fb_ivb=fb.InducedVertBreak,
-                     fb_hb=fb.HorzBreak, es_fb=r.AutoPitchType in ("Four-Seam", "Sinker", "Cutter"))
-            a, b = evaluar(mover(p, int(r.alt), 0), 0), evaluar(mover(p, int(r.alt), 2), 2)
-            filas.append({"pitch": r.AutoPitchType, "Stuff+ mar": a["stuff_plus"], "Stuff+ Harp Helu": b["stuff_plus"],
-                          "delta": b["stuff_plus"] - a["stuff_plus"], "whiff HH": b["whiff"], "rolling HH": b["gb"], "duro HH": b["hard"]})
-        res = pd.DataFrame(filas)
-        st.dataframe(res.round(2).set_index("pitch"))
-        w = ext_df.usage / ext_df.usage.sum()
-        st.metric("Stuff+ del arsenal en Harp Helu (ponderado por uso)", f"{(res['Stuff+ Harp Helu'] * w.values).sum():.0f}")
+    if modo == "Pitcher de la liga":
+        min_n = st.number_input("Mínimo de pitches en la temporada (con pocos pitches el Stuff+ es poco confiable)",
+                                min_value=100, max_value=3000, value=300, step=50)
+        opciones = (pit[pit.pitches >= min_n].sort_values("stuff_plus_hh", ascending=False).reset_index(drop=True))
+        sel = st.selectbox("Pitcher-temporada (ordenados por Stuff+ en Harp Helú)", opciones.index,
+                           format_func=lambda i: f"{opciones.loc[i, 'pitcher_anon_id']} {opciones.loc[i, 'year']} | "
+                                                 f"{opciones.loc[i, 'arsenal']} | Stuff+ CDMX {opciones.loc[i, 'stuff_plus_hh']:.0f} | "
+                                                 f"{int(opciones.loc[i, 'pitches']):,} pitches")
+        fila = opciones.loc[sel]
+        ars = pt[(pt.pitcher_anon_id == fila.pitcher_anon_id) & (pt.year == fila.year)].sort_values("pitches", ascending=False)
+        pitches = [dict(abrev=PITCH_ABREV[r.AutoPitchType], velo=r.velo, ivb=r.ivb, hb=r.hb, uso=r.usage,
+                        stuff_hh=r.stuff_plus_hh, stuff_mar=r.stuff_plus_mar, whiff=r.whiff_hh, gb=r.groundball_hh,
+                        hard=r.hard_hit_hh, ivb_mar=r.ivb_mar, hb_mar=r.hb_mar, ivb_hh=r.ivb_hh, hb_hh=r.hb_hh)
+                   for r in ars.itertuples()]
+        num = str(fila.pitcher_anon_id).split("_")[-1]
+        datos = dict(
+            nombre=f"Pitcher {num}", archivo=f"pitcher_{num}_{fila.year}",
+            linea=f"{mano_txt.get(fila.mano, fila.mano)} · " + " · ".join(NOMBRE_PITCH[p['abrev']] for p in pitches),
+            temporada=f"Temporada {fila.year}",
+            detalle=f"{mano_txt.get(fila.mano, fila.mano)} · {int(fila.pitches):,} pitches · {fila.year} · "
+                    f"{100 * fila.pct_extrema:.0f}% en altitud extrema",
+            stuff_hh=fila.stuff_plus_hh, stuff_mar=fila.stuff_plus_mar, costo=fila.rv100_altitud,
+            percentil=fila.pct_stuff_plus_hh, pitches=pitches)
+    else:
+        c1, c2, c3 = st.columns(3)
+        nombre = c1.text_input("Nombre", "Prospecto")
+        mano_p = c2.radio("Mano", ["Right", "Left"], format_func=mano_txt.get, horizontal=True, key="mano_p")
+        alt_p = c3.selectbox("¿Dónde se midió con Trackman?", [0, 1, 2], format_func=ALT_NOMBRE.get, key="alt_p")
+        st.caption("Promedios por tipo de pitch tal como los reporta Trackman (HB y lado de release con su signo). "
+                   "Uso en %. Agrega o quita filas según su arsenal.")
+        s = 1 if mano_p == "Right" else -1
+        ejemplo = []
+        for tipo, uso in [("Four-Seam", 50), ("Slider", 30), ("Changeup", 20)]:
+            m = med[tipo]
+            ejemplo.append({"AutoPitchType": tipo, "RelSpeed": round(m["RelSpeed"], 1),
+                            "InducedVertBreak": round(m["InducedVertBreak"], 1), "HorzBreak": round(s * m["hb_arm"], 1),
+                            "SpinRate": int(m["SpinRate"]),
+                            "SpinAxis": int(m["axis_m"] if s == 1 else (360 - m["axis_m"]) % 360),
+                            "RelHeight": round(m["RelHeight"], 2), "RelSide": round(s * m["rel_side_arm"], 2),
+                            "Extension": round(m["Extension"], 2), "uso": uso})
+        archivo = st.file_uploader("O sube un csv con esas mismas columnas", type="csv")
+        base = pd.read_csv(archivo) if archivo is not None else pd.DataFrame(ejemplo)
+        tabla = st.data_editor(
+            base, num_rows="dynamic", hide_index=True, key=f"arsenal_{mano_p}_{archivo is not None}",
+            column_config={"AutoPitchType": st.column_config.SelectboxColumn("Tipo", options=PITCH_TYPES, required=True),
+                           "RelSpeed": st.column_config.NumberColumn("Velo (mph)", min_value=60.0, max_value=105.0),
+                           "InducedVertBreak": st.column_config.NumberColumn("IVB (in)", min_value=-30.0, max_value=30.0),
+                           "HorzBreak": st.column_config.NumberColumn("HB (in)", min_value=-30.0, max_value=30.0),
+                           "SpinRate": st.column_config.NumberColumn("Spin (rpm)", min_value=500, max_value=3700),
+                           "SpinAxis": st.column_config.NumberColumn("Eje (°)", min_value=0, max_value=360),
+                           "RelHeight": st.column_config.NumberColumn("Alt. release (ft)", min_value=3.0, max_value=8.0),
+                           "RelSide": st.column_config.NumberColumn("Lado release (ft)", min_value=-5.0, max_value=5.0),
+                           "Extension": st.column_config.NumberColumn("Extensión (ft)", min_value=3.0, max_value=8.5),
+                           "uso": st.column_config.NumberColumn("Uso (%)", min_value=1, max_value=100)})
+        tabla = tabla.dropna()
+        tabla = tabla[tabla.AutoPitchType.isin(PITCH_TYPES)]
+        if tabla.empty:
+            st.warning("Captura al menos un pitch completo para generar la tarjeta.")
+            datos = None
+        else:
+            tabla = tabla.assign(uso=tabla.uso / tabla.uso.sum()).sort_values("uso", ascending=False).reset_index(drop=True)
+            rectas = tabla[tabla.AutoPitchType.isin(["Four-Seam", "Sinker", "Cutter"])]
+            k_fb = rectas.index[0] if len(rectas) else tabla.index[0]   # recta primaria = la mas usada
+            fb = tabla.loc[k_fb]
+            brazo = lambda hb: hb if mano_p == "Right" else -hb
+            pitches, xrv_mar, xrv_hh = [], [], []
+            for k, r in tabla.iterrows():
+                p = dict(tipo=r.AutoPitchType, mano=mano_p, velo=r.RelSpeed, ivb=r.InducedVertBreak, hb=r.HorzBreak,
+                         spin=r.SpinRate, axis=r.SpinAxis, rel_height=r.RelHeight, rel_side=r.RelSide, ext=r.Extension,
+                         usage=r.uso, fb_tipo=fb.AutoPitchType, fb_velo=fb.RelSpeed, fb_ivb=fb.InducedVertBreak,
+                         fb_hb=fb.HorzBreak, es_fb=(k == k_fb),
+                         rel_dist=float(np.hypot(r.RelHeight - fb.RelHeight, r.RelSide - fb.RelSide)))
+                en_mar, en_hh = mover(p, alt_p, 0), mover(p, alt_p, 2)
+                a, b = evaluar(en_mar, 0), evaluar(en_hh, 2)
+                xrv_mar.append(a["xrv"]); xrv_hh.append(b["xrv"])
+                pitches.append(dict(abrev=PITCH_ABREV[r.AutoPitchType], velo=r.RelSpeed, ivb=r.InducedVertBreak,
+                                    hb=brazo(r.HorzBreak), uso=r.uso, stuff_hh=b["stuff_plus"], stuff_mar=a["stuff_plus"],
+                                    whiff=b["whiff"], gb=b["gb"], hard=b["hard"], ivb_mar=en_mar["ivb"], hb_mar=brazo(en_mar["hb"]),
+                                    ivb_hh=en_hh["ivb"], hb_hh=brazo(en_hh["hb"])))
+            w = tabla.uso.values
+            sp_hh = float(np.dot(w, [p["stuff_hh"] for p in pitches]))
+            datos = dict(
+                nombre=nombre or "Prospecto", archivo=nombre or "prospecto",
+                linea=f"{mano_txt[mano_p]} · " + " · ".join(NOMBRE_PITCH[p['abrev']] for p in pitches),
+                temporada="Prospecto · proyección",
+                detalle=f"{mano_txt[mano_p]} · medido en {ALT_NOMBRE[alt_p].lower()} · proyectado a Harp Helú",
+                stuff_hh=sp_hh, stuff_mar=float(np.dot(w, [p["stuff_mar"] for p in pitches])),
+                costo=100 * float(np.dot(w, np.array(xrv_hh) - np.array(xrv_mar))),
+                percentil=100 * float((pit.stuff_plus_hh < sp_hh).mean()), pitches=pitches)
+
+    if datos is not None:
+        datos["scout"] = lectura_scout(datos["pitches"], datos["costo"], costo_liga)
+        izq, der = st.columns([1.15, 1])
+        with izq:
+            # st.iframe en Streamlit nuevo; components.html en versiones anteriores
+            if hasattr(st, "iframe"):
+                st.iframe(html_tarjeta(datos), height=770)
+            else:
+                components.html(html_tarjeta(datos), height=770)
+        with der:
+            st.subheader("Cómo leer la tarjeta")
+            st.markdown(
+                "- **Número grande**: Stuff+ del arsenal proyectado a Harp Helú. 100 = pitch promedio de la liga en ese parque.\n"
+                "- **Color del marco**: nivel según su percentil entre los pitchers de la liga (dorado = top 3%, plata = top 15%, "
+                "rojo = promedio, gris = abajo del promedio).\n"
+                "- **Mapa**: cada pitch a nivel del mar (círculo vacío) y en Harp Helú (rojo). La flecha es el quiebre que se pierde "
+                "por la menor densidad del aire.\n"
+                f"- **Costo en CDMX**: carreras extra por cada 100 pitches al lanzar en Harp Helú. El pitcher promedio pierde "
+                f"{costo_liga:+.1f}.\n"
+                "- **Reverso** (botón *Voltear*): arsenal, Stuff+ de cada pitch en los dos parques y la lectura de scout.")
+            st.caption("Las probabilidades del reverso son para Harp Helú: whiff por swing, rolling y contacto duro (95+ mph) por "
+                       "bola en juego.")
 
 with tab3:
     pt, _ = tablas()
