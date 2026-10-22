@@ -1,44 +1,100 @@
-# Aplica los modelos finales: Stuff+, Location+ y Pitching+ por pitch, agregados
-# por pitcher y arsenal, efecto altitud por tipo y forma, estabilidad año a año
-# y los mapas de movimiento (el perfil ideal esta en 07_perfil_ideal.py). Todo sale a outputs/.
+# Califica a los pitchers de la liga: Stuff+, Location+ y Pitching+ por pitch, agregados por
+# pitcher y arsenal, y efecto altitud por tipo y forma. Todo lo que describe a pitchers reales
+# sale de los modelos de fold de 03_modelos.py: cada pitcher se califica con el modelo que lo
+# dejo fuera, asi los rankings son fuera de muestra, igual que la validacion. El modelo final
+# (entrenado con todos) se usa solo para simular pitches nuevos: mapas de movimiento, SHAP, el
+# dashboard y 07_perfil_ideal.py. El perfil ideal esta en 07; la estabilidad, en 06_evaluacion.py.
 import json
 import numpy as np
 import pandas as pd
-import lightgbm as lgb
 import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 
 from config import OUT, FIGS, MODELS, STUFF_FEATS, LOC_FEATS, PITCHING_FEATS, PITCH_TYPES, PITCH_ABREV, FASTBALLS, ALT_NOMBRE
-from utils import escala_stuff, cargar_factores, mover_a_altitud
+from utils import escala_stuff, cargar_factores, mover_a_altitud, cargar_modelo
 
 df = pd.read_parquet(OUT / "pitches_features.parquet")
 factores = cargar_factores()
-meta = json.load(open(MODELS / "escala.json"))
-ESC = meta["escala"]
 CAPAS = {"stuff": STUFF_FEATS, "location": LOC_FEATS, "pitching": PITCHING_FEATS}
-boosters = {p.stem: lgb.Booster(model_file=str(p)) for p in MODELS.glob("*_*.txt") if p.stem != "contacto_xlw"}
+boosters = {p.stem: cargar_modelo(p) for p in MODELS.glob("*_*.txt") if p.stem != "contacto_xlw"}
+
+# modelos de fold y el fold en que quedo apartado cada pitcher, por capa y target
+FOLDS = MODELS / "folds"
+mapa_folds = pd.read_parquet(FOLDS / "pitcher_fold.parquet")
+N_FOLDS = int(mapa_folds["fold"].max()) + 1
+_cache_folds = {}
 
 
-def puntos(capa, xrv, year, alt):
-    # 100 = promedio de la liga en ese parque y esa temporada. `alt` puede ser una serie
-    # (el parque donde se lanzo) o un numero (el parque al que se proyecta el pitch).
-    alt = np.broadcast_to(np.asarray(alt), np.shape(year))
-    mu = np.array([ESC[capa][f"{y}|{a}"]["mu"] for y, a in zip(year, alt)])
-    sg = np.array([ESC[capa][f"{y}|{a}"]["sigma"] for y, a in zip(year, alt)])
+def modelo_fold(capa, tgt, k):
+    if (capa, tgt, k) not in _cache_folds:
+        _cache_folds[(capa, tgt, k)] = cargar_modelo(FOLDS / f"{capa}_{tgt}_f{k}.txt")
+    return _cache_folds[(capa, tgt, k)]
+
+
+def predecir_oof(capa, tgt, X):
+    # X tiene las mismas filas que df (en el mismo orden): el pitch real o su version proyectada
+    # a otro parque. Cada fila se predice con el modelo del fold que no vio a su pitcher.
+    # Un pitcher que no aparece en la poblacion de ese target (p. ej. sin ningun swing) no entro
+    # al entrenamiento de ningun fold, asi que cualquier fold es fuera de muestra para el: usamos el 0.
+    m = mapa_folds[(mapa_folds.capa == capa) & (mapa_folds.target == tgt)].set_index("pitcher_anon_id")["fold"]
+    fold = df["pitcher_anon_id"].map(m).fillna(0).astype(int).to_numpy()
+    feats = CAPAS[capa]
+    out = np.full(len(X), np.nan)
+    for k in range(N_FOLDS):
+        filas = fold == k
+        if filas.any():
+            out[filas] = modelo_fold(capa, tgt, k).predict(X.loc[filas, feats])
+    return out
+
+
+def escala_de(xrv, year, alt=None):
+    # media y SD de xRV por temporada (y por parque si se da `alt`) para convertir a puntos "+"
+    llave = year.astype(str) if alt is None else year.astype(str) + "|" + alt.astype(str)
+    s = pd.Series(np.asarray(xrv), index=llave.index).groupby(llave.values)
+    return {k: {"mu": float(v.mean()), "sigma": float(v.std())} for k, v in s}
+
+
+def puntos(xrv, year, alt, esc):
+    # 100 = promedio de la liga en ese parque y esa temporada
+    llave = year.astype(str) + "|" + alt.astype(str)
+    mu = llave.map({k: v["mu"] for k, v in esc.items()})
+    sg = llave.map({k: v["sigma"] for k, v in esc.items()})
     return escala_stuff(xrv, mu, sg)
 
 
-# ---- 1. Scores por pitch ----------------------------------------------------
+# ---- 1. Scores por pitch (fuera de muestra) ----------------------------------
+ESC_OOF = {}
 for capa, feats in CAPAS.items():
-    df[f"xrv_{capa}"] = boosters[f"{capa}_xrv"].predict(df[feats])
-df["stuff_plus"] = puntos("stuff", df["xrv_stuff"], df["year"], df["alt"])
-df["location_plus"] = puntos("location", df["xrv_location"], df["year"], df["alt"])
-df["pitching_plus"] = puntos("pitching", df["xrv_pitching"], df["year"], df["alt"])
+    df[f"xrv_{capa}"] = predecir_oof(capa, "xrv", df)
+    # la escala sale de las mismas predicciones fuera de muestra: 100 = promedio del parque y la temporada
+    ESC_OOF[capa] = escala_de(df[f"xrv_{capa}"], df["year"], df["alt"])
+    df[f"{capa}_plus"] = puntos(df[f"xrv_{capa}"], df["year"], df["alt"], ESC_OOF[capa])
+
+# control: deben ser exactamente las predicciones fuera de muestra que guardo 03_modelos.py
+oof_03 = pd.read_parquet(OUT / "oof_predicciones.parquet", columns=["PitchUID", "stuff_xrv", "location_xrv", "pitching_xrv"])
+chk = df[["PitchUID", "xrv_stuff", "xrv_location", "xrv_pitching"]].merge(oof_03, on="PitchUID", validate="1:1")
+dif = max(float((chk[f"xrv_{c}"] - chk[f"{c}_xrv"]).abs().max()) for c in CAPAS)
+assert len(chk) == len(df) and dif < 1e-9, f"las predicciones de fold no coinciden con 03 (dif max {dif})"
+print(f"control OK: los scores por pitch reproducen las predicciones fuera de muestra de 03 (dif max {dif:.1e})")
+
 for tgt in ["whiff", "groundball", "hard_hit"]:
-    df[f"p_{tgt}"] = boosters[f"stuff_{tgt}"].predict(df[STUFF_FEATS])
+    df[f"p_{tgt}"] = predecir_oof("stuff", tgt, df)
 for tgt in ["called_strike", "chase", "pa_out"]:
-    df[f"p_{tgt}"] = boosters[f"pitching_{tgt}"].predict(df[PITCHING_FEATS])
+    df[f"p_{tgt}"] = predecir_oof("pitching", tgt, df)
+
+# mismo control para los clasificadores, en las filas de su poblacion (swing, bola en juego, etc.)
+oof_clf = pd.read_parquet(OUT / "oof_predicciones.parquet",
+                          columns=["PitchUID", "stuff_whiff", "stuff_groundball", "stuff_hard_hit",
+                                   "pitching_called_strike", "pitching_chase", "pitching_pa_out"])
+chk = df[["PitchUID"] + [f"p_{t}" for t in ["whiff", "groundball", "hard_hit", "called_strike", "chase", "pa_out"]]].merge(
+    oof_clf, on="PitchUID", validate="1:1")
+for capa, tgt in [("stuff", "whiff"), ("stuff", "groundball"), ("stuff", "hard_hit"),
+                  ("pitching", "called_strike"), ("pitching", "chase"), ("pitching", "pa_out")]:
+    filas = chk[f"{capa}_{tgt}"].notna()
+    dif = float((chk.loc[filas, f"p_{tgt}"] - chk.loc[filas, f"{capa}_{tgt}"]).abs().max())
+    assert dif < 1e-9, f"{capa}_{tgt}: las predicciones de fold no coinciden con 03 (dif max {dif})"
+print("control OK: los clasificadores tambien reproducen las predicciones fuera de muestra de 03")
 
 # El mismo pitch simulado en Harp Helu y a nivel del mar. Tres variantes para
 # separar el efecto del entorno (misma forma) del efecto de la forma (menos break).
@@ -50,23 +106,33 @@ for tgt in ["called_strike", "chase", "pa_out"]:
 #     promedio de la liga al subir a CDMX. Esto es lo que decide que perfiles conviene buscar.
 #   Las proyecciones se escalan contra la liga completa proyectada a ese mismo parque: 100 en
 #   stuff_plus_hh = el pitch promedio de la liga si todos se lanzaran en Harp Helu. Asi el delta
-#   relativo promedia exactamente 0 y la escala proyectada se guarda para el perfil y el dashboard.
+#   relativo promedia exactamente 0.
+#   Hay dos escalas proyectadas: la de las predicciones fuera de muestra (para calificar a los
+#   pitchers de la liga, aqui) y la del modelo final (ESC_SIM, para simular pitches nuevos en los
+#   mapas, el dashboard y 07_perfil_ideal.py). Cada score se escala contra su propio modelo.
 mar = mover_a_altitud(df, 0, factores)
 hh = mover_a_altitud(df, 2, factores)
 mar_en_hh = mar.copy(); mar_en_hh["alt"] = 2
-ESC_PROY = {}
+
+
+def escala_proyectada(x):
+    e = escala_de(x, df["year"])
+    e["todas"] = {"mu": float(np.mean(x)), "sigma": float(np.std(x, ddof=1))}
+    return e
+
+
+ESC_SIM = {}
 for nombre, d, alt_ref in [("mar", mar, 0), ("hh", hh, 2), ("mar_en_hh", mar_en_hh, 2)]:
-    x = pd.Series(boosters["stuff_xrv"].predict(d[STUFF_FEATS]), index=df.index)
+    x = pd.Series(predecir_oof("stuff", "xrv", d), index=df.index)
     df[f"xrv_stuff_{nombre}"] = x
     if nombre != "mar_en_hh":
-        e = {str(y): {"mu": float(x[df.year == y].mean()), "sigma": float(x[df.year == y].std())} for y in sorted(df.year.unique())}
-        e["todas"] = {"mu": float(x.mean()), "sigma": float(x.std())}
-        ESC_PROY[str(alt_ref)] = e
+        e = escala_proyectada(x)
         mu = df["year"].astype(str).map({y: v["mu"] for y, v in e.items()})
         sg = df["year"].astype(str).map({y: v["sigma"] for y, v in e.items()})
         df[f"stuff_plus_{nombre}"] = escala_stuff(x, mu, sg)
+        ESC_SIM[str(alt_ref)] = escala_proyectada(boosters["stuff_xrv"].predict(d[STUFF_FEATS]))
     for tgt in ["whiff", "groundball", "hard_hit"]:
-        df[f"p_{tgt}_{nombre}"] = boosters[f"stuff_{tgt}"].predict(d[STUFF_FEATS])
+        df[f"p_{tgt}_{nombre}"] = predecir_oof("stuff", tgt, d)
 df["delta_hh_vs_mar"] = df["stuff_plus_hh"] - df["stuff_plus_mar"]
 df["rv100_altitud"] = 100 * (df["xrv_stuff_hh"] - df["xrv_stuff_mar"])
 # movimiento del mismo pitch en cada parque (para el mapa de la tarjeta del dashboard)
@@ -85,7 +151,9 @@ print(df.groupby("alt")[["stuff_plus", "location_plus", "pitching_plus"]].mean()
 # arsenal = tipos que usa al menos 10% del tiempo, ordenados por uso
 uso = df.groupby(["pitcher_anon_id", "year", "AutoPitchType"]).size().rename("n").reset_index()
 uso["pct"] = uso["n"] / uso.groupby(["pitcher_anon_id", "year"])["n"].transform("sum")
-uso = uso[uso.pct >= 0.10].sort_values("pct", ascending=False)
+# empates de uso se rompen con el orden fijo de PITCH_TYPES, para que la etiqueta no dependa de la version de pandas
+uso["orden"] = uso["AutoPitchType"].map(PITCH_TYPES.index)
+uso = uso[uso.pct >= 0.10].sort_values(["pct", "orden"], ascending=[False, True], kind="stable")
 arsenal = uso.groupby(["pitcher_anon_id", "year"])["AutoPitchType"].apply(lambda s: "-".join(PITCH_ABREV[t] for t in s)).rename("arsenal")
 
 pit = df.groupby(["pitcher_anon_id", "year"]).agg(
@@ -165,25 +233,9 @@ df["velo_t"] = df.groupby("AutoPitchType")["RelSpeed"].transform(lambda s: pd.qc
 forma = pd.concat([tabla_delta(["AutoPitchType", c]).rename_axis(["tipo", "forma"]) for c in ["ivb_t", "hb_t", "velo_t"]])
 forma.round(3).to_csv(OUT / "delta_altitud_forma.csv")
 
-# ---- 5. Estabilidad: Stuff+ (fuera de muestra) vs resultados, año a año ------
-oof = pd.read_parquet(OUT / "oof_predicciones.parquet")
-oof["sp_oof"] = puntos("stuff", oof["stuff_xrv"], oof["year"], oof["alt"])
-oof["pp_oof"] = puntos("pitching", oof["pitching_xrv"], oof["year"], oof["alt"])
-a = oof.groupby(["pitcher_anon_id", "year"]).agg(n=("rv", "size"), stuff=("sp_oof", "mean"), pitching=("pp_oof", "mean"), rv100=("rv", lambda s: 100 * s.mean()))
-a = a[a.n >= 300].reset_index()
-filas = []
-for y0, y1 in [(2024, 2025), (2025, 2026)]:
-    w = a[a.year == y0].merge(a[a.year == y1], on="pitcher_anon_id", suffixes=("_0", "_1"))
-    filas.append({"temporadas": f"{y0}->{y1}", "pitchers": len(w),
-                  "r_stuff": w.stuff_0.corr(w.stuff_1), "r_pitching": w.pitching_0.corr(w.pitching_1),
-                  "r_rv100": w.rv100_0.corr(w.rv100_1),
-                  "r_stuff_a_rv100": -w.stuff_0.corr(w.rv100_1), "r_pitching_a_rv100": -w.pitching_0.corr(w.rv100_1),
-                  "r_rv100_a_rv100": w.rv100_0.corr(w.rv100_1)})
-est = pd.DataFrame(filas)
-est.round(3).to_csv(OUT / "estabilidad_anual.csv", index=False)
-print("\nEstabilidad año a año (pitchers con 300+ pitches):\n", est.round(3).to_string(index=False))
-
-# ---- 6. SHAP, referencias por tipo y mapas de movimiento ---------------------
+# ---- 5. SHAP, referencias por tipo y mapas de movimiento (modelo final) -------
+# La estabilidad año a año ya no se calcula aqui: la tabla de referencia es la de 06_evaluacion.py
+# (protocolo comun, 200+ pitches en ambos años), para no publicar dos cifras distintas.
 # a) contribuciones SHAP del modelo de stuff, en altitud extrema vs nivel del mar
 m_stuff = boosters["stuff_xrv"]
 imp = {}
@@ -209,7 +261,7 @@ pct = df.groupby(["AutoPitchType", "alt"])["stuff_plus"].describe(percentiles=[.
 rango = df[df.throws_L == 0].groupby("AutoPitchType")[["RelSpeed", "InducedVertBreak", "hb_arm"]].quantile([.05, .95]).unstack()
 rango.columns = [f"{a}_{'p05' if b == .05 else 'p95'}" for a, b in rango.columns]
 med.round(3).to_csv(OUT / "medianas_tipo.csv")
-json.dump({"escala_proyectada": ESC_PROY,
+json.dump({"escala_proyectada": ESC_SIM,
            "medianas": med.round(4).to_dict(orient="index"), "rango": rango.round(2).to_dict(orient="index"),
            "percentiles": {f"{t}|{a}": r.round(2).to_dict() for (t, a), r in pct.iterrows()}},
           open(MODELS / "referencia_tipos.json", "w"), indent=1)
@@ -230,7 +282,7 @@ def simular(tipo, velo, ivb, hb, alt):
     fila["ivb_diff_fb"] = fila.InducedVertBreak - fila.fb_ivb
     fila["hb_diff_fb"] = fila.hb_arm - fila.fb_hb
     xrv = m_stuff.predict(fila[STUFF_FEATS])
-    e = ESC_PROY[str(alt)]["todas"]   # contra la liga proyectada a ese parque
+    e = ESC_SIM[str(alt)]["todas"]   # contra la liga proyectada a ese parque, con el mismo modelo (final)
     return escala_stuff(xrv, e["mu"], e["sigma"])
 
 
@@ -274,10 +326,12 @@ axes[0, 0].legend(frameon=False, fontsize=8)
 fig.suptitle("Misma forma medida en cada parque: como responde el Stuff+")
 fig.tight_layout(); fig.savefig(FIGS / "dependencia_parcial.png"); plt.close(fig)
 
-# ---- 7. Resumen en texto para el documento ----------------------------------
-with open(OUT / "resumen.md", "w") as f:
+# ---- 6. Resumen en texto para el documento ----------------------------------
+with open(OUT / "resumen.md", "w", encoding="utf-8") as f:
     f.write("# Resumen de resultados\n\n")
     f.write(f"Pitches: {len(df):,}. Pitcher-temporadas con 100+ pitches: {len(pit)}.\n\n")
+    f.write("Todos los scores de pitchers reales son fuera de muestra: cada pitcher se califica con el modelo del fold "
+            "de validacion que no lo vio (03_modelos.py). El modelo final solo se usa para simular pitches nuevos.\n\n")
     f.write("## Stuff+ promedio observado por parque\n\n" + df.groupby("alt")[["stuff_plus", "location_plus", "pitching_plus"]].mean().round(2).rename(index=ALT_NOMBRE).to_markdown() + "\n\n")
     f.write("Escala: 100 = promedio de la liga en ese parque y esa temporada. Por construccion, el promedio "
             "observado por parque es ~100; el efecto de la altitud se reporta en carreras por 100 pitches.\n\n")
@@ -287,5 +341,5 @@ with open(OUT / "resumen.md", "w") as f:
             "menos que el pitch promedio.\n\n" + tabla_tipo[COLS_DELTA].round(2).to_markdown() + "\n\n")
     f.write("## Arsenales proyectados en Harp Helu\n\n" + ars.round(2).head(15).to_markdown() + "\n\n")
     f.write("## Perfil ideal\n\nVer outputs/perfil_ideal.md (07_perfil_ideal.py).\n\n")
-    f.write("## Estabilidad año a año\n\n" + est.round(3).to_markdown(index=False) + "\n")
+    f.write("## Estabilidad año a año\n\nVer outputs/evaluacion_protocolo.md y evaluacion_estabilidad.csv (06_evaluacion.py).\n")
 print("\nlisto. outputs/resumen.md tiene las tablas principales")

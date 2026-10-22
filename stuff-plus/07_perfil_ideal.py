@@ -12,10 +12,9 @@
 import json
 import numpy as np
 import pandas as pd
-import lightgbm as lgb
 
 from config import OUT, MODELS, STUFF_FEATS, PITCH_TYPES, PITCH_ABREV
-from utils import cargar_factores, mover_a_altitud, features_stuff
+from utils import cargar_factores, mover_a_altitud, features_stuff, cargar_modelo
 
 MIN_PITCHES = 100      # pitcher x tipo con al menos estos pitches
 TOP = 0.10             # top 10%
@@ -26,7 +25,7 @@ df = pd.read_parquet(OUT / "pitches_features.parquet")
 sp = pd.read_parquet(OUT / "stuff_plus_por_pitch.parquet", columns=["PitchUID", "stuff_plus_hh"])
 df = df.merge(sp, on="PitchUID", how="left", validate="1:1")
 factores = cargar_factores()
-m = lgb.Booster(model_file=str(MODELS / "stuff_xrv.txt"))
+m = cargar_modelo(MODELS / "stuff_xrv.txt")
 esc = {int(a): e["todas"] for a, e in json.load(open(MODELS / "referencia_tipos.json"))["escala_proyectada"].items()}
 mar = mover_a_altitud(df, 0, factores)   # todos los pitches con su forma medida a nivel del mar
 
@@ -128,13 +127,14 @@ for ax, (cambio, titulo) in zip(axes, paneles):
     ax.set_xlabel("Cambio en Stuff+ (puntos)", color=SUAVE)
 axes[0].set_yticks(y, [f"{t} ({PITCH_ABREV[t]})" for t in tipos])
 h, l = axes[0].get_legend_handles_labels()
-fig.legend(h, l, frameon=False, loc="upper right", ncol=2, fontsize=8.5)
+# leyenda abajo y titulo arriba: juntos en la misma linea se encimaban
+fig.legend(h, l, frameon=False, loc="lower center", ncol=2, fontsize=8.5)
 fig.suptitle("Qué vale cada mejora a nivel del mar y en Harp Helú (mismo pitch real, movimiento medido a nivel del mar)",
              x=0.01, ha="left", fontsize=10.5, color=TINTA)
-fig.tight_layout(); fig.savefig(FIGS / "sensibilidad_altitud.png"); plt.close(fig)
+fig.tight_layout(rect=(0, 0.06, 1, 1)); fig.savefig(FIGS / "sensibilidad_altitud.png"); plt.close(fig)
 
 # ---- 4. Resumen en texto --------------------------------------------------------
-with open(OUT / "perfil_ideal.md", "w") as f:
+with open(OUT / "perfil_ideal.md", "w", encoding="utf-8") as f:
     f.write("# Perfil fisico ideal para Harp Helu\n\n")
     f.write(f"Solo con lanzamientos reales. Pitcher x tipo con {MIN_PITCHES}+ pitches; movimiento medido a nivel del mar "
             "(IVB y HB del lado del brazo; HB negativo = hacia el guante).\n\n## Perfil del top 10% contra la mediana\n\n")

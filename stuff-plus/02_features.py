@@ -6,7 +6,8 @@ import lightgbm as lgb
 from sklearn.model_selection import cross_val_predict
 
 from config import OUT, MODELS, LW, OUTS, ALT_CODE, PITCH_CODE, SEED
-from utils import cargar_datos, quitar_outliers, espejo_zurdos, zona_statcast, recta_por_parque, features_stuff
+from utils import (cargar_datos, quitar_outliers, espejo_zurdos, zona_statcast, recta_por_parque, features_stuff,
+                   guardar_modelo)
 
 df = cargar_datos()
 df = quitar_outliers(df)
@@ -41,7 +42,7 @@ m_contacto = lgb.LGBMRegressor(n_estimators=300, learning_rate=0.05, num_leaves=
 oof = cross_val_predict(m_contacto, Xc, ip["lw"], cv=5)
 print(f"modelo de contacto: R2 fuera de muestra = {1 - np.var(ip['lw'] - oof) / np.var(ip['lw']):.3f} (n={len(ip):,})")
 m_contacto.fit(Xc, ip["lw"], categorical_feature=["alt"])
-m_contacto.booster_.save_model(str(MODELS / "contacto_xlw.txt"))
+guardar_modelo(m_contacto.booster_, MODELS / "contacto_xlw.txt")
 df["xlw_contacto"] = np.nan
 df.loc[ip.index, "xlw_contacto"] = m_contacto.predict(Xc)
 

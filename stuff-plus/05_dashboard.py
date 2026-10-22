@@ -3,13 +3,12 @@
 import json
 import numpy as np
 import pandas as pd
-import lightgbm as lgb
 import plotly.graph_objects as go
 import streamlit as st
 import streamlit.components.v1 as components
 
 from config import OUT, MODELS, STUFF_FEATS, PITCH_TYPES, PITCH_ABREV, ALT_NOMBRE
-from utils import escala_stuff, cargar_factores, factor_mov
+from utils import escala_stuff, cargar_factores, factor_mov, cargar_modelo
 from tarjeta import html_tarjeta, lectura_scout, NOMBRE_PITCH
 
 st.set_page_config(page_title="Stuff+ LMB | Diablos Rojos", layout="wide")
@@ -17,7 +16,7 @@ st.set_page_config(page_title="Stuff+ LMB | Diablos Rojos", layout="wide")
 
 @st.cache_resource
 def cargar():
-    m = {t: lgb.Booster(model_file=str(MODELS / f"stuff_{t}.txt")) for t in ["xrv", "whiff", "groundball", "hard_hit"]}
+    m = {t: cargar_modelo(MODELS / f"stuff_{t}.txt") for t in ["xrv", "whiff", "groundball", "hard_hit"]}
     ref = json.load(open(MODELS / "referencia_tipos.json"))
     # escala por parque: 100 = pitch promedio de la liga proyectado a ese parque (ver 04_scores.py)
     esc = {int(a): e["todas"] for a, e in ref["escala_proyectada"].items()}
@@ -116,6 +115,9 @@ pitch = dict(tipo=tipo, mano=mano, velo=velo, ivb=ivb, hb=hb_t, spin=spin, axis=
 st.title("Simulador Stuff+ para Harp Helu")
 st.caption("Modelo entrenado con tres temporadas de la LMB. 100 = pitch promedio de la liga en ese parque, "
            "10 puntos por desviacion estandar. El costo de la altitud se muestra aparte, en carreras por 100 pitches.")
+st.caption("**Harp Helú** = la categoría de altitud extrema del dataset. Los datos no identifican el estadio: esa "
+           "categoría agrupa ~5 parques de gran altitud, incluido el Harp Helú (2,240 m). Los Stuff+ de pitchers de la "
+           "liga son fuera de muestra (cada pitcher se califica con un modelo que no lo vio).")
 
 tab1, tab2, tab3 = st.tabs(["Simulador de pitch", "Tarjeta del pitcher", "Mapa de la liga"])
 

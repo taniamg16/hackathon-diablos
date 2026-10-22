@@ -3,7 +3,10 @@
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent
+# el parquet de ISAC junto a los scripts; si no esta, el que trae el repo en modelo/
 DATA = ROOT / "stuff_model_df.parquet"
+if not DATA.exists():
+    DATA = ROOT.parent / "modelo" / "stuff_model_df.parquet"
 OUT = ROOT / "outputs"
 FIGS = OUT / "figs"
 MODELS = ROOT / "models"
