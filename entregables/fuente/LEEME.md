@@ -8,7 +8,9 @@ El documento se arma con las cifras de `stuff-plus/outputs/`; ningun numero esta
 2. Extraer las cifras (con el entorno del pipeline):
    `python entregables/fuente/extraer_cifras.py stuff-plus log.txt cifras.json`
 3. Armar el Word (Node con el paquete `docx` 9.x: `npm install docx@9`):
-   `EQUIPO="Nombre 1 · Nombre 2 · Nombre 3" node entregables/fuente/doc_tecnico.js cifras.json stuff-plus/outputs/figs entregables/Documento_tecnico_StuffPlus_LMB.docx`
+   `node entregables/fuente/doc_tecnico.js cifras.json stuff-plus/outputs/figs entregables/Documento_tecnico_StuffPlus_LMB.docx`
+
+Los nombres del equipo ya vienen por defecto; la variable `EQUIPO` los reemplaza si hace falta.
 
 La comparacion de rankings de `extraer_cifras.py` usa la version anterior publicada (commit 445012a, scores con
 el modelo final dentro de muestra).

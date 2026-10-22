@@ -7,7 +7,7 @@ const { marco, modelado, escala, validacion_diseno, limites } = require("./doc_f
 
 const [, , rutaCifras, FIGS, SALIDA] = process.argv;
 const C = JSON.parse(fs.readFileSync(rutaCifras, "utf8"));
-const EQUIPO = process.env.EQUIPO || "[Nombres de los integrantes del equipo]";
+const EQUIPO = process.env.EQUIPO || "Evelyn Reséndiz, Nicolás Robles, María Fernanda Huerta y Tania Mendoza González";
 
 // ---- ayudantes de datos ----
 const val = (capa, esq) => C.validacion_xrv.find((r) => r.capa === capa && r.esquema === esq);
