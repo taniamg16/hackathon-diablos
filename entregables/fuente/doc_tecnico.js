@@ -70,7 +70,8 @@ const altitud = [
     `temporada (${ent(paresTot.pares)} pares con suficientes pitches en ambos parques). Así se controla quién lanza. La ` +
     `recta pierde ${f(-paresFF.delta_ivb, 1)} pulgadas de IVB y ${f(-paresFF.delta_hb, 1)} de HB (${ent(paresFF.pares)} pares), ` +
     `mientras que su spin cambia ${f(paresFF.delta_spin, 1)} rpm (error estándar ${f(paresFF.ee_spin, 1)}): el aire cambia ` +
-    "el movimiento, no el giro."),
+    `el movimiento, no el giro. Su velocidad de salida tampoco cambia (${f(paresFF.delta_velo, 2, true)} mph), pero pierde ` +
+    `${f(-paresFF.delta_drop, 1)} mph menos en el camino al plato por el menor arrastre.`),
   TABLA(["Tipo", "IVB conservado", "HB conservado"],
     ["Four-Seam", "Sinker", "Cutter", "Slider", "Curveball", "Changeup"].map((t) =>
       [ES[t], pct(C.factores_ext[t].ivb, 0), pct(C.factores_ext[t].hb, 0)]), [3, 2, 2]),
@@ -119,7 +120,7 @@ const validacion = [
   PIE("Tabla 5. R² contra el baseline nulo (xRV promedio por conteo) y métricas por pitcher × tipo contra el run value " +
     "real. “Pitcher” = pitcher holdout; “2026” = season holdout. En el season holdout el piso de ruido queda casi " +
     "en el nulo y el porcentaje es inestable, así que se reporta la correlación."),
-  P(`Las tres capas superan al nulo en todos los esquemas. En el park holdout de altitud extrema, Stuff+ captura ` +
+  P(`Las tres capas superan al nulo en todos los esquemas evaluados. En el park holdout de altitud extrema, Stuff+ captura ` +
     `${f(prot("stuff", "park holdout (altitud extrema)", "RV real").pct, 0)}% y Pitching+ ` +
     `${f(prot("pitching", "park holdout (altitud extrema)", "RV real").pct, 0)}% de la varianza explicable: el modelo ` +
     "generaliza a un entorno que no vio. Pero su nivel se equivoca: un Stuff+ entrenado sin altitud extrema subestima el " +
@@ -163,11 +164,11 @@ const resultados = [
     `${pct(ch.hard_mar)} a ${pct(ch.hard_hh)}, y ese contacto se vuelve jonrón con más frecuencia (sección 4.2).`),
   H2("6.2 Arsenales"),
   P(`Proyectados a Harp Helú (arsenales con 8+ pitcher-temporadas), los mejores combinan slider con sinker o recta: ` +
-    top.map((a) => `${a.arsenal} (${f(a.hh, 1)})`).join(", ") + ". Los peores llevan cambio, casi siempre en arsenales de cuatro pitches: " +
+    top.map((a) => `${a.arsenal} (${f(a.hh, 1)})`).join(", ") + ". Los peores llevan cambio: " +
     fondo.map((a) => `${a.arsenal} (${f(a.hh, 1)})`).join(", ") + ". El costo en carreras va de " +
     `${f(Math.min(...C.arsenales.map((a) => a.costo)), 2)} a ${f(Math.max(...C.arsenales.map((a) => a.costo)), 2)} por 100 pitches.`),
   H2("6.3 Perfil físico ideal para Diablos Rojos"),
-  P("Para no extrapolar, el perfil se construye solo con lanzamientos reales. A 20,000 pitches de cada tipo se les " +
+  P("Para no extrapolar, el perfil se construye solo con lanzamientos reales. A hasta 20,000 pitches de cada tipo se les " +
     "sube una característica a la vez (medida a nivel del mar, como llega el reporte de un prospecto) y se mide cuánto " +
     "cambia su Stuff+ en cada parque:"),
   TABLA(["Mejora (medida a nivel del mar)", "Nivel del mar", "Harp Helú"], [
@@ -182,8 +183,8 @@ const resultados = [
   ], [4.4, 1.8, 1.8]),
   PIE("Tabla 6. Cambio en Stuff+ (puntos) por mejorar una característica, con todo lo demás igual. Efectos menores a " +
     "~0.3 puntos están dentro del ruido."),
-  P("**El mensaje central: en Harp Helú la velocidad vale más y el movimiento vale menos.** La velocidad no depende de " +
-    "la densidad del aire; el movimiento por spin sí. Por tipo, conviene buscar:"),
+  P("**El mensaje central: en Harp Helú la velocidad vale más y el movimiento vale menos.** La velocidad de salida no " +
+    "depende de la densidad del aire; el movimiento por spin sí. Por tipo, conviene buscar:"),
   V("**Recta:** velocidad y extensión; no pagar de más por el *ride*, que en CDMX vale menos de un tercio."),
   V("**Sinker:** velocidad. El *run* y el IVB que suman a nivel del mar casi no valen en CDMX; el top 10% hunde más que la mediana."),
   V("**Slider y curva:** velocidad. En el slider su valor se multiplica por cuatro; en la curva es la mejora más valiosa."),
@@ -203,7 +204,7 @@ const resultados = [
     ["H2. Los pitches de diferencial de velocidad ganan valor", "Parcial",
       `La velocidad gana valor en todos los tipos, pero el cambio como tipo pierde ${f(-ch.puntos, 1)} puntos frente al promedio. Solo aguantan los cambios con caída (IVB bajo, ${f(forma("Changeup", "IVB bajo"), 1, true)}).`],
     ["H3. Los groundball pitchers valen más en altitud", "Con matices",
-      `El rolling es más frecuente en altitud (${pct(b0.gb_pct)} contra ${pct(b2.gb_pct)} de las bolas en juego), pero los pitches de contacto pagan más por el entorno (${f(si.entorno, 2)} carreras/100 el sinker y ${f(ch.entorno, 2)} el cambio, contra ${f(sl.entorno, 2)} del slider). El swing and miss aguanta mejor. No probamos directamente la correlación rolling–prevención de carreras por parque.`],
+      `El rolling es más frecuente en altitud (${pct(b0.gb_pct)} contra ${pct(b2.gb_pct)} de las bolas en juego, sin controlar por pitcher), pero los pitches de contacto pagan más por el entorno (${f(si.entorno, 2)} carreras/100 el sinker y ${f(ch.entorno, 2)} el cambio, contra ${f(sl.entorno, 2)} del slider). El swing and miss aguanta mejor. No probamos directamente la correlación rolling–prevención de carreras por parque.`],
     ["H4. El spin rate solo es insuficiente", "Se confirma",
       `Por SHAP, el spin pesa ${f(C.shap.SpinRate.extrema, 2)} contra ${f(C.shap.RelSpeed.extrema, 2)} de la velocidad (carreras/100); el movimiento total pasa de ${f(C.shap.mov_total.mar, 2)} a nivel del mar a ${f(C.shap.mov_total.extrema, 2)} en altitud.`],
   ], [2.6, 1.2, 5.2], { numDesde: 9 }),

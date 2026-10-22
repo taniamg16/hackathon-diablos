@@ -15,13 +15,14 @@ function marco(C) {
     P("El movimiento de un pitch respecto a una trayectoria sin giro viene sobre todo de la fuerza de Magnus, que es " +
       "proporcional a la densidad del aire; el arrastre también lo es. Con la atmósfera estándar, la densidad a 2,240 m (Harp " +
       `Helú) es **${f(C.densidad_hh * 100, 0)}%** de la de nivel del mar, contra ~85% en Coors Field (1,609 m). Alan Nathan ` +
-      "estima que en Coors un pitch con 18 pulgadas de quiebre se mueve apenas 14–15 (SABR, *High Altitude Offense*). Dos " +
-      "consecuencias guían el modelo:"),
+      "estima que en Coors un pitch con 18 pulgadas de quiebre se mueve apenas 14–15, y SABR documenta que los parques de " +
+      "gran altitud producen más carreras (*High Altitude Offense*). Dos consecuencias guían el modelo:"),
     V("**Forma.** El mismo pitch, con el mismo spin, se mueve menos en CDMX. El spin rate no cambia con el aire; el " +
       "movimiento que produce sí (hipótesis H1 y H4 del reto: importa la forma, no las rpm)."),
     V("**Entorno.** La bola bateada viaja más lejos y los elevados se convierten en jonrón con más frecuencia, así que el " +
-      "contacto cuesta más carreras (hipótesis H3). La velocidad del pitch no depende de la densidad, por lo que los pitches " +
-      "que viven de velocidad o diferenciales deberían perder menos (H2)."),
+      "contacto cuesta más carreras (hipótesis H3). La velocidad de salida no depende de la densidad (y con menos arrastre " +
+      "la bola pierde menos velocidad en el camino), por lo que los pitches que viven de velocidad o diferenciales deberían " +
+      "perder menos (H2)."),
     P("La magnitud de ambos efectos en la LMB es una hipótesis que estimamos con los datos (sección 4), no un supuesto."),
     H2("1.3 Datos y entorno LMB"),
     P(`El dataset de ISAC trae **${ent(C.n_crudo)}** lanzamientos medidos con Trackman en las temporadas 2024, 2025 y 2026 ` +
@@ -124,11 +125,12 @@ function escala(C) {
       "100 pitches, que es la unidad que importa para el resultado del juego."),
     V("**Escala por pitch, lectura por pitcher.** Como en FanGraphs, la escala se define por pitch. Al promediar cientos " +
       `de pitches de un pitcher se comprime: la desviación estándar entre pitcher-temporadas es ${f(C.sd_pitcher.stuff_plus_hh, 1)} ` +
-      `puntos en Stuff+ y ${f(C.sd_pitcher.pitching_plus, 1)} en Pitching+, cuya varianza es sobre todo situacional ` +
+      `puntos en Stuff+ proyectado a Harp Helú y ${f(C.sd_pitcher.pitching_plus, 1)} en Pitching+, cuya varianza es sobre todo situacional ` +
       "(conteo y ubicación). Para comparar pitchers reportamos además su percentil en la liga."),
     V("**Calificaciones fuera de muestra.** Cada pitcher de la liga se califica con el modelo del fold de validación que " +
       "no lo vio (sección 5). Así, sus Stuff+ son predicciones genuinas y comparables con las de un prospecto que el modelo " +
-      "nunca vio. El modelo final, entrenado con todos los datos, solo se usa para simular pitches nuevos en el dashboard."),
+      "nunca vio. El modelo final, entrenado con todos los datos, solo se usa para simular pitches nuevos: el dashboard, los " +
+      "mapas de movimiento, los valores SHAP y el análisis de sensibilidad del perfil ideal."),
   ];
 }
 
@@ -141,7 +143,8 @@ function validacion_diseno() {
     V("**Park holdout.** Entrena en dos categorías de altitud **sin la variable de altitud** y prueba en la tercera. Mide " +
       "qué tan bien generaliza el modelo a un entorno que no vio, y cuánto se equivoca un modelo “de nivel del mar” " +
       "aplicado en CDMX."),
-    P("El baseline nulo es el que propone el reto: el xRV promedio por conteo, estimado en el entrenamiento."),
+    P("El baseline nulo es el que propone el reto: el xRV promedio por conteo (en los holdouts de temporada y parque se " +
+      "estima con los datos de entrenamiento; en el de pitcher es prácticamente 0 por construcción del run value)."),
   ];
 }
 
