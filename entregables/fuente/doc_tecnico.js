@@ -204,7 +204,7 @@ const resultados = [
     ["H2. Los pitches de diferencial de velocidad ganan valor", "Parcial",
       `La velocidad gana valor en todos los tipos, pero el cambio como tipo pierde ${f(-ch.puntos, 1)} puntos frente al promedio. Solo aguantan los cambios con caída (IVB bajo, ${f(forma("Changeup", "IVB bajo"), 1, true)}).`],
     ["H3. Los groundball pitchers valen más en altitud", "Con matices",
-      `El rolling es más frecuente en altitud (${pct(b0.gb_pct)} contra ${pct(b2.gb_pct)} de las bolas en juego, sin controlar por pitcher), pero los pitches de contacto pagan más por el entorno (${f(si.entorno, 2)} carreras/100 el sinker y ${f(ch.entorno, 2)} el cambio, contra ${f(sl.entorno, 2)} del slider). El swing and miss aguanta mejor. No probamos directamente la correlación rolling–prevención de carreras por parque.`],
+      `El rolling es más frecuente en altitud (${pct(b2.gb_pct)} de las bolas en juego contra ${pct(b0.gb_pct)} a nivel del mar, sin controlar por pitcher), pero los pitches de contacto pagan más por el entorno (${f(si.entorno, 2)} carreras/100 el sinker y ${f(ch.entorno, 2)} el cambio, contra ${f(sl.entorno, 2)} del slider). El swing and miss aguanta mejor. No probamos directamente la correlación rolling–prevención de carreras por parque.`],
     ["H4. El spin rate solo es insuficiente", "Se confirma",
       `Por SHAP, el spin pesa ${f(C.shap.SpinRate.extrema, 2)} contra ${f(C.shap.RelSpeed.extrema, 2)} de la velocidad (carreras/100); el movimiento total pasa de ${f(C.shap.mov_total.mar, 2)} a nivel del mar a ${f(C.shap.mov_total.extrema, 2)} en altitud.`],
   ], [2.6, 1.2, 5.2], { numDesde: 9 }),
